@@ -88,6 +88,8 @@ scene() {
 for locale in "${LOCALES[@]}"; do
     adb shell cmd locale set-app-locales "$PKG" --locales "$locale"
     out=app/src/main/play/listings/$locale/graphics/phone-screenshots
+    # The ribbon goes in the corner where a right-to-left layout has the menu.
+    if [ "$locale" = ar ]; then export RIBBON_SIDE=left; else export RIBBON_SIDE=right; fi
     mkdir -p "$out"
     rm -f "$out"/*.png
     # Removed parts tinted over the thumbnails; a selection whose end is not a keyframe shows where

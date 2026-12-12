@@ -66,6 +66,11 @@ object DebugIntents {
             }
             intent.getStringExtra("kerf.debug.append")?.split(',')?.forEach { editor.appendNow(Uri.parse(it.trim())) }
             stage(intent, editor)
+            if (intent.getBooleanExtra("kerf.debug.smartcut", false)) {
+                // Staging (a tool switch) clears the "smart cut is on" message; switching again shows it.
+                editor.setSmartCut(true)
+                editor.state.first { (it as? EditorState.Ready)?.message != null }
+            }
             val drop =
                 intent
                     .getStringExtra("kerf.debug.drop")
