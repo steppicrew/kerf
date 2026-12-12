@@ -8,6 +8,8 @@ set -euo pipefail
 
 TOP=${STATUS_BAR:-63}
 BOTTOM=${NAV_BAR:-63}
+COLOR=${RIBBON_COLOR:-#F57C00}
+EDGE=${RIBBON_EDGE:-#FFE0B2}
 FONT=${BADGE_FONT:-/usr/share/fonts/noto/NotoSans-Bold.ttf}
 
 pro=false
@@ -16,8 +18,8 @@ pro=false
 ribbon=$(mktemp --suffix=.png)
 trap 'rm -f "$ribbon"' EXIT
 # A band with a thin light edge on both sides, then turned to lie across the corner.
-magick -size 620x84 xc:'#7D5260' \
-    -fill none -stroke '#F2D4DD' -strokewidth 3 -draw 'line 0,9 620,9' -draw 'line 0,74 620,74' \
+magick -size 620x84 xc:"$COLOR" \
+    -fill none -stroke "$EDGE" -strokewidth 3 -draw 'line 0,9 620,9' -draw 'line 0,74 620,74' \
     -stroke none -fill white -font "$FONT" -pointsize 38 -gravity center -annotate +0+0 'KERF PRO' \
     -background none -rotate 45 \
     \( +clone -background '#00000066' -shadow 60x6+0+6 \) +swap -background none -layers merge +repage \
