@@ -25,7 +25,8 @@ import kotlinx.coroutines.launch
  *       --es kerf.debug.remove 2000000:5000000 --es kerf.debug.marks 9000000:12000000
  *
  * - `--ez kerf.debug.pro true|false`  turns faked Kerf Pro on or off (the menu's debug switch), before any cut
- * - `--ez kerf.debug.tour true` shows the tour (any other debug run hides it, without marking it seen)
+ * - `--ez kerf.debug.tour true` shows the tour (any other debug run hides it, without marking it seen);
+ *   `--ei kerf.debug.tourstep n` opens it at step n
  * - `--ez kerf.debug.smartcut true|false` switches smart cut as the menu does (needs Pro), before any cut
  * - `kerf.debug.append uri,…`  appends those videos (needs Pro; the VIEW intent's own URI is readable)
  * - `kerf.debug.remove a:b,…`  removes those source ranges (µs) through the Remove button's path
@@ -48,7 +49,11 @@ object DebugIntents {
         if (extras.keySet().none { it.startsWith("kerf.debug.") }) return
         activity.lifecycleScope.launch {
             editor.state.filterIsInstance<EditorState.Ready>().first()
-            if (intent.getBooleanExtra("kerf.debug.tour", false)) editor.tour.start() else editor.tour.hide()
+            if (intent.getBooleanExtra("kerf.debug.tour", false)) {
+                editor.tour.start(intent.getIntExtra("kerf.debug.tourstep", 0))
+            } else {
+                editor.tour.hide()
+            }
             if (intent.hasExtra("kerf.debug.pro")) {
                 val fake = intent.getBooleanExtra("kerf.debug.pro", false)
                 activity.entitlement.setFake(fake)

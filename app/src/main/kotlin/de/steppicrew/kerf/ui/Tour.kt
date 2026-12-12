@@ -77,15 +77,16 @@ class Tour(
 ) {
     private val _step = MutableStateFlow<Int?>(null)
     val step: StateFlow<Int?> = _step.asStateFlow()
+    private var hidden = false
 
-    /** Shows the tour from its start, e.g. from the menu. */
-    fun start() {
-        _step.value = 0
+    /** Shows the tour from its start (e.g. from the menu), or from [step] (store screenshots). */
+    fun start(step: Int = 0) {
+        _step.value = step.coerceIn(TOUR.indices)
     }
 
     /** Starts it unless it was seen before. */
     suspend fun startIfNew() {
-        if (!settings.tourDoneNow()) start()
+        if (!settings.tourDoneNow() && !hidden) start()
     }
 
     fun next() {
@@ -99,8 +100,9 @@ class Tour(
         settings.setTourDone()
     }
 
-    /** Debug runs drive the editor with intents: no tour in the way, and it may still start later. */
+    /** Debug runs drive the editor with intents: no tour in the way, not even one starting late. */
     fun hide() {
+        hidden = true
         _step.value = null
     }
 }

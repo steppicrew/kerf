@@ -19,6 +19,8 @@ LOCALES=("${@:-en-US}")
 video=$(./scripts/fetch-demo-video.sh)
 ./gw -q assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk >/dev/null
+# The export scene would otherwise leave the notification prompt on top of every later scene.
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
 
 remote=/sdcard/Movies/kerf-demo-bbb.mp4
 if ! adb shell ls "$remote" >/dev/null 2>&1; then
@@ -82,6 +84,14 @@ scene() {
     echo "$file"
 }
 
+# pro_badge <file>: a "Kerf Pro" pill in the middle of the status bar, for scenes that need Pro.
+# Kerf Pro is the product's name, so it stays the same in every language.
+pro_badge() {
+    magick "$1" -fill '#7D5260' -draw 'roundrectangle 400,6 680,60 27,27' \
+        -font "${BADGE_FONT:-/usr/share/fonts/noto/NotoSans-Bold.ttf}" -pointsize 34 -fill white \
+        -gravity north -annotate +0+11 'Kerf Pro' "$1"
+}
+
 for locale in "${LOCALES[@]}"; do
     adb shell cmd locale set-app-locales "$PKG" --locales "$locale"
     out=app/src/main/play/listings/$locale/graphics/phone-screenshots
@@ -91,18 +101,28 @@ for locale in "${LOCALES[@]}"; do
     # Remove would really cut (dashed); moving cut points, its end selected. Middle cuts need Pro.
     scene "$out/1.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
         --es kerf.debug.marks "230000000:301500000" --es kerf.debug.position 301500000 --es kerf.debug.tool cut_points
+    pro_badge "$out/1.png"
     # The result as export will write it, cuts marked on its timeline.
     scene "$out/2.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
         --es kerf.debug.position 200000000 --es kerf.debug.mode result
-    # Saved: a short export finishes in seconds.
-    scene "$out/3.png" 10 --ez kerf.debug.pro true --es kerf.debug.position 201000000 \
-        --es kerf.debug.keep "200000000:215000000,320000000:330000000"
+    pro_badge "$out/2.png"
+    # Saved: a short export finishes in seconds. One kept part, so free: no badge.
+    scene "$out/3.png" 10 --es kerf.debug.position 201000000 --es kerf.debug.keep "200000000:215000000"
     # Two videos joined on one timeline (the demo twice), a part removed across the join.
     scene "$out/4.png" 10 --ez kerf.debug.pro true --es kerf.debug.append "$uri" \
         --es kerf.debug.remove "560000000:700000000" --es kerf.debug.position 520000000
+    pro_badge "$out/4.png"
     # Saving a video with several audio tracks and subtitles: choose which to keep.
     VIDEO_URI=content://media/external/video/media/$tracks_id VIDEO_TYPE=video/x-matroska \
         scene "$out/5.png" 10 --ez kerf.debug.pro true --es kerf.debug.position 201000000 --ez kerf.debug.save true
+    pro_badge "$out/5.png"
+    # Smart cut: a part kept from a frame between keyframes, the start selected, the message saying so.
+    scene "$out/6.png" 10 --ez kerf.debug.pro true --ez kerf.debug.smartcut true \
+        --es kerf.debug.remove "61000000:152500000" --es kerf.debug.position 152500000 --es kerf.debug.tool cut_points
+    pro_badge "$out/6.png"
+    # The tour lighting up In and Out.
+    scene "$out/7.png" 10 --es kerf.debug.marks "100000000:160000000" --es kerf.debug.position 120000000 \
+        --ez kerf.debug.tour true --ei kerf.debug.tourstep 2
 done
 
 # Leave the emulator as found: no exported test videos, normal status bar, app language default.
