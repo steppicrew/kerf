@@ -78,6 +78,8 @@ scene() {
     adb shell am force-stop "$PKG"
     # Each scene starts from the bare video: a saved project (e.g. a join) would carry over.
     adb shell run-as "$PKG" rm -rf files/projects
+    # The grant does not always last; without it the prompt covers the save and the screen restarts.
+    adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
     adb logcat -c
     adb shell am start -a android.intent.action.VIEW -t "$type" -d "$target" --grant-read-uri-permission \
         -n "$ACTIVITY" "$@" >/dev/null
@@ -108,7 +110,13 @@ for locale in "${LOCALES[@]}"; do
     scene "$out/2.png" 10 --es kerf.debug.remove "0:30000000,575000000:634533000" --es kerf.debug.position 30000000
     shot 2 trim
     # Saved: a short export finishes in seconds. One kept part, so free.
-    scene "$out/3.png" 10 --es kerf.debug.position 201000000 --es kerf.debug.keep "200000000:215000000"
+    # Now and then the editor restarts behind the save and the shot shows the recent videos: try again.
+    for _ in 1 2 3 4; do
+        scene "$out/3.png" 10 --es kerf.debug.position 201000000 --es kerf.debug.keep "200000000:215000000"
+        adb shell uiautomator dump /sdcard/kerf-ui.xml >/dev/null
+        adb shell cat /sdcard/kerf-ui.xml | grep -q 'Movies/Kerf' && break
+        echo "not the saved dialog, again" >&2
+    done
     shot 3 saved
     # Removed parts tinted over the thumbnails; a selection whose end is not a keyframe shows where
     # Remove would really cut (dashed); moving cut points, its end selected. Middle cuts need Pro.
