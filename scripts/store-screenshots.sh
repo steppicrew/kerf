@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Takes the Play store phone screenshots on the Kerf_API36 emulator (scripts/make-avd.sh):
 # 1080x2160, then scripts/store-frame.sh cuts off the status and navigation bars (1080x2034) and
-# puts a "Kerf Pro" ribbon on the scenes that need Pro. Uses the debug build's test hooks
+# puts a "Kerf Pro" ribbon on the scenes that need Pro; scripts/store-caption.py writes what
+# each one shows into the black band above the video. Free features come first.
+# Uses the debug build's test hooks
 # (DebugIntents) to stage each scene, and the CC BY demo film (scripts/fetch-demo-video.sh).
 #
 #   ./scripts/store-screenshots.sh            # all locales
@@ -92,34 +94,43 @@ for locale in "${LOCALES[@]}"; do
     if [ "$locale" = ar ]; then export RIBBON_SIDE=left; else export RIBBON_SIDE=right; fi
     mkdir -p "$out"
     rm -f "$out"/*.png
+    # shot <n> <caption> [--pro]: frame the raw capture, add the ribbon for Pro, write the caption.
+    shot() {
+        ./scripts/store-frame.sh ${3:-} "$out/$1.png" >/dev/null
+        ./scripts/store-caption.py "$locale" "$2" "$out/$1.png"
+    }
+    # Free first: the tour, a trim, saving. Then what Kerf Pro adds.
+    # The tour lighting up In and Out.
+    scene "$out/1.png" 10 --es kerf.debug.marks "100000000:160000000" --es kerf.debug.position 120000000 \
+        --ez kerf.debug.tour true --ei kerf.debug.tourstep 2
+    shot 1 tour
+    # A trim: start and end removed, one part kept, so free.
+    scene "$out/2.png" 10 --es kerf.debug.remove "0:30000000,575000000:634533000" --es kerf.debug.position 30000000
+    shot 2 trim
+    # Saved: a short export finishes in seconds. One kept part, so free.
+    scene "$out/3.png" 10 --es kerf.debug.position 201000000 --es kerf.debug.keep "200000000:215000000"
+    shot 3 saved
     # Removed parts tinted over the thumbnails; a selection whose end is not a keyframe shows where
     # Remove would really cut (dashed); moving cut points, its end selected. Middle cuts need Pro.
-    scene "$out/1.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
+    scene "$out/4.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
         --es kerf.debug.marks "230000000:301500000" --es kerf.debug.position 301500000 --es kerf.debug.tool cut_points
-    ./scripts/store-frame.sh --pro "$out/1.png" >/dev/null
+    shot 4 remove --pro
     # The result as export will write it, cuts marked on its timeline.
-    scene "$out/2.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
+    scene "$out/5.png" 10 --ez kerf.debug.pro true --es kerf.debug.remove "60000000:150000000,420000000:480000000" \
         --es kerf.debug.position 200000000 --es kerf.debug.mode result
-    ./scripts/store-frame.sh --pro "$out/2.png" >/dev/null
-    # Saved: a short export finishes in seconds. One kept part, so free: no badge.
-    scene "$out/3.png" 10 --es kerf.debug.position 201000000 --es kerf.debug.keep "200000000:215000000"
-    ./scripts/store-frame.sh "$out/3.png" >/dev/null
-    # Two videos joined on one timeline (the demo twice), a part removed across the join.
-    scene "$out/4.png" 10 --ez kerf.debug.pro true --es kerf.debug.append "$uri" \
-        --es kerf.debug.remove "560000000:700000000" --es kerf.debug.position 520000000
-    ./scripts/store-frame.sh --pro "$out/4.png" >/dev/null
-    # Saving a video with several audio tracks and subtitles: choose which to keep.
-    VIDEO_URI=content://media/external/video/media/$tracks_id VIDEO_TYPE=video/x-matroska \
-        scene "$out/5.png" 10 --ez kerf.debug.pro true --es kerf.debug.position 201000000 --ez kerf.debug.save true
-    ./scripts/store-frame.sh --pro "$out/5.png" >/dev/null
-    # Smart cut: a part kept from a frame between keyframes, the start selected, the message saying so.
+    shot 5 result --pro
+    # Smart cut: a part removed up to a frame between keyframes, that cut selected, the message saying so.
     scene "$out/6.png" 10 --ez kerf.debug.pro true --ez kerf.debug.smartcut true \
         --es kerf.debug.remove "61000000:152500000" --es kerf.debug.position 152500000 --es kerf.debug.tool cut_points
-    ./scripts/store-frame.sh --pro "$out/6.png" >/dev/null
-    # The tour lighting up In and Out.
-    scene "$out/7.png" 10 --es kerf.debug.marks "100000000:160000000" --es kerf.debug.position 120000000 \
-        --ez kerf.debug.tour true --ei kerf.debug.tourstep 2
-    ./scripts/store-frame.sh "$out/7.png" >/dev/null
+    shot 6 smartcut --pro
+    # Two videos joined on one timeline (the demo twice), a part removed across the join.
+    scene "$out/7.png" 10 --ez kerf.debug.pro true --es kerf.debug.append "$uri" \
+        --es kerf.debug.remove "560000000:700000000" --es kerf.debug.position 520000000
+    shot 7 join --pro
+    # Saving a video with several audio tracks and subtitles: choose which to keep.
+    VIDEO_URI=content://media/external/video/media/$tracks_id VIDEO_TYPE=video/x-matroska \
+        scene "$out/8.png" 10 --ez kerf.debug.pro true --es kerf.debug.position 201000000 --ez kerf.debug.save true
+    shot 8 tracks --pro
 done
 
 # Leave the emulator as found: no exported test videos, normal status bar, app language default.
