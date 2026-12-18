@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Baru: Simpan menambah klip. Setelah Simpan pertama, setiap Simpan menambah bagian lain, jadi Anda bisa memilih klip sambil menonton. Satu tanda awal atau akhir saja kini berhenti di potongan terdekat.
 Baru (Kerf Pro): simpan setiap bagian yang dipertahankan sebagai video tersendiri, sekaligus. Saat menyimpan beberapa bagian, Kerf bertanya: satu video atau satu video per bagian.
-Baru: potong pintar (Kerf Pro) – potongan dapat dimulai di frame mana pun; hanya frame sampai keyframe berikutnya yang dienkode ulang. Aktifkan di menu.
-Baru: pilih folder tempat video disimpan.
-Baru: tur singkat editor.

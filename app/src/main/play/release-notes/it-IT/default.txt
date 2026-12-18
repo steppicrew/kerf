@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Novità: Mantieni aggiunge clip. Dopo il primo Mantieni, ognuno aggiunge un'altra parte, così scegli le clip mentre guardi. Un solo segno di inizio o fine ora si ferma al taglio più vicino.
 Novità (Kerf Pro): salva ogni parte tenuta come video a sé, tutte in una volta. Salvando più parti, Kerf chiede: un video o un video per parte.
-Novità: taglio intelligente (Kerf Pro) – i tagli possono iniziare da qualsiasi fotogramma; solo i fotogrammi fino al prossimo fotogramma chiave vengono ricodificati. Attivalo nel menu.
-Novità: scegli la cartella in cui salvare i video.
-Novità: un breve tour dell’editor.

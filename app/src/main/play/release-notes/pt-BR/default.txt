@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Novo: Manter adiciona clipes. Depois do primeiro Manter, cada um adiciona outra parte, e você escolhe clipes enquanto assiste. Uma marca de início ou fim sozinha agora para no corte mais próximo.
 Novo (Kerf Pro): salve cada parte mantida como um vídeo próprio, todas de uma vez. Ao salvar várias partes, o Kerf pergunta: um vídeo ou um vídeo por parte.
-Novo: corte inteligente (Kerf Pro) – os cortes podem começar em qualquer quadro; só os quadros até o próximo quadro-chave são recodificados. Ative no menu.
-Novo: escolha a pasta onde seus vídeos são salvos.
-Novo: um tour rápido pelo editor.

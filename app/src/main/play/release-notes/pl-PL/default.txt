@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Nowość: Zachowaj dodaje klipy. Po pierwszym Zachowaj każde kolejne dodaje następny fragment, więc wybierasz klipy podczas oglądania. Sam znacznik początku lub końca kończy się teraz na najbliższym cięciu.
 Nowość (Kerf Pro): zapisuj każdy zachowany fragment jako osobny film, wszystkie naraz. Przy kilku fragmentach Kerf pyta: jeden film czy film na każdy fragment.
-Nowość: inteligentne cięcie (Kerf Pro) – cięcia mogą zaczynać się od dowolnej klatki; ponownie kodowane są tylko klatki do następnej klatki kluczowej. Włącz w menu.
-Nowość: wybór folderu zapisu filmów.
-Nowość: krótka prezentacja edytora.

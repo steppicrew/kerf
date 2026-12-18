@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Nouveau : Garder ajoute des extraits. Après le premier Garder, chacun ajoute une autre partie : vous choisissez vos extraits en regardant. Une marque d'entrée ou de sortie seule s'arrête à la coupe la plus proche.
 Nouveau (Kerf Pro) : enregistrez chaque partie gardée comme une vidéo à part, toutes en une fois. Avec plusieurs parties, Kerf demande : une vidéo ou une vidéo par partie.
-Nouveau : coupe intelligente (Kerf Pro) – les coupes peuvent commencer à n’importe quelle image ; seules les images jusqu’à la prochaine image clé sont réencodées. À activer dans le menu.
-Nouveau : choisissez le dossier d’enregistrement.
-Nouveau : une courte visite de l’éditeur.

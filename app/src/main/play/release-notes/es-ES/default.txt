@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Nuevo: Conservar añade clips. Tras el primer Conservar, cada uno añade otra parte, así eliges clips mientras ves el vídeo. Una marca de entrada o salida sola se detiene en el corte más cercano.
 Nuevo (Kerf Pro): guarda cada parte conservada como un vídeo propio, todas de una vez. Al guardar varias partes, Kerf pregunta: un vídeo o un vídeo por parte.
-Novedad: corte inteligente (Kerf Pro): los cortes pueden empezar en cualquier fotograma; solo se recodifican los fotogramas hasta el siguiente fotograma clave. Actívalo en el menú.
-Novedad: elige la carpeta donde se guardan tus vídeos.
-Novedad: una breve guía del editor.

@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Yeni: Tut klip ekler. İlk Tut'tan sonra her Tut bir bölüm daha ekler; böylece izlerken klip seçebilirsiniz. Tek başına başlangıç veya bitiş işareti artık en yakın kesimde durur.
 Yeni (Kerf Pro): Tutulan her parçayı tek seferde ayrı bir video olarak kaydedin. Birkaç parça kaydederken Kerf sorar: tek video mu, her parça için bir video mu?
-Yeni: akıllı kesim (Kerf Pro) – kesimler herhangi bir karede başlayabilir; yalnızca bir sonraki anahtar kareye kadar olan kareler yeniden kodlanır. Menüden açın.
-Yeni: videoların kaydedileceği klasörü seçin.
-Yeni: düzenleyicide kısa bir tur.

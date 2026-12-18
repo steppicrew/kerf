@@ -1,5 +1,3 @@
-Kerf 1.1
+Kerf 1.1.1
+Neu: Behalten sammelt Clips. Nach dem ersten Behalten fügt jedes weitere einen Teil hinzu – so wählst du Clips beim Anschauen. Eine einzelne In- oder Out-Marke endet jetzt am nächsten Schnitt.
 Neu (Kerf Pro): jeden behaltenen Teil in einem Rutsch als eigenes Video speichern. Beim Speichern mehrerer Teile fragt Kerf: ein Video oder ein Video pro Teil.
-Neu: Smart Cut (Kerf Pro) – Schnitte können an jedem Bild beginnen; nur die Bilder bis zum nächsten Keyframe werden neu kodiert. Im Menü einschalten.
-Neu: Ordner zum Speichern wählen.
-Neu: eine kurze Tour durch den Editor.
