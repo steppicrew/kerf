@@ -30,6 +30,12 @@
     <string name="export_done">影片已儲存</string>
     <string name="export_saved_to">剪好的影片位於 Movies/Kerf。原始影片維持不變。</string>
     <string name="export_open">開啟</string>
+    <string name="save_layout_title">儲存片段</string>
+    <string name="save_layout_hint">你的剪輯保留了多個片段。要合併儲存為一支影片，還是每個片段各存成一支影片？</string>
+    <string name="save_layout_one">一支影片</string>
+    <string name="save_layout_separate">每個片段一支影片</string>
+    <string name="export_done_several">影片已儲存</string>
+    <string name="export_saved_several">每個片段都是 Movies/Kerf 中的獨立影片。原始影片維持不變。</string>
     <string name="export_failed">匯出失敗</string>
     <string name="export_channel">匯出</string>
     <string name="export_error_unsupported">Kerf 目前還無法無損剪接這個檔案（檔案結構較特殊）。</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro 已解鎖。</string>
     <string name="restore_none">找不到這個 Google 帳戶的 Kerf Pro 購買記錄。</string>
     <string name="restore_unavailable">目前無法連線至 Google Play，請稍後再試。</string>
-    <string name="pro_explain">免費：剪掉影片的開頭和結尾。不限長度，無損匯出。\n\nKerf Pro：還能剪掉中間的片段，想剪幾段都可以，把多部影片依序接在一起，並選擇要保留的音軌和字幕。\n\nKerf Pro 為一次性購買，價格 %1$s。沒有訂閱，沒有廣告。日後新增的 Pro 功能也包含在內。</string>
+    <string name="pro_explain">免費：剪掉影片的開頭和結尾。不限長度，無損匯出。\n\nKerf Pro：還能剪掉中間的片段，想剪幾段都可以，每個片段可各存成一支影片，把多部影片依序接在一起，並選擇要保留的音軌和字幕。\n\nKerf Pro 為一次性購買，價格 %1$s。沒有訂閱，沒有廣告。日後新增的 Pro 功能也包含在內。</string>
     <string name="pro_price_unknown">幾歐元（目前無法連線至 Google Play）</string>
     <string name="pro_unlocked">Kerf Pro 已解鎖。感謝你支持 Kerf！</string>
     <string name="pro_pending">你的購買項目正在等待付款。付款完成後，Kerf Pro 會立即解鎖。</string>

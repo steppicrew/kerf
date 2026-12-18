@@ -69,4 +69,22 @@ class SequenceTest {
         assertEquals(listOf(2 * S to 6 * S), moved.segments.map { it.startUs to it.endUs })
         assertThrows(IllegalArgumentException::class.java) { both.moveTo(edit, single) }
     }
+
+    @Test
+    fun `pieces are the parts one by one, a part across the join in both files`() {
+        // Keeps 2..4 s and 8..12 s: the second runs from the first video's 8 s into the second's 2.5 s.
+        val edit =
+            Edit
+                .of(both.source)
+                .remove(both.source, Selection(0, 2 * S))
+                .let { (it as CutResult.Done).edit }
+                .remove(both.source, Selection(4 * S, 8 * S))
+                .let { (it as CutResult.Done).edit }
+                .remove(both.source, Selection(12 * S, both.source.durationUs))
+                .let { (it as CutResult.Done).edit }
+        val pieces = both.pieces(edit)
+        assertEquals(2, pieces.size)
+        assertEquals(listOf(Segment("a.mp4", 2 * S, 4 * S)), pieces[0].segments)
+        assertEquals(listOf(Segment("a.mp4", 8 * S, 10 * S), Segment("b.mp4", S / 2, 5 * S / 2)), pieces[1].segments)
+    }
 }

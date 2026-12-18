@@ -53,6 +53,7 @@ The free version must be genuinely useful – a crippled free tier leads to bad 
 | Concatenate videos                         |  –   |  ✓  |
 | Smart cut                                  |  –   |  ✓  |
 | Track handling (choose audio/subtitles)    |  –   |  ✓  |
+| Save each kept part as its own video       |  –   |  ✓  |
 | Future: batch processing, presets          |  –   |  ✓  |
 
 Open question: alternatively allow multi-segment / concatenation in free with a small
@@ -191,6 +192,13 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   ≈ 45 dB PSNR from the phone's hardware encoder. ffmpeg's `-ss` is imprecise in MKV and with
   B-frames, so compare by frame hashes, not PSNR pairs.
 - Debug: `--ez kerf.debug.smartcut true` (with `kerf.debug.pro true`) before `keep` / `remove`.
+
+### Separate videos (Pro)
+- Save with several kept parts asks: one video, or one per part (`SaveLayoutDialog`,
+  `Entitlement.allowsSeparateFiles`). `Sequence.pieces(edit)` gives one real edit per kept part (a part
+  across a join stays one); `Exporter` writes them one after another as "name (Kerf 1).mp4", … and
+  removes those already written if a later one fails or is cancelled.
+- Debug: `--ez kerf.debug.separate true` with `kerf.debug.keep`.
 
 ### Result preview
 - ExoPlayer playlist of `MediaItem`s with `ClippingConfiguration`, one per segment;

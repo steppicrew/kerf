@@ -3,6 +3,7 @@ package de.steppicrew.kerf.export
 import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.DocumentsContract
 import android.util.Log
 import de.steppicrew.kerf.edit.Edit
 import de.steppicrew.kerf.edit.Segment
@@ -23,6 +24,7 @@ import de.steppicrew.kerf.mp4.streams
 import de.steppicrew.kerf.settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -42,20 +44,43 @@ class Exporter(
     private val context: Context,
 ) {
     /**
-     * Exports [edit] without the first video's tracks in [drop] (indices from [streams]);
-     * [onProgress] gets 0..1. Returns the new video's URI. Cancellable.
+     * Exports each of [pieces] as a video of its own (one piece: the whole edit as one video), without
+     * the first video's tracks in [drop] (indices from [streams]); [onProgress] gets 0..1 over all.
+     * Returns the new videos' URIs. Cancellable; cancelled or failed, none of them is left behind.
      */
     suspend fun export(
-        edit: Edit,
+        pieces: List<Edit>,
         drop: Set<Int>,
         onProgress: (Float) -> Unit,
-    ): Uri {
-        val uris = edit.segments.map { it.sourceUri }.distinct()
-        val segments =
-            withContext(
-                Dispatchers.IO,
-            ) { edit.segments.map { RemuxSegment(uris.indexOf(it.sourceUri), it.startUs, it.endUs, head(edit, it)) } }
-        return export(uris, segments, drop, onProgress)
+    ): List<Uri> {
+        val saved = mutableListOf<Uri>()
+        var complete = false
+        try {
+            for ((i, edit) in pieces.withIndex()) {
+                val uris = edit.segments.map { it.sourceUri }.distinct()
+                val segments =
+                    withContext(
+                        Dispatchers.IO,
+                    ) { edit.segments.map { RemuxSegment(uris.indexOf(it.sourceUri), it.startUs, it.endUs, head(edit, it)) } }
+                val number = if (pieces.size > 1) i + 1 else null
+                saved += export(uris, segments, drop, number) { onProgress((i + it) / pieces.size) }
+            }
+            complete = true
+        } finally {
+            if (!complete) withContext(NonCancellable + Dispatchers.IO) { saved.forEach { delete(it) } }
+        }
+        return saved
+    }
+
+    /** Removes a video this export finished, from MediaStore or the chosen folder. */
+    private fun delete(uri: Uri) {
+        runCatching {
+            if (DocumentsContract.isDocumentUri(context, uri)) {
+                DocumentsContract.deleteDocument(context.contentResolver, uri)
+            } else {
+                context.contentResolver.delete(uri, null, null)
+            }
+        }.onFailure { Log.w("Kerf", "Cannot remove $uri", it) }
     }
 
     /**
@@ -75,11 +100,12 @@ class Exporter(
         return ReencodedHead(head.frames.map { it.data }, head.parameterSets)
     }
 
-    /** Exports [segments] of [uris] as planned, smart cut heads included. */
+    /** Exports [segments] of [uris] as planned, smart cut heads included; [number] goes into the name. */
     private suspend fun export(
         uris: List<String>,
         segments: List<RemuxSegment>,
         drop: Set<Int>,
+        number: Int?,
         onProgress: (Float) -> Unit,
     ): Uri =
         withContext(Dispatchers.IO) {
@@ -87,7 +113,7 @@ class Exporter(
             try {
                 val sources = descriptors.map { FileChannelSource(FileInputStream(it.fileDescriptor).channel) }
                 val plan = plan(sources, segments, drop)
-                val name = displayName(Uri.parse(uris.first()), plan.extension)
+                val name = displayName(Uri.parse(uris.first()), plan.extension, number)
                 val folder = context.settings.exportFolder.value
                 val target = if (folder != null) FolderTarget(context, folder, name) else MediaStoreTarget(context, name, plan.mimeType)
                 var published: Uri? = null
@@ -200,13 +226,14 @@ class Exporter(
         }
     }
 
-    /** "<source name> (Kerf).<extension>"; a number is added if that name is taken. */
+    /** "<source name> (Kerf).<extension>", or "(Kerf 2)" for the second of several; a number is added if that name is taken. */
     private fun displayName(
         source: Uri,
         extension: String,
+        number: Int?,
     ): String {
         val name = context.displayName(source) ?: "video"
-        return name.substringBeforeLast('.') + " (Kerf).$extension"
+        return name.substringBeforeLast('.') + (if (number == null) " (Kerf)" else " (Kerf $number)") + ".$extension"
     }
 
     private companion object {

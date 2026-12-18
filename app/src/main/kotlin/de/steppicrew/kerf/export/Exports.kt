@@ -23,10 +23,14 @@ sealed interface ExportState {
         val progress: Float,
     ) : ExportState
 
+    /** Saved: one video, or with [uris] several, one per kept part. */
     data class Done(
-        val uri: Uri,
+        val uris: List<Uri>,
         val mimeType: String,
-    ) : ExportState
+    ) : ExportState {
+        val uri: Uri get() = uris.first()
+        val several: Boolean get() = uris.size > 1
+    }
 
     data class Failed(
         val reason: ExportError,
@@ -53,9 +57,9 @@ class Exports(
     @Volatile
     var screenVisible = false
 
-    /** Exports [edit] without the first video's tracks in [drop]. */
+    /** Exports each of [pieces] as a video, without the first video's tracks in [drop]. */
     fun export(
-        edit: Edit,
+        pieces: List<Edit>,
         drop: Set<Int> = emptySet(),
     ) {
         if (job?.isActive == true) return
@@ -65,8 +69,8 @@ class Exports(
             scope.launch {
                 _state.value =
                     try {
-                        val uri = exporter.export(edit, drop) { _state.value = ExportState.Running(it) }
-                        ExportState.Done(uri, context.contentResolver.getType(uri) ?: "video/*")
+                        val uris = exporter.export(pieces, drop) { _state.value = ExportState.Running(it) }
+                        ExportState.Done(uris, context.contentResolver.getType(uris.first()) ?: "video/*")
                     } catch (e: CancellationException) {
                         _state.value = ExportState.Idle
                         throw e

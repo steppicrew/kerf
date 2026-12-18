@@ -127,10 +127,13 @@ class ExportService : Service() {
                 .setDataAndType(state.uri, state.mimeType)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         return builder()
-            .setContentTitle(getString(R.string.export_done))
-            .setContentText(getString(R.string.export_saved_to))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.export_saved_to)))
-            .setContentIntent(PendingIntent.getActivity(this, 0, view, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setContentTitle(getString(if (state.several) R.string.export_done_several else R.string.export_done))
+            .setContentText(getString(if (state.several) R.string.export_saved_several else R.string.export_saved_to))
+            .setStyle(
+                NotificationCompat.BigTextStyle().bigText(
+                    getString(if (state.several) R.string.export_saved_several else R.string.export_saved_to),
+                ),
+            ).setContentIntent(PendingIntent.getActivity(this, 0, view, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             .setAutoCancel(true)
             .build()
     }

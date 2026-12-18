@@ -30,6 +30,12 @@
     <string name="export_done">Vidéo enregistrée</string>
     <string name="export_saved_to">La vidéo coupée se trouve dans Movies/Kerf. L’original n’est pas modifié.</string>
     <string name="export_open">Ouvrir</string>
+    <string name="save_layout_title">Enregistrer les parties</string>
+    <string name="save_layout_hint">Ton montage garde plusieurs parties. Les enregistrer en une seule vidéo, ou chaque partie comme une vidéo à part ?</string>
+    <string name="save_layout_one">Une vidéo</string>
+    <string name="save_layout_separate">Une vidéo par partie</string>
+    <string name="export_done_several">Vidéos enregistrées</string>
+    <string name="export_saved_several">Chaque partie est une vidéo à part dans Movies/Kerf. L’original n’est pas modifié.</string>
     <string name="export_failed">Échec de l’exportation</string>
     <string name="export_channel">Exportations</string>
     <string name="export_error_unsupported">Kerf ne peut pas encore couper ce fichier sans perte (sa structure est inhabituelle).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro est débloqué.</string>
     <string name="restore_none">Aucun achat de Kerf Pro trouvé pour ce compte Google.</string>
     <string name="restore_unavailable">Google Play est injoignable pour le moment. Réessayez plus tard.</string>
-    <string name="pro_explain">Gratuit : raccourcir une vidéo en coupant son début et sa fin. Sans limite de durée, et l’exportation est sans perte.\n\nKerf Pro : couper aussi des passages au milieu, autant que vous voulez, assembler des vidéos à la suite et choisir les pistes audio et sous-titres à conserver.\n\nKerf Pro est un achat unique de %1$s. Pas d’abonnement, pas de publicité. Les fonctions Pro ajoutées plus tard sont incluses.</string>
+    <string name="pro_explain">Gratuit : raccourcir une vidéo en coupant son début et sa fin. Sans limite de durée, et l’exportation est sans perte.\n\nKerf Pro : couper aussi des passages au milieu, autant que vous voulez, enregistrer chaque partie comme une vidéo à part, assembler des vidéos à la suite et choisir les pistes audio et sous-titres à conserver.\n\nKerf Pro est un achat unique de %1$s. Pas d’abonnement, pas de publicité. Les fonctions Pro ajoutées plus tard sont incluses.</string>
     <string name="pro_price_unknown">quelques euros (Google Play est injoignable pour le moment)</string>
     <string name="pro_unlocked">Kerf Pro est débloqué. Merci de soutenir Kerf !</string>
     <string name="pro_pending">Votre achat est en attente de paiement. Kerf Pro sera débloqué dès qu’il sera payé.</string>

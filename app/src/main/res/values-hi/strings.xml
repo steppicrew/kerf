@@ -30,6 +30,12 @@
     <string name="export_done">वीडियो सेव हो गया</string>
     <string name="export_saved_to">कटा हुआ वीडियो Movies/Kerf में है। मूल वीडियो में कोई बदलाव नहीं हुआ।</string>
     <string name="export_open">खोलें</string>
+    <string name="save_layout_title">हिस्से सेव करें</string>
+    <string name="save_layout_hint">आपके एडिट में कई हिस्से हैं। क्या आप उन्हें जोड़कर एक वीडियो के रूप में सेव करना चाहते हैं, या हर हिस्से को अलग वीडियो के रूप में?</string>
+    <string name="save_layout_one">एक वीडियो</string>
+    <string name="save_layout_separate">हर हिस्से का एक वीडियो</string>
+    <string name="export_done_several">वीडियो सेव हो गए</string>
+    <string name="export_saved_several">हर हिस्सा Movies/Kerf में एक अलग वीडियो है। मूल वीडियो में कोई बदलाव नहीं हुआ।</string>
     <string name="export_failed">एक्सपोर्ट नहीं हो सका</string>
     <string name="export_channel">एक्सपोर्ट</string>
     <string name="export_error_unsupported">Kerf अभी इस फ़ाइल को बिना क्वालिटी खोए नहीं काट सकता (इसकी बनावट असामान्य है)।</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro अनलॉक है।</string>
     <string name="restore_none">इस Google खाते के लिए Kerf Pro की कोई खरीदारी नहीं मिली।</string>
     <string name="restore_unavailable">अभी Google Play से कनेक्ट नहीं हो पा रहा है। बाद में फिर से कोशिश करें।</string>
-    <string name="pro_explain">मुफ़्त: वीडियो का शुरुआती और आख़िरी हिस्सा काटकर उसे छोटा करें। लंबाई की कोई सीमा नहीं, और एक्सपोर्ट में क्वालिटी नहीं घटती।\n\nKerf Pro: बीच के हिस्से भी काटें, जितने चाहें, कई वीडियो एक के बाद एक जोड़ें, और चुनें कि कौन-से ऑडियो ट्रैक और सबटाइटल रखने हैं।\n\nKerf Pro, %1$s की एक बार की खरीदारी है। कोई सदस्यता नहीं, कोई विज्ञापन नहीं। बाद में जोड़ी जाने वाली Pro सुविधाएं भी शामिल हैं।</string>
+    <string name="pro_explain">मुफ़्त: वीडियो का शुरुआती और आख़िरी हिस्सा काटकर उसे छोटा करें। लंबाई की कोई सीमा नहीं, और एक्सपोर्ट में क्वालिटी नहीं घटती।\n\nKerf Pro: बीच के हिस्से भी काटें, जितने चाहें, हर हिस्से को अलग वीडियो के रूप में सेव करें, कई वीडियो एक के बाद एक जोड़ें, और चुनें कि कौन-से ऑडियो ट्रैक और सबटाइटल रखने हैं।\n\nKerf Pro, %1$s की एक बार की खरीदारी है। कोई सदस्यता नहीं, कोई विज्ञापन नहीं। बाद में जोड़ी जाने वाली Pro सुविधाएं भी शामिल हैं।</string>
     <string name="pro_price_unknown">कुछ यूरो (अभी Google Play से कनेक्ट नहीं हो पा रहा है)</string>
     <string name="pro_unlocked">Kerf Pro अनलॉक है। Kerf का साथ देने के लिए धन्यवाद!</string>
     <string name="pro_pending">आपकी खरीदारी पेमेंट का इंतज़ार कर रही है। पेमेंट होते ही Kerf Pro अनलॉक हो जाएगा।</string>

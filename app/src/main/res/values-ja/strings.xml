@@ -30,6 +30,12 @@
     <string name="export_done">動画を保存しました</string>
     <string name="export_saved_to">カットした動画は Movies/Kerf にあります。元の動画は変更されません。</string>
     <string name="export_open">開く</string>
+    <string name="save_layout_title">パートを保存</string>
+    <string name="save_layout_hint">編集には複数のパートがあります。1本の動画にまとめて保存しますか、それともパートごとに別の動画として保存しますか？</string>
+    <string name="save_layout_one">1本の動画</string>
+    <string name="save_layout_separate">パートごとに1本</string>
+    <string name="export_done_several">動画を保存しました</string>
+    <string name="export_saved_several">各パートは Movies/Kerf に別々の動画として保存されています。元の動画は変更されません。</string>
     <string name="export_failed">書き出しに失敗しました</string>
     <string name="export_channel">書き出し</string>
     <string name="export_error_unsupported">Kerf はこのファイルをまだ無劣化でカットできません（構造が特殊です）。</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro のロックが解除されました。</string>
     <string name="restore_none">この Google アカウントでは Kerf Pro の購入が見つかりません。</string>
     <string name="restore_unavailable">現在 Google Play に接続できません。しばらくしてからもう一度お試しください。</string>
-    <string name="pro_explain">無料: 動画の最初と最後を切り取ってトリミングできます。長さの制限はなく、書き出しは無劣化です。\n\nKerf Pro: 途中の部分もいくつでもカットでき、複数の動画を順につなげたり、残す音声トラックと字幕を選んだりすることもできます。\n\nKerf Pro は %1$s の買い切りです。サブスクリプションも広告もありません。今後追加される Pro 機能も含まれます。</string>
+    <string name="pro_explain">無料: 動画の最初と最後を切り取ってトリミングできます。長さの制限はなく、書き出しは無劣化です。\n\nKerf Pro: 途中の部分もいくつでもカットでき、パートごとに別の動画として保存したり、複数の動画を順につなげたり、残す音声トラックと字幕を選んだりすることもできます。\n\nKerf Pro は %1$s の買い切りです。サブスクリプションも広告もありません。今後追加される Pro 機能も含まれます。</string>
     <string name="pro_price_unknown">数ユーロ（現在 Google Play に接続できません）</string>
     <string name="pro_unlocked">Kerf Pro のロックが解除されています。Kerf を応援していただきありがとうございます！</string>
     <string name="pro_pending">ご購入はお支払い待ちです。お支払いが完了するとすぐに Kerf Pro のロックが解除されます。</string>

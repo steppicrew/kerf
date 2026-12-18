@@ -30,6 +30,12 @@
     <string name="export_done">Film zapisany</string>
     <string name="export_saved_to">Przycięty film jest w folderze Movies/Kerf. Oryginał pozostaje bez zmian.</string>
     <string name="export_open">Otwórz</string>
+    <string name="save_layout_title">Zapisz fragmenty</string>
+    <string name="save_layout_hint">Twoja edycja zachowuje kilka fragmentów. Zapisać je razem jako jeden film czy każdy fragment jako osobny film?</string>
+    <string name="save_layout_one">Jeden film</string>
+    <string name="save_layout_separate">Film na każdy fragment</string>
+    <string name="export_done_several">Filmy zapisane</string>
+    <string name="export_saved_several">Każdy fragment jest osobnym filmem w folderze Movies/Kerf. Oryginał pozostaje bez zmian.</string>
     <string name="export_failed">Eksport się nie powiódł</string>
     <string name="export_channel">Eksporty</string>
     <string name="export_error_unsupported">Kerf nie potrafi jeszcze przyciąć tego pliku bezstratnie (ma nietypową strukturę).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro jest odblokowany.</string>
     <string name="restore_none">Nie znaleziono zakupu Kerf Pro dla tego konta Google.</string>
     <string name="restore_unavailable">Google Play jest teraz niedostępny. Spróbuj ponownie później.</string>
-    <string name="pro_explain">Za darmo: przytnij film, odcinając jego początek i koniec. Bez limitu długości, a eksport jest bezstratny.\n\nKerf Pro: wycinaj też fragmenty ze środka, ile tylko chcesz, łącz filmy jeden po drugim i wybieraj, które ścieżki dźwiękowe i napisy zachować.\n\nKerf Pro to jednorazowy zakup za %1$s. Bez subskrypcji, bez reklam. Funkcje Pro dodane później są w cenie.</string>
+    <string name="pro_explain">Za darmo: przytnij film, odcinając jego początek i koniec. Bez limitu długości, a eksport jest bezstratny.\n\nKerf Pro: wycinaj też fragmenty ze środka, ile tylko chcesz, zapisuj każdy fragment jako osobny film, łącz filmy jeden po drugim i wybieraj, które ścieżki dźwiękowe i napisy zachować.\n\nKerf Pro to jednorazowy zakup za %1$s. Bez subskrypcji, bez reklam. Funkcje Pro dodane później są w cenie.</string>
     <string name="pro_price_unknown">kilka euro (Google Play jest teraz niedostępny)</string>
     <string name="pro_unlocked">Kerf Pro jest odblokowany. Dziękujemy za wsparcie Kerf!</string>
     <string name="pro_pending">Twój zakup czeka na płatność. Kerf Pro zostanie odblokowany, gdy tylko zostanie opłacony.</string>

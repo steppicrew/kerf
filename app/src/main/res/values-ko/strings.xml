@@ -30,6 +30,12 @@
     <string name="export_done">동영상 저장됨</string>
     <string name="export_saved_to">잘라낸 동영상은 Movies/Kerf에 있습니다. 원본은 바뀌지 않습니다.</string>
     <string name="export_open">열기</string>
+    <string name="save_layout_title">구간 저장</string>
+    <string name="save_layout_hint">편집에 여러 구간이 있습니다. 하나의 동영상으로 합쳐 저장할까요, 아니면 구간마다 별도의 동영상으로 저장할까요?</string>
+    <string name="save_layout_one">동영상 하나</string>
+    <string name="save_layout_separate">구간마다 동영상 하나</string>
+    <string name="export_done_several">동영상 저장됨</string>
+    <string name="export_saved_several">각 구간은 Movies/Kerf에 별도의 동영상으로 있습니다. 원본은 바뀌지 않습니다.</string>
     <string name="export_failed">내보내기 실패</string>
     <string name="export_channel">내보내기</string>
     <string name="export_error_unsupported">Kerf는 아직 이 파일을 무손실로 자를 수 없습니다(구조가 특이합니다).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro가 잠금 해제되었습니다.</string>
     <string name="restore_none">이 Google 계정에서 Kerf Pro 구매를 찾을 수 없습니다.</string>
     <string name="restore_unavailable">지금은 Google Play에 연결할 수 없습니다. 나중에 다시 시도하세요.</string>
-    <string name="pro_explain">무료: 동영상의 앞부분과 끝부분을 잘라 다듬을 수 있습니다. 길이 제한이 없으며 무손실로 내보냅니다.\n\nKerf Pro: 중간 부분도 원하는 만큼 잘라내고, 여러 동영상을 차례로 이어 붙이고, 유지할 오디오 트랙과 자막을 고를 수 있습니다.\n\nKerf Pro는 %1$s의 일회성 구매입니다. 구독도 광고도 없습니다. 나중에 추가되는 Pro 기능도 포함됩니다.</string>
+    <string name="pro_explain">무료: 동영상의 앞부분과 끝부분을 잘라 다듬을 수 있습니다. 길이 제한이 없으며 무손실로 내보냅니다.\n\nKerf Pro: 중간 부분도 원하는 만큼 잘라내 구간마다 별도의 동영상으로 저장하고, 여러 동영상을 차례로 이어 붙이고, 유지할 오디오 트랙과 자막을 고를 수 있습니다.\n\nKerf Pro는 %1$s의 일회성 구매입니다. 구독도 광고도 없습니다. 나중에 추가되는 Pro 기능도 포함됩니다.</string>
     <string name="pro_price_unknown">몇 유로(지금은 Google Play에 연결할 수 없음)</string>
     <string name="pro_unlocked">Kerf Pro가 잠금 해제되었습니다. Kerf를 응원해 주셔서 감사합니다!</string>
     <string name="pro_pending">구매가 결제를 기다리고 있습니다. 결제가 완료되면 바로 Kerf Pro가 잠금 해제됩니다.</string>

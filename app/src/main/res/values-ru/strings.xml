@@ -30,6 +30,12 @@
     <string name="export_done">Видео сохранено</string>
     <string name="export_saved_to">Обрезанное видео находится в папке Movies/Kerf. Оригинал не изменён.</string>
     <string name="export_open">Открыть</string>
+    <string name="save_layout_title">Сохранить фрагменты</string>
+    <string name="save_layout_hint">В вашем монтаже несколько фрагментов. Сохранить их одним видео или каждый фрагмент отдельным видео?</string>
+    <string name="save_layout_one">Одно видео</string>
+    <string name="save_layout_separate">Видео на каждый фрагмент</string>
+    <string name="export_done_several">Видео сохранены</string>
+    <string name="export_saved_several">Каждый фрагмент — отдельное видео в папке Movies/Kerf. Оригинал не изменён.</string>
     <string name="export_failed">Ошибка экспорта</string>
     <string name="export_channel">Экспорт</string>
     <string name="export_error_unsupported">Kerf пока не может обрезать этот файл без потерь (у него необычная структура).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro разблокирован.</string>
     <string name="restore_none">Для этого аккаунта Google покупка Kerf Pro не найдена.</string>
     <string name="restore_unavailable">Сейчас Google Play недоступен. Повторите попытку позже.</string>
-    <string name="pro_explain">Бесплатно: обрезка видео — удаление начала и конца. Без ограничения длительности, экспорт без потерь.\n\nKerf Pro: также вырезайте фрагменты из середины, сколько угодно, склеивайте видео одно за другим и выбирайте, какие аудиодорожки и субтитры оставить.\n\nKerf Pro — разовая покупка за %1$s. Без подписки и без рекламы. Функции Pro, добавленные позже, включены.</string>
+    <string name="pro_explain">Бесплатно: обрезка видео — удаление начала и конца. Без ограничения длительности, экспорт без потерь.\n\nKerf Pro: также вырезайте фрагменты из середины, сколько угодно, сохраняйте каждый фрагмент отдельным видео, склеивайте видео одно за другим и выбирайте, какие аудиодорожки и субтитры оставить.\n\nKerf Pro — разовая покупка за %1$s. Без подписки и без рекламы. Функции Pro, добавленные позже, включены.</string>
     <string name="pro_price_unknown">несколько евро (сейчас Google Play недоступен)</string>
     <string name="pro_unlocked">Kerf Pro разблокирован. Спасибо за поддержку Kerf!</string>
     <string name="pro_pending">Ваша покупка ожидает оплаты. Kerf Pro будет разблокирован сразу после оплаты.</string>

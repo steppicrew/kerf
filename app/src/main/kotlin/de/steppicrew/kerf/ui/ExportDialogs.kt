@@ -25,7 +25,6 @@ import de.steppicrew.kerf.export.message
 @Composable
 fun ExportDialogs(viewModel: ExportViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     when (val s = state) {
         ExportState.Idle -> Unit
         is ExportState.Running -> {
@@ -46,23 +45,19 @@ fun ExportDialogs(viewModel: ExportViewModel) {
         is ExportState.Done ->
             AlertDialog(
                 onDismissRequest = viewModel::dismiss,
-                title = { Text(stringResource(R.string.export_done)) },
-                text = { Text(stringResource(R.string.export_saved_to)) },
+                title = { Text(stringResource(if (s.several) R.string.export_done_several else R.string.export_done)) },
+                text = { Text(stringResource(if (s.several) R.string.export_saved_several else R.string.export_saved_to)) },
+                // Several videos: no single one to open.
                 confirmButton = {
-                    TextButton(onClick = {
-                        val view =
-                            Intent(Intent.ACTION_VIEW)
-                                .setDataAndType(s.uri, s.mimeType)
-                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        try {
-                            context.startActivity(view)
-                        } catch (_: ActivityNotFoundException) {
-                            // No video player installed; the file is saved either way.
-                        }
-                        viewModel.dismiss()
-                    }) { Text(stringResource(R.string.export_open)) }
+                    if (s.several) {
+                        TextButton(onClick = viewModel::dismiss) { Text(stringResource(R.string.ok)) }
+                    } else {
+                        OpenButton(s, viewModel)
+                    }
                 },
-                dismissButton = { TextButton(onClick = viewModel::dismiss) { Text(stringResource(R.string.ok)) } },
+                dismissButton = {
+                    if (!s.several) TextButton(onClick = viewModel::dismiss) { Text(stringResource(R.string.ok)) }
+                },
             )
         is ExportState.Failed ->
             AlertDialog(
@@ -75,3 +70,24 @@ fun ExportDialogs(viewModel: ExportViewModel) {
 }
 
 private const val PERCENT = 100
+
+/** Opens the saved video in a player. */
+@Composable
+private fun OpenButton(
+    s: ExportState.Done,
+    viewModel: ExportViewModel,
+) {
+    val context = LocalContext.current
+    TextButton(onClick = {
+        val view =
+            Intent(Intent.ACTION_VIEW)
+                .setDataAndType(s.uri, s.mimeType)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        try {
+            context.startActivity(view)
+        } catch (_: ActivityNotFoundException) {
+            // No video player installed; the file is saved either way.
+        }
+        viewModel.dismiss()
+    }) { Text(stringResource(R.string.export_open)) }
+}

@@ -77,6 +77,12 @@ class Sequence(
         return Edit.of(parts, segments)
     }
 
+    /**
+     * Each of [edit]'s segments as an edit of the real files of its own, to save as a video of its
+     * own; a segment running across a join stays one, in two real segments.
+     */
+    fun pieces(edit: Edit): List<Edit> = edit.segments.map { real(Edit.of(listOf(edit.source(it)), listOf(it))) }
+
     /** This sequence with [next] appended. */
     fun append(next: Source): Sequence = Sequence(parts + next.withSmartCut(parts.first().smartCut))
 

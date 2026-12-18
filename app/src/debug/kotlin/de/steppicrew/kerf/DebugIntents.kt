@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
  * - `kerf.debug.tool cut_points` moves cut points instead of the playhead (selects the nearest)
  * - `kerf.debug.keep a:b,…`    keeps those ranges (starts snapped back to keyframes, or frames with smart cut) and exports
  * - `kerf.debug.drop i,…`      with `keep`: leaves out those tracks of the first video (indices in its track list)
+ * - `--ez kerf.debug.separate true` with `keep`: saves each kept range as a video of its own
  * - `--ez kerf.debug.save true` taps Save: opens the track sheet if the video has tracks to choose
  */
 object DebugIntents {
@@ -78,8 +79,14 @@ object DebugIntents {
                     ?.map { it.trim().toInt() }
                     ?.toSet()
                     .orEmpty()
-            intent.getStringExtra("kerf.debug.keep")?.let { keepAndExport(editor, export, it, drop) }
-            if (intent.getBooleanExtra("kerf.debug.save", false)) export.save((editor.state.value as EditorState.Ready).realEdit)
+            intent.getStringExtra("kerf.debug.keep")?.let {
+                keepAndExport(editor, export, it, drop, intent.getBooleanExtra("kerf.debug.separate", false))
+            }
+            if (intent.getBooleanExtra("kerf.debug.save", false)) {
+                (editor.state.value as EditorState.Ready).let {
+                    export.save(it.realEdit, it.sequence.pieces(it.edit))
+                }
+            }
             Log.i("Kerf", "debug scene ready") // scripts/store-screenshots.sh waits for this line
         }
     }
@@ -126,6 +133,7 @@ object DebugIntents {
         export: ExportViewModel,
         keep: String,
         drop: Set<Int>,
+        separate: Boolean,
     ) {
         val sequence = (editor.state.value as EditorState.Ready).sequence
         val source = sequence.source
@@ -137,6 +145,6 @@ object DebugIntents {
         ranges.zipWithNext().forEach { (a, b) -> edit = edit.removeRange(source.uri, a.second, b.first) }
         val real = sequence.real(edit)
         Log.i("Kerf", "debug export of ${real.segments} without tracks $drop")
-        export.export(real, drop)
+        export.export(if (separate) sequence.pieces(edit) else listOf(real), drop)
     }
 }

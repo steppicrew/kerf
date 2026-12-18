@@ -30,6 +30,12 @@
     <string name="export_done">Video opgeslagen</string>
     <string name="export_saved_to">De geknipte video staat in Movies/Kerf. Het origineel blijft ongewijzigd.</string>
     <string name="export_open">Openen</string>
+    <string name="save_layout_title">Delen opslaan</string>
+    <string name="save_layout_hint">Je bewerking houdt meerdere delen. Sla je ze samen op als één video, of elk deel als eigen video?</string>
+    <string name="save_layout_one">Eén video</string>
+    <string name="save_layout_separate">Eén video per deel</string>
+    <string name="export_done_several">Video\'s opgeslagen</string>
+    <string name="export_saved_several">Elk deel staat als eigen video in Movies/Kerf. Het origineel blijft ongewijzigd.</string>
     <string name="export_failed">Exporteren mislukt</string>
     <string name="export_channel">Exports</string>
     <string name="export_error_unsupported">Kerf kan dit bestand nog niet verliesvrij knippen (het heeft een ongebruikelijke structuur).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro is ontgrendeld.</string>
     <string name="restore_none">Geen aankoop van Kerf Pro gevonden voor dit Google-account.</string>
     <string name="restore_unavailable">Google Play is nu niet bereikbaar. Probeer het later opnieuw.</string>
-    <string name="pro_explain">Gratis: een video inkorten door het begin en einde weg te knippen. Geen lengtelimiet, en de export is verliesvrij.\n\nKerf Pro: knip ook delen uit het midden, zoveel als je wilt, voeg video’s achter elkaar samen en kies welke audiosporen en ondertitels blijven.\n\nKerf Pro is een eenmalige aankoop van %1$s. Geen abonnement, geen advertenties. Pro-functies die later worden toegevoegd, zijn inbegrepen.</string>
+    <string name="pro_explain">Gratis: een video inkorten door het begin en einde weg te knippen. Geen lengtelimiet, en de export is verliesvrij.\n\nKerf Pro: knip ook delen uit het midden, zoveel als je wilt, sla elk deel op als eigen video, voeg video’s achter elkaar samen en kies welke audiosporen en ondertitels blijven.\n\nKerf Pro is een eenmalige aankoop van %1$s. Geen abonnement, geen advertenties. Pro-functies die later worden toegevoegd, zijn inbegrepen.</string>
     <string name="pro_price_unknown">een paar euro (Google Play is nu niet bereikbaar)</string>
     <string name="pro_unlocked">Kerf Pro is ontgrendeld. Bedankt dat je Kerf steunt!</string>
     <string name="pro_pending">Je aankoop wacht op betaling. Kerf Pro wordt ontgrendeld zodra er betaald is.</string>

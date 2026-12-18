@@ -30,6 +30,12 @@
     <string name="export_done">Vídeo guardado</string>
     <string name="export_saved_to">El vídeo cortado está en Movies/Kerf. El original no cambia.</string>
     <string name="export_open">Abrir</string>
+    <string name="save_layout_title">Guardar partes</string>
+    <string name="save_layout_hint">Tu edición conserva varias partes. ¿Quieres guardarlas unidas en un vídeo o cada parte como un vídeo propio?</string>
+    <string name="save_layout_one">Un vídeo</string>
+    <string name="save_layout_separate">Un vídeo por parte</string>
+    <string name="export_done_several">Vídeos guardados</string>
+    <string name="export_saved_several">Cada parte es un vídeo propio en Movies/Kerf. El original no cambia.</string>
     <string name="export_failed">Error al exportar</string>
     <string name="export_channel">Exportaciones</string>
     <string name="export_error_unsupported">Kerf aún no puede cortar este archivo sin pérdidas (tiene una estructura poco habitual).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro está desbloqueado.</string>
     <string name="restore_none">No se ha encontrado ninguna compra de Kerf Pro para esta cuenta de Google.</string>
     <string name="restore_unavailable">Ahora mismo no se puede acceder a Google Play. Inténtalo más tarde.</string>
-    <string name="pro_explain">Gratis: recorta un vídeo quitando su principio y su final. Sin límite de duración, y la exportación es sin pérdidas.\n\nKerf Pro: además, quita partes del medio, tantas como quieras, une vídeos uno tras otro y elige qué pistas de audio y subtítulos conservar.\n\nKerf Pro es una compra única de %1$s. Sin suscripción, sin anuncios. Las funciones Pro que se añadan más adelante están incluidas.</string>
+    <string name="pro_explain">Gratis: recorta un vídeo quitando su principio y su final. Sin límite de duración, y la exportación es sin pérdidas.\n\nKerf Pro: además, quita partes del medio, tantas como quieras, guarda cada parte como un vídeo propio, une vídeos uno tras otro y elige qué pistas de audio y subtítulos conservar.\n\nKerf Pro es una compra única de %1$s. Sin suscripción, sin anuncios. Las funciones Pro que se añadan más adelante están incluidas.</string>
     <string name="pro_price_unknown">unos pocos euros (ahora mismo no se puede acceder a Google Play)</string>
     <string name="pro_unlocked">Kerf Pro está desbloqueado. ¡Gracias por apoyar Kerf!</string>
     <string name="pro_pending">Tu compra está pendiente de pago. Kerf Pro se desbloquea en cuanto se pague.</string>

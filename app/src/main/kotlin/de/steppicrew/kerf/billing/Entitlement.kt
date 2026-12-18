@@ -112,6 +112,9 @@ class Entitlement(
     /** Leaving audio or subtitle tracks out when saving; without Pro, all are kept. */
     val allowsTrackSelection: Boolean get() = state.value.isPro
 
+    /** Saving each kept part as a video of its own, instead of one video. */
+    val allowsSeparateFiles: Boolean get() = state.value.isPro
+
     /** Asks Google Play what is owned, e.g. for "Restore purchase". Unreachable: the cache stays. */
     suspend fun refresh(): RestoreResult {
         val params = QueryPurchasesParams.newBuilder().setProductType(ProductType.INAPP).build()

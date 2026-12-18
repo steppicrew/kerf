@@ -93,10 +93,19 @@ fun EditorScreen(
                 FailedMessage(s.reason, openVideo)
             }
             is EditorState.Ready ->
-                Editor(viewModel, s, openVideo) { exportViewModel.save(s.realEdit) }
+                Editor(viewModel, s, openVideo) { exportViewModel.save(s.realEdit, s.sequence.pieces(s.edit)) }
         }
     }
     ExportDialogs(exportViewModel)
+    val layout by exportViewModel.layout.collectAsStateWithLifecycle()
+    layout?.let { pending ->
+        SaveLayoutDialog(
+            locked = proLocked(),
+            onShowPro = { viewModel.showPro(true) },
+            onChoose = exportViewModel::chooseLayout,
+            onDismiss = exportViewModel::dismissLayout,
+        )
+    }
     val choosing by exportViewModel.choosing.collectAsStateWithLifecycle()
     choosing?.let { pending ->
         TrackSheet(

@@ -30,6 +30,12 @@
     <string name="export_done">Video disimpan</string>
     <string name="export_saved_to">Video hasil potongan ada di Movies/Kerf. Video asli tidak berubah.</string>
     <string name="export_open">Buka</string>
+    <string name="save_layout_title">Simpan bagian</string>
+    <string name="save_layout_hint">Hasil edit Anda menyimpan beberapa bagian. Simpan sebagai satu video, atau setiap bagian sebagai video tersendiri?</string>
+    <string name="save_layout_one">Satu video</string>
+    <string name="save_layout_separate">Satu video per bagian</string>
+    <string name="export_done_several">Video disimpan</string>
+    <string name="export_saved_several">Setiap bagian menjadi video tersendiri di Movies/Kerf. Video asli tidak berubah.</string>
     <string name="export_failed">Ekspor gagal</string>
     <string name="export_channel">Ekspor</string>
     <string name="export_error_unsupported">Kerf belum dapat memotong file ini tanpa kehilangan kualitas (strukturnya tidak biasa).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro sudah terbuka.</string>
     <string name="restore_none">Tidak ditemukan pembelian Kerf Pro untuk Akun Google ini.</string>
     <string name="restore_unavailable">Google Play tidak dapat dijangkau saat ini. Coba lagi nanti.</string>
-    <string name="pro_explain">Gratis: pangkas video dengan memotong bagian awal dan akhirnya. Tanpa batas durasi, dan ekspor tanpa kehilangan kualitas.\n\nKerf Pro: potong juga bagian di tengah, sebanyak yang Anda mau, gabungkan beberapa video berurutan, dan pilih trek audio serta subtitel yang disimpan.\n\nKerf Pro adalah pembelian satu kali seharga %1$s. Tanpa langganan, tanpa iklan. Fitur Pro yang ditambahkan nanti sudah termasuk.</string>
+    <string name="pro_explain">Gratis: pangkas video dengan memotong bagian awal dan akhirnya. Tanpa batas durasi, dan ekspor tanpa kehilangan kualitas.\n\nKerf Pro: potong juga bagian di tengah, sebanyak yang Anda mau, simpan setiap bagian sebagai video tersendiri, gabungkan beberapa video berurutan, dan pilih trek audio serta subtitel yang disimpan.\n\nKerf Pro adalah pembelian satu kali seharga %1$s. Tanpa langganan, tanpa iklan. Fitur Pro yang ditambahkan nanti sudah termasuk.</string>
     <string name="pro_price_unknown">beberapa euro (Google Play tidak dapat dijangkau saat ini)</string>
     <string name="pro_unlocked">Kerf Pro sudah terbuka. Terima kasih telah mendukung Kerf!</string>
     <string name="pro_pending">Pembelian Anda menunggu pembayaran. Kerf Pro terbuka segera setelah dibayar.</string>

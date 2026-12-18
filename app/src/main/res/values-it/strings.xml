@@ -30,6 +30,12 @@
     <string name="export_done">Video salvato</string>
     <string name="export_saved_to">Il video tagliato si trova in Movies/Kerf. L’originale non cambia.</string>
     <string name="export_open">Apri</string>
+    <string name="save_layout_title">Salva le parti</string>
+    <string name="save_layout_hint">La tua modifica conserva più parti. Vuoi salvarle unite in un video o ogni parte come video a sé?</string>
+    <string name="save_layout_one">Un video</string>
+    <string name="save_layout_separate">Un video per parte</string>
+    <string name="export_done_several">Video salvati</string>
+    <string name="export_saved_several">Ogni parte è un video a sé in Movies/Kerf. L’originale non cambia.</string>
     <string name="export_failed">Esportazione non riuscita</string>
     <string name="export_channel">Esportazioni</string>
     <string name="export_error_unsupported">Kerf non può ancora tagliare questo file senza perdita (ha una struttura insolita).</string>
@@ -47,7 +53,7 @@
     <string name="restore_done">Kerf Pro è sbloccato.</string>
     <string name="restore_none">Nessun acquisto di Kerf Pro trovato per questo account Google.</string>
     <string name="restore_unavailable">Al momento Google Play non è raggiungibile. Riprova più tardi.</string>
-    <string name="pro_explain">Gratis: accorcia un video tagliandone l’inizio e la fine. Nessun limite di durata, e l’esportazione è senza perdita.\n\nKerf Pro: taglia anche parti nel mezzo, quante ne vuoi, unisci più video uno dopo l’altro e scegli quali tracce audio e sottotitoli tenere.\n\nKerf Pro è un acquisto unico di %1$s. Nessun abbonamento, nessuna pubblicità. Le funzioni Pro aggiunte in futuro sono incluse.</string>
+    <string name="pro_explain">Gratis: accorcia un video tagliandone l’inizio e la fine. Nessun limite di durata, e l’esportazione è senza perdita.\n\nKerf Pro: taglia anche parti nel mezzo, quante ne vuoi, salva ogni parte come video a sé, unisci più video uno dopo l’altro e scegli quali tracce audio e sottotitoli tenere.\n\nKerf Pro è un acquisto unico di %1$s. Nessun abbonamento, nessuna pubblicità. Le funzioni Pro aggiunte in futuro sono incluse.</string>
     <string name="pro_price_unknown">pochi euro (al momento Google Play non è raggiungibile)</string>
     <string name="pro_unlocked">Kerf Pro è sbloccato. Grazie per il tuo sostegno a Kerf!</string>
     <string name="pro_pending">Il tuo acquisto è in attesa di pagamento. Kerf Pro si sblocca non appena viene pagato.</string>

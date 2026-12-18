@@ -33,6 +33,12 @@
     <string name="export_done">Video saved</string>
     <string name="export_saved_to">The cut video is in Movies/Kerf. The original is unchanged.</string>
     <string name="export_open">Open</string>
+    <string name="save_layout_title">Save parts</string>
+    <string name="save_layout_hint">Your edit keeps several parts. Save them joined as one video, or each part as a video of its own?</string>
+    <string name="save_layout_one">One video</string>
+    <string name="save_layout_separate">One video per part</string>
+    <string name="export_done_several">Videos saved</string>
+    <string name="export_saved_several">Each part is a video of its own in Movies/Kerf. The original is unchanged.</string>
     <string name="export_failed">Export failed</string>
     <string name="export_channel">Exports</string>
     <string name="export_error_unsupported">Kerf can\'t cut this file losslessly yet (it has an unusual structure).</string>
@@ -53,7 +59,7 @@
     <string name="restore_unavailable">Google Play can\'t be reached right now. Try again later.</string>
     <string name="pro_title" translatable="false">Kerf Pro</string>
     <string name="pro_badge" translatable="false">Pro</string>
-    <string name="pro_explain">Free: trim a video, cutting away its start and end. No length limit, and the export is lossless.\n\nKerf Pro: also cut out parts from the middle, as many as you like, join videos one after another, and choose which audio tracks and subtitles to keep.\n\nKerf Pro is a one-time purchase of %1$s. No subscription, no ads. Pro features added later are included.</string>
+    <string name="pro_explain">Free: trim a video, cutting away its start and end. No length limit, and the export is lossless.\n\nKerf Pro: also cut out parts from the middle, as many as you like, save each part as a video of its own, join videos one after another, and choose which audio tracks and subtitles to keep.\n\nKerf Pro is a one-time purchase of %1$s. No subscription, no ads. Pro features added later are included.</string>
     <string name="pro_price_unknown">a few euros (Google Play can\'t be reached right now)</string>
     <string name="pro_unlocked">Kerf Pro is unlocked. Thank you for supporting Kerf!</string>
     <string name="pro_pending">Your purchase is waiting for payment. Kerf Pro unlocks as soon as it is paid.</string>
