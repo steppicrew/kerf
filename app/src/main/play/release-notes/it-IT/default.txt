@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Novità (Kerf Pro): salva ogni parte tenuta come video a sé, tutte in una volta. Salvando più parti, Kerf chiede: un video o un video per parte.
 Novità: taglio intelligente (Kerf Pro) – i tagli possono iniziare da qualsiasi fotogramma; solo i fotogrammi fino al prossimo fotogramma chiave vengono ricodificati. Attivalo nel menu.
 Novità: scegli la cartella in cui salvare i video.
 Novità: un breve tour dell’editor.
-Timeline: lo zoom non sposta più la testina, barra di scorrimento, i pulsanti di passo si ripetono tenendoli premuti.
-Segni: annullabili e rimovibili toccando di nuovo.

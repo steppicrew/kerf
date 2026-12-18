@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Baru (Kerf Pro): simpan setiap bagian yang dipertahankan sebagai video tersendiri, sekaligus. Saat menyimpan beberapa bagian, Kerf bertanya: satu video atau satu video per bagian.
 Baru: potong pintar (Kerf Pro) – potongan dapat dimulai di frame mana pun; hanya frame sampai keyframe berikutnya yang dienkode ulang. Aktifkan di menu.
 Baru: pilih folder tempat video disimpan.
 Baru: tur singkat editor.
-Linimasa: memperbesar tidak lagi memindahkan posisi putar, ada bilah gulir saat diperbesar, tombol langkah berulang saat ditahan.
-Tanda: bisa diurungkan dan dihapus dengan ketukan ulang.

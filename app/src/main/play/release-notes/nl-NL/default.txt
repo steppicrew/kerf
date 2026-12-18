@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Nieuw (Kerf Pro): sla elk bewaard deel in één keer op als eigen video. Bij meerdere delen vraagt Kerf: één video of één video per deel.
 Nieuw: slim knippen (Kerf Pro) – knippen kan bij elk beeld beginnen; alleen de beelden tot het volgende keyframe worden opnieuw gecodeerd. Zet het aan in het menu.
 Nieuw: kies de map waarin je video’s worden opgeslagen.
 Nieuw: een korte rondleiding door de editor.
-Tijdlijn: zoomen verplaatst de afspeelpositie nooit, schuifbalk bij zoomen, stapknoppen herhalen bij vasthouden.
-Markeringen: ongedaan te maken en weg te tikken.

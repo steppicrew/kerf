@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Novo (Kerf Pro): salve cada parte mantida como um vídeo próprio, todas de uma vez. Ao salvar várias partes, o Kerf pergunta: um vídeo ou um vídeo por parte.
 Novo: corte inteligente (Kerf Pro) – os cortes podem começar em qualquer quadro; só os quadros até o próximo quadro-chave são recodificados. Ative no menu.
 Novo: escolha a pasta onde seus vídeos são salvos.
 Novo: um tour rápido pelo editor.
-Linha do tempo: o zoom não move mais o cursor, barra de rolagem ao ampliar, botões de passo repetem ao segurar.
-Marcas: dá para desfazer e remover tocando de novo.

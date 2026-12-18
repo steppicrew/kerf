@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Yeni (Kerf Pro): Tutulan her parçayı tek seferde ayrı bir video olarak kaydedin. Birkaç parça kaydederken Kerf sorar: tek video mu, her parça için bir video mu?
 Yeni: akıllı kesim (Kerf Pro) – kesimler herhangi bir karede başlayabilir; yalnızca bir sonraki anahtar kareye kadar olan kareler yeniden kodlanır. Menüden açın.
 Yeni: videoların kaydedileceği klasörü seçin.
 Yeni: düzenleyicide kısa bir tur.
-Zaman çizelgesi: yakınlaştırma oynatma konumunu hiç kaydırmaz, kaydırma çubuğu, adım düğmeleri basılı tutunca tekrarlar.
-İşaretler: geri alınabilir ve yeniden dokunarak kaldırılabilir.

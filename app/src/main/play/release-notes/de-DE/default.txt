@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Neu (Kerf Pro): jeden behaltenen Teil in einem Rutsch als eigenes Video speichern. Beim Speichern mehrerer Teile fragt Kerf: ein Video oder ein Video pro Teil.
 Neu: Smart Cut (Kerf Pro) – Schnitte können an jedem Bild beginnen; nur die Bilder bis zum nächsten Keyframe werden neu kodiert. Im Menü einschalten.
 Neu: Ordner zum Speichern wählen.
 Neu: eine kurze Tour durch den Editor.
-Zeitleiste: Zoomen verschiebt nie die Abspielposition, Bildlaufleiste beim Zoomen, Schrittknöpfe wiederholen beim Halten.
-Markierungen: rückgängig machen, erneut tippen zum Entfernen, klar erkennbar, welche gesetzt ist.

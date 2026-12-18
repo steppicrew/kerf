@@ -1,6 +1,5 @@
-Kerf 1.0
+Kerf 1.1
+Nuevo (Kerf Pro): guarda cada parte conservada como un video propio, todas de una vez. Al guardar varias partes, Kerf pregunta: un video o un video por parte.
 Novedad: corte inteligente (Kerf Pro): los cortes pueden empezar en cualquier fotograma; solo se recodifican los fotogramas hasta el siguiente fotograma clave. Actívalo en el menú.
 Novedad: elige la carpeta donde se guardan tus videos.
 Novedad: una breve guía del editor.
-Línea de tiempo: el zoom ya no mueve el cabezal, barra de desplazamiento al ampliar, los botones de paso se repiten al mantenerlos.
-Marcas: se pueden deshacer y quitar tocando de nuevo.
