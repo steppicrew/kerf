@@ -11,7 +11,7 @@
     <string name="result_duration">Résultat : %1$s</string>
     <string name="mark_in">Définir le début de la sélection</string>
     <string name="mark_out">Définir la fin de la sélection</string>
-    <string name="keep">Ne garder que la sélection</string>
+    <string name="keep">Garder la sélection</string>
     <string name="remove">Supprimer la sélection</string>
     <string name="undo">Annuler</string>
     <string name="redo">Rétablir</string>
@@ -96,7 +96,7 @@
     <string name="tour_welcome">Bienvenue dans Kerf ! Cette courte visite montre une coupe simple. Kerf copie la vidéo au lieu de la réencoder, vous ne perdez donc aucune qualité.</string>
     <string name="tour_timeline">La timeline : faites glisser pour déplacer la tête de lecture. Pincez avec deux doigts pour zoomer. La barre en dessous fait alors défiler la vue, et un appui près de son trait ramène la tête de lecture.</string>
     <string name="tour_marks">Marquez une partie à la tête de lecture avec Début et Fin. Un nouvel appui sur un bouton à l’endroit de sa marque la supprime.</string>
-    <string name="tour_cut">Supprimer coupe la partie marquée, Garder ne conserve que cette partie. Annuler revient sur chaque étape.</string>
+    <string name="tour_cut">Supprimer coupe la partie marquée. Garder ne conserve que cette partie ; ensuite, chaque Garder ajoute une autre partie. Annuler revient sur chaque étape.</string>
     <string name="tour_jump">Ce bouton passe d’une marque à l’autre et d’une coupe à l’autre. En mode Points de coupe, vous déplacez le point sélectionné en le faisant glisser ou avec les boutons de pas.</string>
     <string name="tour_steps">Les boutons extérieurs avancent d’image clé en image clé, ceux de l’intérieur image par image. Maintenez un bouton pour continuer.</string>
     <string name="tour_save">Résultat lit la vidéo montée. Enregistrer l’écrit dans un nouveau fichier ; l’original reste intact.</string>

@@ -92,7 +92,7 @@ sealed interface EditorState {
         /** Selection marks: source frames set from the playhead; either may be unset. */
         val markInUs: Long? get() = history.present.markInUs
         val markOutUs: Long? get() = history.present.markOutUs
-        val selection: Selection? get() = source.selection(markInUs, markOutUs)
+        val selection: Selection? get() = edit.selection(source, markInUs, markOutUs)
     }
 }
 

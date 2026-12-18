@@ -11,7 +11,7 @@
     <string name="result_duration">Ergebnis: %1$s</string>
     <string name="mark_in">Auswahl-Anfang setzen</string>
     <string name="mark_out">Auswahl-Ende setzen</string>
-    <string name="keep">Nur Auswahl behalten</string>
+    <string name="keep">Auswahl behalten</string>
     <string name="remove">Auswahl entfernen</string>
     <string name="undo">Rückgängig</string>
     <string name="redo">Wiederholen</string>
@@ -96,7 +96,7 @@
     <string name="tour_welcome">Willkommen bei Kerf! Diese kurze Tour zeigt einen einfachen Schnitt. Kerf kopiert das Video, statt es neu zu codieren, daher geht keine Qualität verloren.</string>
     <string name="tour_timeline">Die Zeitleiste: Ziehen verschiebt die Abspielposition. Mit zwei Fingern zoomst du hinein. Dann scrollt die Leiste darunter, und ein Tippen nahe ihrer Linie holt die Abspielposition zurück.</string>
     <string name="tour_marks">Markiere einen Teil an der Abspielposition mit Anfang und Ende. Tippst du dort, wo die Markierung ist, noch einmal auf den Knopf, verschwindet sie.</string>
-    <string name="tour_cut">Entfernen schneidet den markierten Teil heraus, Behalten behält nur diesen Teil. Rückgängig nimmt jeden Schritt zurück.</string>
+    <string name="tour_cut">Entfernen schneidet den markierten Teil heraus. Behalten behält nur diesen Teil; danach fügt jedes Behalten einen weiteren Teil hinzu. Rückgängig nimmt jeden Schritt zurück.</string>
     <string name="tour_jump">Dieser Knopf springt von Markierung zu Markierung und von Schnitt zu Schnitt. Im Modus Schnittpunkte verschiebst du den ausgewählten Punkt durch Ziehen oder mit den Schrittknöpfen.</string>
     <string name="tour_steps">Die äußeren Knöpfe springen von Keyframe zu Keyframe, die inneren Bild für Bild. Halte einen Knopf gedrückt, um weiterzulaufen.</string>
     <string name="tour_save">Ergebnis spielt das geschnittene Video ab. Speichern schreibt es als neue Datei; das Original bleibt unverändert.</string>

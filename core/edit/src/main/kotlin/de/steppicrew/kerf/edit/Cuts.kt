@@ -30,16 +30,21 @@ sealed interface CutResult {
  * removed gap needs no snapping: the next segment already starts at a keyframe.
  */
 
-/** Keeps only [selection] of [source]. Its start moves back to the keyframe at or before it. */
+/**
+ * Keep: on a video not cut yet, keeps only [selection]; once something is cut, adds [selection] to
+ * what is kept, so clips can be picked one after another. The start moves back to the keyframe at
+ * or before it.
+ */
 fun Edit.keep(
     source: Source,
     selection: Selection,
 ): CutResult {
     val from = keepStartUs(source, selection)
-    if (segments.none { it.sourceUri == source.uri && it.startUs < selection.endUs && it.endUs > from }) {
-        return CutResult.NothingLeft
+    return if (isWhole(source.uri)) {
+        result(keepRange(source.uri, from, selection.endUs))
+    } else {
+        result(addRange(source.uri, from, selection.endUs))
     }
-    return result(keepRange(source.uri, from, selection.endUs))
 }
 
 /** Removes [selection] from [source]. Its end moves back to the keyframe at or before it. */
@@ -56,16 +61,44 @@ fun Edit.remove(
     }
 }
 
-/** Where Keep starts for [selection]: at the keyframe at or before its start, unless that lies in a removed part. */
+/**
+ * Where Keep starts for [selection]: at the keyframe at or before its start. Once something is cut,
+ * a start inside a kept segment stays (that segment is extended), as does one at a kept segment's end.
+ */
 fun Edit.keepStartUs(
     source: Source,
     selection: Selection,
-): Long =
-    if (segmentAt(source.uri, selection.startUs) == null) {
-        selection.startUs
-    } else {
-        source.starts.floor(selection.startUs) ?: source.starts.first
+): Long {
+    val keyframe = source.starts.floor(selection.startUs) ?: source.starts.first
+    if (isWhole(source.uri)) return keyframe
+    val joins = segments.any { it.sourceUri == source.uri && selection.startUs >= it.startUs && selection.startUs <= it.endUs }
+    return if (joins) selection.startUs else keyframe
+}
+
+/**
+ * The selection the In/Out marks describe ([Source.selection]), except that a missing mark stops at
+ * the nearest cut instead of the file's start or end: with parts already cut, setting only Out
+ * selects back to the last cut before it, not across everything cut so far.
+ */
+fun Edit.selection(
+    source: Source,
+    markInUs: Long?,
+    markOutUs: Long?,
+): Selection? {
+    val marks = source.selection(markInUs, markOutUs) ?: return null
+    val cuts =
+        segments
+            .filter { it.sourceUri == source.uri }
+            .flatMap { listOf(it.startUs, it.endUs) }
+            .filter { it > 0 && it < source.durationUs }
+    return when {
+        markInUs != null && markOutUs != null -> marks
+        markInUs == null ->
+            Selection(cuts.filter { it < (markOutUs ?: marks.endUs) }.maxOrNull() ?: marks.startUs, marks.endUs)
+        else ->
+            Selection(marks.startUs, cuts.filter { it > markInUs }.minOrNull() ?: marks.endUs)
     }
+}
 
 /**
  * Where the video resumes after Remove: at the keyframe at or before the selection's end, unless

@@ -11,7 +11,7 @@
     <string name="result_duration">Resultaat: %1$s</string>
     <string name="mark_in">Begin van selectie instellen</string>
     <string name="mark_out">Einde van selectie instellen</string>
-    <string name="keep">Alleen selectie behouden</string>
+    <string name="keep">Selectie behouden</string>
     <string name="remove">Selectie verwijderen</string>
     <string name="undo">Ongedaan maken</string>
     <string name="redo">Opnieuw</string>
@@ -96,7 +96,7 @@
     <string name="tour_welcome">Welkom bij Kerf! Deze korte rondleiding laat een eenvoudige knip zien. Kerf kopieert de video in plaats van hem opnieuw te coderen, dus er gaat geen kwaliteit verloren.</string>
     <string name="tour_timeline">De tijdlijn: sleep om de afspeelpositie te verplaatsen. Knijp met twee vingers om in te zoomen. Dan schuift de balk eronder het beeld, en een tik bij zijn streep haalt de afspeelpositie terug.</string>
     <string name="tour_marks">Markeer een deel bij de afspeelpositie met Begin en Eind. Tik je opnieuw op een knop waar zijn markering staat, dan verdwijnt die.</string>
-    <string name="tour_cut">Verwijderen knipt het gemarkeerde deel eruit, Behouden houdt alleen dat deel. Ongedaan maken draait elke stap terug.</string>
+    <string name="tour_cut">Verwijderen knipt het gemarkeerde deel eruit. Behouden houdt alleen dat deel; daarna voegt elke Behouden nog een deel toe. Ongedaan maken draait elke stap terug.</string>
     <string name="tour_jump">Deze knop springt van markering naar markering en van knip naar knip. In de modus Knippunten verplaats je het geselecteerde punt door te slepen of met de stapknoppen.</string>
     <string name="tour_steps">De buitenste knoppen springen van keyframe naar keyframe, de binnenste beeld voor beeld. Houd een knop ingedrukt om door te gaan.</string>
     <string name="tour_save">Resultaat speelt de bewerkte video af. Opslaan schrijft hem als nieuw bestand; het origineel blijft ongewijzigd.</string>

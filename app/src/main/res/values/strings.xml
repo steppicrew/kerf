@@ -13,7 +13,7 @@
     <string name="result_duration">Result: %1$s</string>
     <string name="mark_in">Set selection start</string>
     <string name="mark_out">Set selection end</string>
-    <string name="keep">Keep selection only</string>
+    <string name="keep">Keep selection</string>
     <string name="remove">Remove selection</string>
     <string name="undo">Undo</string>
     <string name="redo">Redo</string>
@@ -102,7 +102,7 @@
     <string name="tour_welcome">Welcome to Kerf! This quick tour shows a simple cut. Kerf copies the video instead of re-encoding it, so nothing loses quality.</string>
     <string name="tour_timeline">The timeline: drag to move the playhead. Pinch with two fingers to zoom in. Then the bar below scrolls, and a tap near its line brings the playhead back.</string>
     <string name="tour_marks">Mark a part at the playhead with In and Out. Tapping a button again where its mark is removes the mark.</string>
-    <string name="tour_cut">Remove cuts the marked part out, Keep keeps only that part. Undo takes back any step.</string>
+    <string name="tour_cut">Remove cuts the marked part out. Keep keeps only that part; after that, each Keep adds another part. Undo takes back any step.</string>
     <string name="tour_jump">This button jumps from mark to mark and cut to cut. In the Cut points mode, you move the selected one by dragging or with the step buttons.</string>
     <string name="tour_steps">The outer buttons step from keyframe to keyframe, the inner ones frame by frame. Hold a button to keep going.</string>
     <string name="tour_save">Result plays the edited video. Save writes it as a new file; the original stays untouched.</string>

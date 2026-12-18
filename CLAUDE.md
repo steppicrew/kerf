@@ -159,6 +159,10 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   first keyframe on (`Source.withSmartCut`, `Sequence.withSmartCut`); `Edit.on(source)` moves starts
   back to keyframes when smart cut is switched off (the whole undo history is mapped)
 - Removing a range splits a segment; concatenating appends segments
+- Keep on a video not cut yet keeps only the selection; once something is cut, Keep adds the selection
+  (`Edit.addRange`: removed footage comes back from a keyframe, touching parts join), so clips can be
+  picked while watching. A missing In or Out mark stops at the nearest cut (`Edit.selection`), not the
+  file's start or end
 - Undo/redo works on immutable snapshots of the segment list
 - Joining (Pro): "Append video…" adds a file to a `Sequence` (core:edit), one virtual source whose
   timeline runs through all parts; each appended part starts at its first keyframe. Marks, cuts and

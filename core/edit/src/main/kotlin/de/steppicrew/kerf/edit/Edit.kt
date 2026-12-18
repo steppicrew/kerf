@@ -131,6 +131,40 @@ class Edit private constructor(
         return if (result == segments) this else Edit(result, sources)
     }
 
+    /** Whether all of [sourceUri] is still kept as one segment: nothing of it cut yet. */
+    fun isWhole(sourceUri: String): Boolean {
+        val own = segments.filter { it.sourceUri == sourceUri }
+        val source = sources.getValue(sourceUri)
+        return own.size == 1 && own[0] == wholeSource(source)
+    }
+
+    /**
+     * Adds the source range `[fromUs, toUs)` of [sourceUri] to what is kept: removed footage in it comes
+     * back, kept segments it touches or overlaps join it. [fromUs] must be a keyframe unless it lies in
+     * or at the end of a kept segment. The segments of [sourceUri] stay in time order where the first was.
+     */
+    fun addRange(
+        sourceUri: String,
+        fromUs: Long,
+        toUs: Long,
+    ): Edit {
+        require(fromUs < toUs) { "Empty range [$fromUs, $toUs)" }
+        val own = segments.filter { it.sourceUri == sourceUri }
+        val merged = mutableListOf<Segment>()
+        for (segment in (own + Segment(sourceUri, fromUs, toUs)).sortedBy { it.startUs }) {
+            val last = merged.lastOrNull()
+            if (last != null && segment.startUs <= last.endUs) {
+                merged[merged.lastIndex] = last.copy(endUs = maxOf(last.endUs, segment.endUs))
+            } else {
+                merged += segment
+            }
+        }
+        val checked = merged.map { validSegment(sourceUri, it.startUs, it.endUs) }
+        val at = segments.indexOfFirst { it.sourceUri == sourceUri }.takeIf { it >= 0 } ?: segments.size
+        val result = segments.subList(0, at) + checked + segments.subList(at, segments.size).filter { it.sourceUri != sourceUri }
+        return if (result == segments) this else Edit(result, sources)
+    }
+
     /** What remains of [segment] after removing `[fromUs, toUs)`: zero, one or two pieces. */
     private fun cut(
         segment: Segment,
