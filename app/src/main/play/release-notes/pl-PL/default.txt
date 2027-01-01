@@ -1,3 +1,3 @@
-Kerf 1.1.1
-Nowość: Zachowaj dodaje klipy. Po pierwszym Zachowaj każde kolejne dodaje następny fragment, więc wybierasz klipy podczas oglądania. Sam znacznik początku lub końca kończy się teraz na najbliższym cięciu.
-Nowość (Kerf Pro): zapisuj każdy zachowany fragment jako osobny film, wszystkie naraz. Przy kilku fragmentach Kerf pyta: jeden film czy film na każdy fragment.
+Kerf 1.1.2
+Ulepszenie: jeśli telefon nie może odtworzyć formatu filmu, Kerf teraz o tym informuje, zamiast pokazywać czarny podgląd. Nadal możesz przyciąć i zapisać film.
+Ulepszenie: pliki MKV z aplikacji chmurowych i komunikatorów otwierają się pewniej.

@@ -1,3 +1,3 @@
-Kerf 1.1.1
-Novità: Mantieni aggiunge clip. Dopo il primo Mantieni, ognuno aggiunge un'altra parte, così scegli le clip mentre guardi. Un solo segno di inizio o fine ora si ferma al taglio più vicino.
-Novità (Kerf Pro): salva ogni parte tenuta come video a sé, tutte in una volta. Salvando più parti, Kerf chiede: un video o un video per parte.
+Kerf 1.1.2
+Migliorato: se il telefono non può riprodurre il formato di un video, ora Kerf te lo dice invece di mostrare un’anteprima nera. Puoi comunque tagliare e salvare il video.
+Migliorato: i file MKV dalle app di cloud e messaggistica si aprono in modo più affidabile.

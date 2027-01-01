@@ -1,4 +1,3 @@
-Kerf 1.1.1
-New: Keep adds clips. After the first Keep, each Keep adds another part, so you can pick clips while watching. A lone In or Out mark now stops at the nearest cut.
-New (Kerf Pro): save each kept part as a video of its own, all in one go. When you save several parts, Kerf asks: one video, or one video per part.
-New: smart cut (Kerf Pro) – cuts can start at any frame; only the frames up to the next keyframe are re-encoded. Switch it on in the menu.
+Kerf 1.1.2
+Improved: if your phone can't play a video's format, Kerf now says so instead of showing a black preview. You can still cut and save the video.
+Improved: MKV files from cloud and messenger apps open more reliably.
