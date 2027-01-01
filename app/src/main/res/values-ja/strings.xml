@@ -4,6 +4,7 @@
     <string name="open_other_video">別の動画を開く</string>
     <string name="error_unsupported">この動画は開けません。Kerf は映像トラックを含む MP4、MOV、MKV、WebM ファイルに対応しています（MP4 と MOV は非断片化のもの）。</string>
     <string name="error_unreadable">ファイルを読み込めませんでした。</string>
+    <string name="preview_unplayable">このスマートフォンではこの動画を再生できないため、プレビューは表示されません。カットと保存はできます。</string>
     <string name="previous_keyframe">前のキーフレーム</string>
     <string name="next_keyframe">次のキーフレーム</string>
     <string name="play">再生</string>

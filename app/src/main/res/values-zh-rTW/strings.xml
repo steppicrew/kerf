@@ -4,6 +4,7 @@
     <string name="open_other_video">開啟其他影片</string>
     <string name="error_unsupported">無法開啟這部影片。Kerf 支援含有視訊軌的 MP4、MOV、MKV 和 WebM 檔案（MP4 和 MOV 須為非分段檔案）。</string>
     <string name="error_unreadable">無法讀取檔案。</string>
+    <string name="preview_unplayable">這支手機無法播放這部影片，因此沒有預覽。您仍然可以剪輯並儲存。</string>
     <string name="previous_keyframe">上一個關鍵影格</string>
     <string name="next_keyframe">下一個關鍵影格</string>
     <string name="play">播放</string>

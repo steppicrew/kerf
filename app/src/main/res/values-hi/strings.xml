@@ -4,6 +4,7 @@
     <string name="open_other_video">दूसरा वीडियो खोलें</string>
     <string name="error_unsupported">यह वीडियो नहीं खुल सकता। Kerf वीडियो ट्रैक वाली MP4, MOV, MKV और WebM फ़ाइलें सपोर्ट करता है (MP4 और MOV बिना फ़्रैगमेंट वाली)।</string>
     <string name="error_unreadable">फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="preview_unplayable">यह फ़ोन इस वीडियो को नहीं चला सकता, इसलिए प्रीव्यू नहीं है। आप फिर भी इसे काट और सेव कर सकते हैं।</string>
     <string name="previous_keyframe">पिछला कीफ़्रेम</string>
     <string name="next_keyframe">अगला कीफ़्रेम</string>
     <string name="play">चलाएं</string>

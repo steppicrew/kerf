@@ -4,6 +4,7 @@
     <string name="open_other_video">Andere video openen</string>
     <string name="error_unsupported">Deze video kan niet worden geopend. Kerf ondersteunt MP4-, MOV-, MKV- en WebM-bestanden met een videospoor (MP4 en MOV niet gefragmenteerd).</string>
     <string name="error_unreadable">Het bestand kan niet worden gelezen.</string>
+    <string name="preview_unplayable">Deze telefoon kan de video niet afspelen, dus er is geen voorbeeld. Je kunt hem wel knippen en opslaan.</string>
     <string name="previous_keyframe">Vorig keyframe</string>
     <string name="next_keyframe">Volgend keyframe</string>
     <string name="play">Afspelen</string>

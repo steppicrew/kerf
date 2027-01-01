@@ -4,6 +4,7 @@
     <string name="open_other_video">فتح فيديو آخر</string>
     <string name="error_unsupported">لا يمكن فتح هذا الفيديو. يدعم Kerf ملفات MP4 وMOV وMKV وWebM التي تحتوي على مسار فيديو (ملفات MP4 وMOV غير المجزّأة).</string>
     <string name="error_unreadable">تعذّرت قراءة الملف.</string>
+    <string name="preview_unplayable">لا يستطيع هذا الهاتف تشغيل هذا الفيديو، لذلك لا توجد معاينة. ما زال بإمكانك قصّه وحفظه.</string>
     <string name="previous_keyframe">الإطار الرئيسي السابق</string>
     <string name="next_keyframe">الإطار الرئيسي التالي</string>
     <string name="play">تشغيل</string>

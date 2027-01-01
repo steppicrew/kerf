@@ -4,6 +4,7 @@
     <string name="open_other_video">Abrir outro vídeo</string>
     <string name="error_unsupported">Não é possível abrir este vídeo. O Kerf aceita arquivos MP4, MOV, MKV e WebM com uma faixa de vídeo (MP4 e MOV não fragmentados).</string>
     <string name="error_unreadable">Não foi possível ler o arquivo.</string>
+    <string name="preview_unplayable">Este celular não consegue reproduzir o vídeo, por isso não há prévia. Mesmo assim, você pode cortá-lo e salvá-lo.</string>
     <string name="previous_keyframe">Quadro-chave anterior</string>
     <string name="next_keyframe">Próximo quadro-chave</string>
     <string name="play">Reproduzir</string>

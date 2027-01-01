@@ -5,6 +5,7 @@
     <string name="open_other_video">Open another video</string>
     <string name="error_unsupported">This video can\'t be opened. Kerf supports MP4, MOV, MKV and WebM files with a video track (MP4 and MOV not fragmented).</string>
     <string name="error_unreadable">The file couldn\'t be read.</string>
+    <string name="preview_unplayable">This phone can\'t play this video, so there is no preview. You can still cut and save it.</string>
     <string name="position" translatable="false">%1$s / %2$s</string>
     <string name="previous_keyframe">Previous keyframe</string>
     <string name="next_keyframe">Next keyframe</string>

@@ -4,6 +4,7 @@
     <string name="open_other_video">Başka bir video aç</string>
     <string name="error_unsupported">Bu video açılamıyor. Kerf, video kanalı olan MP4, MOV, MKV ve WebM dosyalarını destekler (MP4 ve MOV parçalı olmamalıdır).</string>
     <string name="error_unreadable">Dosya okunamadı.</string>
+    <string name="preview_unplayable">Bu telefon videoyu oynatamıyor, bu yüzden önizleme yok. Videoyu yine de kesip kaydedebilirsiniz.</string>
     <string name="previous_keyframe">Önceki anahtar kare</string>
     <string name="next_keyframe">Sonraki anahtar kare</string>
     <string name="play">Oynat</string>

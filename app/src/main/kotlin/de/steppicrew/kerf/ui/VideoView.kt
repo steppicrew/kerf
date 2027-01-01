@@ -8,6 +8,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -17,16 +20,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.PlayerSurface
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import androidx.media3.ui.compose.state.rememberPresentationState
+import de.steppicrew.kerf.R
+import de.steppicrew.kerf.player.cantShowPicture
 
 /**
  * The video, letterboxed into whatever space [modifier] gives it. A TextureView, not a SurfaceView:
  * it is drawn in normal Compose order, so it can never cover the timeline and controls.
  * (Media3's ContentFrame took the whole screen height here and pushed the controls off-screen.)
+ * If the phone can't play the video, a message says so instead of leaving the box black.
  */
 @Composable
 fun VideoView(
@@ -46,6 +55,15 @@ fun VideoView(
                 Modifier.fillMaxSize()
             }
         PlayerSurface(player = player, surfaceType = SURFACE_TYPE_TEXTURE_VIEW, modifier = surfaceModifier)
+        if (rememberCantShowPicture(player)) {
+            Text(
+                stringResource(R.string.preview_unplayable),
+                modifier = Modifier.padding(horizontal = 24.dp),
+                color = Color.White,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -64,4 +82,24 @@ private fun rememberIsPlaying(player: Player): Boolean {
         onDispose { player.removeListener(listener) }
     }
     return playing
+}
+
+/** Whether [player] can't show the current video's picture, updated as it loads videos and fails. */
+@Composable
+private fun rememberCantShowPicture(player: Player): Boolean {
+    var cantShow by remember(player) { mutableStateOf(player.cantShowPicture()) }
+    DisposableEffect(player) {
+        val listener =
+            object : Player.Listener {
+                override fun onEvents(
+                    player: Player,
+                    events: Player.Events,
+                ) {
+                    cantShow = player.cantShowPicture()
+                }
+            }
+        player.addListener(listener)
+        onDispose { player.removeListener(listener) }
+    }
+    return cantShow
 }

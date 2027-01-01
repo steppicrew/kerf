@@ -4,6 +4,7 @@
     <string name="open_other_video">Apri un altro video</string>
     <string name="error_unsupported">Impossibile aprire questo video. Kerf supporta file MP4, MOV, MKV e WebM con una traccia video (MP4 e MOV non frammentati).</string>
     <string name="error_unreadable">Impossibile leggere il file.</string>
+    <string name="preview_unplayable">Questo telefono non può riprodurre il video, quindi non c’è anteprima. Puoi comunque tagliarlo e salvarlo.</string>
     <string name="previous_keyframe">Fotogramma chiave precedente</string>
     <string name="next_keyframe">Fotogramma chiave successivo</string>
     <string name="play">Riproduci</string>

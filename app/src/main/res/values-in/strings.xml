@@ -4,6 +4,7 @@
     <string name="open_other_video">Buka video lain</string>
     <string name="error_unsupported">Video ini tidak dapat dibuka. Kerf mendukung file MP4, MOV, MKV, dan WebM yang memiliki trek video (MP4 dan MOV yang tidak terfragmentasi).</string>
     <string name="error_unreadable">File tidak dapat dibaca.</string>
+    <string name="preview_unplayable">Ponsel ini tidak dapat memutar video ini, jadi tidak ada pratinjau. Anda tetap bisa memotong dan menyimpannya.</string>
     <string name="previous_keyframe">Keyframe sebelumnya</string>
     <string name="next_keyframe">Keyframe berikutnya</string>
     <string name="play">Putar</string>

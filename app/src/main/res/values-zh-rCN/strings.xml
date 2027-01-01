@@ -4,6 +4,7 @@
     <string name="open_other_video">打开其他视频</string>
     <string name="error_unsupported">无法打开此视频。Kerf 支持带有视频轨道的 MP4、MOV、MKV 和 WebM 文件（MP4 和 MOV 须为非分片文件）。</string>
     <string name="error_unreadable">无法读取该文件。</string>
+    <string name="preview_unplayable">此手机无法播放该视频，因此没有预览。您仍然可以剪切并保存它。</string>
     <string name="previous_keyframe">上一个关键帧</string>
     <string name="next_keyframe">下一个关键帧</string>
     <string name="play">播放</string>
