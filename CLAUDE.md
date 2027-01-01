@@ -208,6 +208,13 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
 - ExoPlayer playlist of `MediaItem`s with `ClippingConfiguration`, one per segment;
   `startsAtKeyFrame` only where the segment starts at a keyframe (a smart cut start clips exactly)
 
+### Videos the phone can't play
+- Cutting needs no decoder, so such a video still opens; `VideoView` then says there is no preview
+  (`Player.cantShowPicture`: a decoder or container error, or no video track the phone decodes, which
+  ExoPlayer plays as sound alone without an error). Test with an MPEG-2 or ProRes MKV on the emulator.
+- The picker and "open with" also take the other names apps use for MKV (`video/matroska`, `video/mkv`, …);
+  the picker alone takes `application/octet-stream`, or Kerf would be offered for every unknown file.
+
 ### Export
 - `Remuxer.plan` picks samples, `Mp4Writer` writes ftyp + moov (faststart) + kept metadata + one
   64-bit mdat, copying sample bytes with `transferTo`. Boxes are copied verbatim (stsd, tkhd,
