@@ -47,6 +47,11 @@
                 <data android:mimeType="video/mp4" />
                 <data android:mimeType="video/quicktime" />
                 <data android:mimeType="video/x-matroska" />
+                <!-- Other names some apps use for MKV. -->
+                <data android:mimeType="video/matroska" />
+                <data android:mimeType="video/mkv" />
+                <data android:mimeType="video/x-mkv" />
+                <data android:mimeType="application/x-matroska" />
                 <data android:mimeType="video/webm" />
             </intent-filter>
         </activity>

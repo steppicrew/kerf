@@ -65,7 +65,22 @@ import de.steppicrew.kerf.edit.removeEndUs
 import de.steppicrew.kerf.export.ExportState
 import de.steppicrew.kerf.export.ExportViewModel
 
-private val VIDEO_TYPES = arrayOf("video/mp4", "video/quicktime", "video/x-matroska", "video/webm")
+/**
+ * What the picker offers. Android calls MKV video/x-matroska, but cloud and messenger apps report
+ * other names, or none at all (octet-stream); a file that turns out to be no video gets a message.
+ */
+private val VIDEO_TYPES =
+    arrayOf(
+        "video/mp4",
+        "video/quicktime",
+        "video/x-matroska",
+        "video/matroska",
+        "video/mkv",
+        "video/x-mkv",
+        "application/x-matroska",
+        "video/webm",
+        "application/octet-stream",
+    )
 
 @Composable
 fun EditorScreen(
