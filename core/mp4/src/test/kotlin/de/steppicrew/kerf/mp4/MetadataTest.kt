@@ -123,6 +123,19 @@ class MetadataTest {
     }
 
     @Test
+    fun `a location blanked by Android is reported and not copied`() {
+        // As Android 16 hands it over: the size is left, the rest is zeros.
+        val blanked = box("udta", quickTimeText("©nam", "Title"), ByteArray(35).also { it[3] = 35 })
+        val metadata = read(blanked)
+        assertTrue(metadata.locationWithheld)
+        assertFalse(metadata.hasLocation)
+        val saved = export(MetadataChanges.NONE, blanked)
+        assertFalse(saved.metadata().locationWithheld)
+        assertTrue("Title" in saved.latin1())
+        assertFalse(read(box("udta", quickTimeText("©nam", "Title"))).locationWithheld)
+    }
+
+    @Test
     fun `removing the location keeps everything else`() {
         val meta =
             appleMeta(

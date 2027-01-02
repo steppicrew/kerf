@@ -93,7 +93,7 @@ Public page (linked from Play): https://steppicrew.github.io/kerf/
   via picker/share/open-with), only the 20 recent projects persisted (link, name, length, cuts, metadata changes;
   picker URIs keep their read permission while listed), `allowBackup="false"`, exports go to
   Movies/Kerf (or a folder the user picks) with the original's metadata (incl. location, unless
-  changed in the metadata panel) and never change the original.
+  changed in the metadata panel or blanked by Android) and never change the original.
 - Play Billing pulls in Google's datatransport (diagnostics upload, adds `INTERNET`): the app manifest
   removes the permission and the CCT backend. Check the release APK's permissions after dependency
   updates (`aapt2 dump xmltree ... AndroidManifest.xml`). The policy has a Kerf Pro section.
@@ -222,6 +222,9 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   Known places: `©xyz`, `loci`, `keys`/`ilst` items, XMP, makers' boxes giving a position as text; GPS tracks
   (GoPro, DJI, Sony, Google, Apple); drones' captions. Removing the location drops every timed metadata
   track not known to be harmless. Add a new place there, with a test in `MetadataTest`.
+- Android blanks `loci` and `©xyz` (zeros, type included) in videos other apps hand over (media library URIs),
+  since Kerf has no ACCESS_MEDIA_LOCATION and asks for none (decided 2027-01-02); files from Kerf's picker are whole.
+  The panel then says so (`locationWithheld`), and exports drop the blanked box.
 - MP4 turns by composing the `tkhd` matrix. **Matroska is not turned**: FFmpeg reads ProjectionPoseRoll
   counterclockwise (as the spec), Media3 clockwise, so a quarter turn is upside down in one of them.
 - Debug: `--ei kerf.debug.turn 1`, `--es kerf.debug.date …`, `--ez kerf.debug.nolocation true`, `--ez kerf.debug.metadata true`

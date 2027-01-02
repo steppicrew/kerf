@@ -73,6 +73,18 @@ internal abstract class MetadataEdit {
     }
 }
 
+/** Drops the boxes Android has blanked ([isBlanked]): they say nothing any more. */
+internal class BlankRemoval : MetadataEdit() {
+    override fun leaf(box: ByteArray): ByteArray? = box.takeUnless { it.isBlanked() }
+
+    override fun item(
+        name: String,
+        item: ByteArray,
+    ): ByteArray = item
+
+    override fun xmp(text: String): String = text
+}
+
 /** Removes every value that tells where the video was recorded; [found] says whether there was one. */
 internal class LocationRemoval : MetadataEdit() {
     var found = false
@@ -80,8 +92,13 @@ internal class LocationRemoval : MetadataEdit() {
     var coordinates: Coordinates? = null
         private set
 
+    /** Whether Android has blanked a location. */
+    var withheld = false
+        private set
+
     override fun leaf(box: ByteArray): ByteArray? =
         when {
+            box.isBlanked() -> box.also { withheld = true }
             box.type() == "loci" -> remove(box.loci())
             box.type() == "©xyz" || tellsLocation(box) -> remove(parseCoordinates(box.text()))
             else -> box

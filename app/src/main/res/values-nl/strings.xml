@@ -84,6 +84,7 @@
     <string name="metadata_reset">Herstellen</string>
     <string name="metadata_location">Locatie</string>
     <string name="metadata_location_none">Geen gevonden</string>
+    <string name="metadata_location_withheld">Android heeft de locatie achtergehouden omdat deze video uit een andere app komt. De opgeslagen video heeft dan geen locatie. Open de video vanuit Kerf om de locatie te behouden.</string>
     <string name="metadata_location_included">Aanwezig</string>
     <string name="metadata_location_remove">Locatie verwijderen bij het opslaan</string>
     <string name="tool_playhead">Afspeelkop</string>

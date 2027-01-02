@@ -84,6 +84,7 @@
     <string name="metadata_reset">Réinitialiser</string>
     <string name="metadata_location">Position</string>
     <string name="metadata_location_none">Aucune trouvée</string>
+    <string name="metadata_location_withheld">Android l’a masquée, car cette vidéo vient d’une autre application. La vidéo enregistrée n’aura pas de position. Pour la conserver, ouvrez la vidéo depuis Kerf.</string>
     <string name="metadata_location_included">Incluse</string>
     <string name="metadata_location_remove">Supprimer la position à l’enregistrement</string>
     <string name="tool_playhead">Tête de lecture</string>

@@ -84,6 +84,7 @@
     <string name="metadata_reset">Zurücksetzen</string>
     <string name="metadata_location">Aufnahmeort</string>
     <string name="metadata_location_none">Keiner gefunden</string>
+    <string name="metadata_location_withheld">Android hat ihn zurückgehalten, weil dieses Video aus einer anderen App kam. Das gespeicherte Video hat dann keinen Aufnahmeort. Um ihn zu behalten, öffne das Video direkt in Kerf.</string>
     <string name="metadata_location_included">Enthalten</string>
     <string name="metadata_location_remove">Aufnahmeort beim Speichern entfernen</string>
     <string name="tool_playhead">Abspielposition</string>

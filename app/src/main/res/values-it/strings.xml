@@ -84,6 +84,7 @@
     <string name="metadata_reset">Ripristina</string>
     <string name="metadata_location">Posizione</string>
     <string name="metadata_location_none">Non trovata</string>
+    <string name="metadata_location_withheld">Android l’ha nascosta perché questo video arriva da un’altra app. Il video salvato non avrà una posizione. Per conservarla, apri il video da Kerf.</string>
     <string name="metadata_location_included">Inclusa</string>
     <string name="metadata_location_remove">Rimuovi la posizione al salvataggio</string>
     <string name="tool_playhead">Testina</string>

@@ -257,7 +257,7 @@ private fun Location(
     onChange: (MetadataChanges) -> Unit,
 ) {
     if (!original.hasLocation) {
-        Text(stringResource(R.string.metadata_location_none))
+        Text(stringResource(if (original.locationWithheld) R.string.metadata_location_withheld else R.string.metadata_location_none))
         return
     }
     Text(original.coordinates?.label() ?: stringResource(R.string.metadata_location_included))

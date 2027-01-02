@@ -20,7 +20,7 @@ So that you can continue where you left off, Kerf remembers your 20 most recent 
 
 ## Saving your cut
 
-When you export, Kerf saves the cut video as a new file in the Movies/Kerf folder on your device, or in another folder you choose in the menu. It copies the original's metadata, such as the recording date and, if the original has one, the location, so the new file is described like the original. In the menu, you can remove the location from the new file and change its date and rotation. The original file is never changed.
+When you export, Kerf saves the cut video as a new file in the Movies/Kerf folder on your device, or in another folder you choose in the menu. It copies the original's metadata, such as the recording date and, if the original has one, the location, so the new file is described like the original. If you open a video from another app, Android may hide its location from Kerf; the new file then has none. In the menu, you can remove the location from the new file and change its date and rotation. The original file is never changed.
 
 ## Buying Kerf Pro
 

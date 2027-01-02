@@ -84,6 +84,7 @@
     <string name="metadata_reset">Restablecer</string>
     <string name="metadata_location">Ubicación</string>
     <string name="metadata_location_none">No se ha encontrado</string>
+    <string name="metadata_location_withheld">Android la ha ocultado porque este vídeo viene de otra aplicación. El vídeo guardado no tendrá ubicación. Para conservarla, abre el vídeo desde Kerf.</string>
     <string name="metadata_location_included">Incluida</string>
     <string name="metadata_location_remove">Quitar la ubicación al guardar</string>
     <string name="tool_playhead">Cursor</string>

@@ -84,6 +84,7 @@
     <string name="metadata_reset">Przywróć</string>
     <string name="metadata_location">Lokalizacja</string>
     <string name="metadata_location_none">Nie znaleziono</string>
+    <string name="metadata_location_withheld">Android ją ukrył, ponieważ ten film pochodzi z innej aplikacji. Zapisany film nie będzie miał lokalizacji. Aby ją zachować, otwórz film w samym Kerf.</string>
     <string name="metadata_location_included">Zapisana w filmie</string>
     <string name="metadata_location_remove">Usuń lokalizację przy zapisie</string>
     <string name="tool_playhead">Głowica</string>

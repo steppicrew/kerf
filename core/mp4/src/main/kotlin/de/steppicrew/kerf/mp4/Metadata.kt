@@ -32,6 +32,8 @@ class VideoMetadata(
     val coordinates: Coordinates?,
     /** Whether the container has a rotation that every player understands the same way. */
     val canTurn: Boolean,
+    /** Whether Android blanked a location before Kerf got the file, as it does for videos other apps hand over. */
+    val locationWithheld: Boolean = false,
 )
 
 /** [source] is this movie's file: captions are looked into, as drones write the position there. */
@@ -44,6 +46,7 @@ fun Mp4Movie.metadata(source: SeekableSource): VideoMetadata {
         hasLocation = location.found || tracks.any { it.recordsLocation() || it.captionsTellLocation(source) },
         coordinates = location.coordinates,
         canTurn = true,
+        locationWithheld = location.withheld,
     )
 }
 
@@ -60,7 +63,6 @@ internal fun TrackBoxes.changed(
     changes: MetadataChanges,
     isVideo: Boolean,
 ): TrackBoxes {
-    if (changes.isEmpty) return this
     val turns = if (isVideo) changes.quarterTurns else 0
     return TrackBoxes(
         tkhd = tkhd.withCreationTime(changes.recordedAt).turned(turns),
@@ -74,7 +76,8 @@ internal fun TrackBoxes.changed(
 }
 
 private fun List<ByteArray>.changed(changes: MetadataChanges): List<ByteArray> {
-    val edits = listOfNotNull(LocationRemoval().takeIf { changes.removeLocation }, changes.recordedAt?.let { DateChange(it) })
+    val edits =
+        listOfNotNull(BlankRemoval(), LocationRemoval().takeIf { changes.removeLocation }, changes.recordedAt?.let { DateChange(it) })
     return mapNotNull { box -> edits.fold(box as ByteArray?) { edited, edit -> edited?.let(edit::edit) } }
 }
 

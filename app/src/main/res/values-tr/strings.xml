@@ -84,6 +84,7 @@
     <string name="metadata_reset">Sıfırla</string>
     <string name="metadata_location">Konum</string>
     <string name="metadata_location_none">Bulunamadı</string>
+    <string name="metadata_location_withheld">Bu video başka bir uygulamadan geldiği için Android konumu gizledi. Kaydedilen videoda konum olmayacak. Konumu korumak için videoyu Kerf içinden açın.</string>
     <string name="metadata_location_included">Var</string>
     <string name="metadata_location_remove">Kaydederken konumu kaldır</string>
     <string name="tool_playhead">Oynatma imleci</string>

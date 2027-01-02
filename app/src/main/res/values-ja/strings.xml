@@ -84,6 +84,7 @@
     <string name="metadata_reset">リセット</string>
     <string name="metadata_location">位置情報</string>
     <string name="metadata_location_none">見つかりません</string>
+    <string name="metadata_location_withheld">この動画は別のアプリから開かれたため、Android が位置情報を渡しませんでした。保存した動画に位置情報は入りません。残すには、Kerf の中から動画を開いてください。</string>
     <string name="metadata_location_included">あり</string>
     <string name="metadata_location_remove">保存時に位置情報を削除</string>
     <string name="tool_playhead">再生位置</string>

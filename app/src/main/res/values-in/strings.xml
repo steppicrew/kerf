@@ -84,6 +84,7 @@
     <string name="metadata_reset">Reset</string>
     <string name="metadata_location">Lokasi</string>
     <string name="metadata_location_none">Tidak ditemukan</string>
+    <string name="metadata_location_withheld">Android menyembunyikannya karena video ini berasal dari aplikasi lain. Video yang disimpan tidak akan memiliki lokasi. Untuk mempertahankannya, buka video dari dalam Kerf.</string>
     <string name="metadata_location_included">Ada</string>
     <string name="metadata_location_remove">Hapus lokasi saat menyimpan</string>
     <string name="tool_playhead">Posisi putar</string>

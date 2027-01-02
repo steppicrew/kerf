@@ -84,6 +84,7 @@
     <string name="metadata_reset">초기화</string>
     <string name="metadata_location">위치</string>
     <string name="metadata_location_none">찾을 수 없음</string>
+    <string name="metadata_location_withheld">이 동영상은 다른 앱에서 열었기 때문에 Android가 위치를 숨겼습니다. 저장된 동영상에는 위치가 포함되지 않습니다. 위치를 유지하려면 Kerf 안에서 동영상을 여세요.</string>
     <string name="metadata_location_included">있음</string>
     <string name="metadata_location_remove">저장할 때 위치 삭제</string>
     <string name="tool_playhead">재생 위치</string>

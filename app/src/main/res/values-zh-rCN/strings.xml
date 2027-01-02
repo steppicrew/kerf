@@ -84,6 +84,7 @@
     <string name="metadata_reset">重置</string>
     <string name="metadata_location">位置信息</string>
     <string name="metadata_location_none">未找到</string>
+    <string name="metadata_location_withheld">此视频来自其他应用，因此 Android 隐藏了位置信息。保存的视频将不含位置信息。如需保留，请在 Kerf 中打开该视频。</string>
     <string name="metadata_location_included">有</string>
     <string name="metadata_location_remove">保存时移除位置信息</string>
     <string name="tool_playhead">播放位置</string>

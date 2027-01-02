@@ -90,6 +90,7 @@
     <string name="metadata_reset">Reset</string>
     <string name="metadata_location">Location</string>
     <string name="metadata_location_none">None found</string>
+    <string name="metadata_location_withheld">Android withheld it, because this video came from another app. The saved video won\'t have a location. To keep it, open the video from within Kerf.</string>
     <string name="metadata_location_included">Included</string>
     <string name="metadata_location_remove">Remove the location when saving</string>
     <string name="tool_playhead">Playhead</string>

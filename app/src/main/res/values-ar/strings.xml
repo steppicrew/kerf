@@ -84,6 +84,7 @@
     <string name="metadata_reset">إعادة الضبط</string>
     <string name="metadata_location">الموقع</string>
     <string name="metadata_location_none">لم يُعثر عليه</string>
+    <string name="metadata_location_withheld">أخفاه Android لأن هذا الفيديو جاء من تطبيق آخر. لن يحتوي الفيديو المحفوظ على موقع. للاحتفاظ به، افتح الفيديو من داخل Kerf.</string>
     <string name="metadata_location_included">موجود</string>
     <string name="metadata_location_remove">إزالة الموقع عند الحفظ</string>
     <string name="tool_playhead">موضع التشغيل</string>

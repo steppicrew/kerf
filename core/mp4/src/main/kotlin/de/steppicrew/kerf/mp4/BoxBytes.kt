@@ -30,6 +30,12 @@ internal fun ByteArray.children(from: Int): Pair<List<ByteArray>, ByteArray>? {
     return if (at > size) null else children to copyOfRange(at, size)
 }
 
+/**
+ * Whether Android has overwritten this box with zeros, all but its size: it does so with `loci` and `©xyz` when
+ * an app without ACCESS_MEDIA_LOCATION reads a video from the media library.
+ */
+internal fun ByteArray.isBlanked(): Boolean = size > BOX_START && (FOURCC_SIZE until size).all { this[it].toInt() == 0 }
+
 /** [box] with everything from byte [from] on replaced by [parts], and its new size. */
 internal fun rebuilt(
     box: ByteArray,

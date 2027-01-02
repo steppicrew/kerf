@@ -84,6 +84,7 @@
     <string name="metadata_reset">रीसेट करें</string>
     <string name="metadata_location">जगह</string>
     <string name="metadata_location_none">नहीं मिली</string>
+    <string name="metadata_location_withheld">यह वीडियो किसी दूसरे ऐप से आया है, इसलिए Android ने जगह छिपा दी। सेव किए गए वीडियो में जगह नहीं होगी। इसे बनाए रखने के लिए वीडियो को Kerf के अंदर से खोलें।</string>
     <string name="metadata_location_included">मौजूद है</string>
     <string name="metadata_location_remove">सेव करते समय जगह हटाएं</string>
     <string name="tool_playhead">प्लेहेड</string>

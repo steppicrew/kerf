@@ -84,6 +84,7 @@
     <string name="metadata_reset">Сбросить</string>
     <string name="metadata_location">Геопозиция</string>
     <string name="metadata_location_none">Не найдена</string>
+    <string name="metadata_location_withheld">Android скрыл её, потому что это видео открыто из другого приложения. В сохранённом видео геопозиции не будет. Чтобы сохранить её, откройте видео в самом Kerf.</string>
     <string name="metadata_location_included">Есть</string>
     <string name="metadata_location_remove">Удалить геопозицию при сохранении</string>
     <string name="tool_playhead">Позиция</string>
