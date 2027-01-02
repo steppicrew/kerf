@@ -13,6 +13,7 @@ import de.steppicrew.kerf.mkv.MkvRemuxer
 import de.steppicrew.kerf.mkv.streams
 import de.steppicrew.kerf.mp4.FileChannelSource
 import de.steppicrew.kerf.mp4.IncompatibleSourcesException
+import de.steppicrew.kerf.mp4.MetadataChanges
 import de.steppicrew.kerf.mp4.Mp4Parser
 import de.steppicrew.kerf.mp4.Mp4WriteCancelledException
 import de.steppicrew.kerf.mp4.ReencodedHead
@@ -34,6 +35,13 @@ import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.nio.channels.WritableByteChannel
 
+/** What an export leaves out or writes differently, besides the cuts. */
+class ExportOptions(
+    /** The first video's tracks to leave out (indices from [Exporter.streams]). */
+    val drop: Set<Int> = emptySet(),
+    val changes: MetadataChanges = MetadataChanges.NONE,
+)
+
 /**
  * Saves an edit as a new video by stream copy, in the source's container; the source is never
  * changed. It goes to Movies/Kerf as a pending MediaStore entry, invisible to other apps until it is
@@ -44,13 +52,13 @@ class Exporter(
     private val context: Context,
 ) {
     /**
-     * Exports each of [pieces] as a video of its own (one piece: the whole edit as one video), without
-     * the first video's tracks in [drop] (indices from [streams]); [onProgress] gets 0..1 over all.
+     * Exports each of [pieces] as a video of its own (one piece: the whole edit as one video);
+     * [onProgress] gets 0..1 over all.
      * Returns the new videos' URIs. Cancellable; cancelled or failed, none of them is left behind.
      */
     suspend fun export(
         pieces: List<Edit>,
-        drop: Set<Int>,
+        options: ExportOptions,
         onProgress: (Float) -> Unit,
     ): List<Uri> {
         val saved = mutableListOf<Uri>()
@@ -63,7 +71,7 @@ class Exporter(
                         Dispatchers.IO,
                     ) { edit.segments.map { RemuxSegment(uris.indexOf(it.sourceUri), it.startUs, it.endUs, head(edit, it)) } }
                 val number = if (pieces.size > 1) i + 1 else null
-                saved += export(uris, segments, drop, number) { onProgress((i + it) / pieces.size) }
+                saved += export(uris, segments, options, number) { onProgress((i + it) / pieces.size) }
             }
             complete = true
         } finally {
@@ -104,7 +112,7 @@ class Exporter(
     private suspend fun export(
         uris: List<String>,
         segments: List<RemuxSegment>,
-        drop: Set<Int>,
+        options: ExportOptions,
         number: Int?,
         onProgress: (Float) -> Unit,
     ): Uri =
@@ -112,7 +120,7 @@ class Exporter(
             val descriptors = uris.map { open(Uri.parse(it), "r") }
             try {
                 val sources = descriptors.map { FileChannelSource(FileInputStream(it.fileDescriptor).channel) }
-                val plan = plan(sources, segments, drop)
+                val plan = plan(sources, segments, options)
                 val name = displayName(Uri.parse(uris.first()), plan.extension, number)
                 val folder = context.settings.exportFolder.value
                 val target = if (folder != null) FolderTarget(context, folder, name) else MediaStoreTarget(context, name, plan.mimeType)
@@ -210,15 +218,15 @@ class Exporter(
     private fun plan(
         sources: List<FileChannelSource>,
         segments: List<RemuxSegment>,
-        drop: Set<Int> = emptySet(),
+        options: ExportOptions = ExportOptions(),
     ): Plan {
         val matroska = sources.map { MkvParser.isMatroska(it) }
         if (matroska.distinct().size > 1) throw IncompatibleSourcesException("MP4 and Matroska sources can't be joined")
         if (!matroska.first()) {
-            val writer = Remuxer.plan(sources.map { Mp4Parser.parse(it) }, sources, segments, drop).writer
+            val writer = Remuxer.plan(sources.map { Mp4Parser.parse(it) }, sources, segments, options.drop, options.changes).writer
             return Plan("video/mp4", "mp4") { out, progress -> writer.write(out, progress) }
         }
-        val writer = MkvRemuxer.plan(sources.map { MkvParser.parse(it) }, sources, segments, drop).writer
+        val writer = MkvRemuxer.plan(sources.map { MkvParser.parse(it) }, sources, segments, options.drop, options.changes).writer
         return if (writer.docType == "webm") {
             Plan("video/webm", "webm") { out, progress -> writer.write(out, progress) }
         } else {

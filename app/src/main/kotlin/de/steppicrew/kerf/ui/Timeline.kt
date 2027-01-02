@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -88,6 +89,7 @@ fun Timeline(
     onBorderSelect: (Border) -> Unit = {},
     onBorderDrag: (border: Border, us: Long, done: Boolean) -> Unit = { _, _, _ -> },
     thumbnails: Thumbnails? = null,
+    quarterTurns: Int = 0,
     sourceUsOf: (Long) -> Long = { it },
 ) {
     val colors = MaterialTheme.colorScheme
@@ -105,7 +107,8 @@ fun Timeline(
     val slots =
         thumbnails
             ?.let { thumbs ->
-                ThumbnailSlots.of(window, widthPx.toFloat(), trackHeightPx * thumbs.aspect) { thumbs.keyframeAt(sourceUsOf(it)) }
+                val aspect = if (quarterTurns % 2 == 0) thumbs.aspect else 1 / thumbs.aspect
+                ThumbnailSlots.of(window, widthPx.toFloat(), trackHeightPx * aspect) { thumbs.keyframeAt(sourceUsOf(it)) }
             }.orEmpty()
     // The visible slots, the one under the playhead's neighbourhood first: left to right is good enough.
     LaunchedEffect(thumbnails, slots) { thumbnails?.want(slots.map { it.keyframeUs }.distinct()) }
@@ -136,7 +139,7 @@ fun Timeline(
         ) {
             val scale = TimeScale(size.width, window)
             drawTrack(scale, keptSegments, ticksUs, colors) { top, height ->
-                if (thumbnails != null) drawThumbnails(scale, slots, thumbnails, top, height)
+                if (thumbnails != null) drawThumbnails(scale, slots, thumbnails, quarterTurns, top..top + height)
             }
             drawCuts(scale, cuts, (selected as? Border.OfCut)?.edge, colors)
             drawGuides(scale, snapsUs, boundariesUs, colors)
@@ -458,18 +461,24 @@ private fun DrawScope.drawThumbnails(
     scale: TimeScale,
     slots: List<ThumbnailSlots>,
     thumbnails: Thumbnails,
-    top: Float,
-    height: Float,
+    quarterTurns: Int,
+    track: ClosedFloatingPointRange<Float>,
 ) {
+    val height = track.endInclusive - track.start
     for (slot in slots) {
         val image = thumbnails[slot.keyframeUs] ?: continue
         val left = scale.x(slot.startUs)
         val width = scale.x(slot.endUs) - left
-        drawImage(
-            image,
-            dstOffset = IntOffset(left.roundToInt(), top.roundToInt()),
-            dstSize = IntSize(width.roundToInt(), height.roundToInt()),
-        )
+        // Turned about the slot's middle; sideways, the image's width fills the slot's height.
+        val centre = Offset(left + width / 2, track.start + height / 2)
+        val drawn = if (quarterTurns % 2 == 0) Size(width, height) else Size(height, width)
+        rotate(quarterTurns * QUARTER_TURN, centre) {
+            drawImage(
+                image,
+                dstOffset = IntOffset((centre.x - drawn.width / 2).roundToInt(), (centre.y - drawn.height / 2).roundToInt()),
+                dstSize = IntSize(drawn.width.roundToInt(), drawn.height.roundToInt()),
+            )
+        }
     }
 }
 
@@ -610,6 +619,7 @@ private const val MIN_SPAN_US = 500_000L
 private const val SCROLLBAR_HEIGHT = 24
 private const val SCROLLBAR_TRACK = 4
 private const val SCROLLBAR_THUMB = 12
+private const val QUARTER_TURN = 90f
 
 private const val HANDLE_ASPECT = 1.5f
 private const val FLAG_LENGTH = 10

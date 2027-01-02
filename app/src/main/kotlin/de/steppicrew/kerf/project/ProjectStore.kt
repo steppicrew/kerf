@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import de.steppicrew.kerf.mp4.MetadataChanges
+import de.steppicrew.kerf.mp4.formatDate
+import de.steppicrew.kerf.mp4.parseDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -46,6 +49,8 @@ data class Project(
     /** When it was last changed or opened, in epoch milliseconds. */
     val savedAt: Long = 0,
     val appended: List<ProjectPart> = emptyList(),
+    /** What the saved video's metadata says differently. */
+    val changes: MetadataChanges = MetadataChanges.NONE,
 ) {
     val resultUs: Long get() = segments.sumOf { (start, end) -> end - start }
 
@@ -179,6 +184,9 @@ class ProjectStore(
             .put("markOutUs", project.markOutUs ?: JSONObject.NULL)
             .put("positionUs", project.positionUs)
             .put("savedAt", project.savedAt)
+            .put("quarterTurns", project.changes.quarterTurns)
+            .put("recordedAt", project.changes.recordedAt?.let(::formatDate) ?: JSONObject.NULL)
+            .put("removeLocation", project.changes.removeLocation)
             .put(
                 "appended",
                 JSONArray(
@@ -205,6 +213,12 @@ class ProjectStore(
                             parts.getJSONObject(i).let { ProjectPart(it.getString("uri"), it.getString("name"), it.getLong("durationUs")) }
                         }
                     }.orEmpty(),
+            changes =
+                MetadataChanges(
+                    quarterTurns = json.optInt("quarterTurns"),
+                    recordedAt = if (json.isNull("recordedAt")) null else parseDate(json.getString("recordedAt")),
+                    removeLocation = json.optBoolean("removeLocation"),
+                ),
         )
     }
 

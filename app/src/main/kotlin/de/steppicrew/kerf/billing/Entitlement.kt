@@ -23,6 +23,7 @@ import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
 import de.steppicrew.kerf.DebugFlags
 import de.steppicrew.kerf.edit.Edit
+import de.steppicrew.kerf.mp4.MetadataChanges
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -114,6 +115,13 @@ class Entitlement(
 
     /** Saving each kept part as a video of its own, instead of one video. */
     val allowsSeparateFiles: Boolean get() = state.value.isPro
+
+    /** Turning a video and changing its date. Removing its location is free: privacy costs nothing. */
+    val allowsMetadataChanges: Boolean get() = state.value.isPro
+
+    /** What of [changes] is saved: without Pro, only whether the location goes. */
+    fun allowed(changes: MetadataChanges): MetadataChanges =
+        if (allowsMetadataChanges) changes else MetadataChanges(removeLocation = changes.removeLocation)
 
     /** Asks Google Play what is owned, e.g. for "Restore purchase". Unreachable: the cache stays. */
     suspend fun refresh(): RestoreResult {

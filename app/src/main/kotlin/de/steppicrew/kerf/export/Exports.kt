@@ -57,10 +57,10 @@ class Exports(
     @Volatile
     var screenVisible = false
 
-    /** Exports each of [pieces] as a video, without the first video's tracks in [drop]. */
+    /** Exports each of [pieces] as a video. */
     fun export(
         pieces: List<Edit>,
-        drop: Set<Int> = emptySet(),
+        options: ExportOptions,
     ) {
         if (job?.isActive == true) return
         _state.value = ExportState.Running(0f)
@@ -69,7 +69,7 @@ class Exports(
             scope.launch {
                 _state.value =
                     try {
-                        val uris = exporter.export(pieces, drop) { _state.value = ExportState.Running(it) }
+                        val uris = exporter.export(pieces, options) { _state.value = ExportState.Running(it) }
                         ExportState.Done(uris, context.contentResolver.getType(uris.first()) ?: "video/*")
                     } catch (e: CancellationException) {
                         _state.value = ExportState.Idle

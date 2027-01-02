@@ -21,6 +21,7 @@ no quality loss, export runs in seconds.
 - **Smart cut** (Pro, off by default): a start point need not be a keyframe; only the frames up
   to the next keyframe are re-encoded, the rest is stream-copied
 - Track handling (choose audio and subtitle tracks when saving)
+- Metadata (menu): turn the video, change its date, remove its location, all without re-encoding
 
 ### Non-goals
 - Effects, filters, transitions, text, music – Kerf is a cutter, not a creative editor
@@ -54,6 +55,8 @@ The free version must be genuinely useful – a crippled free tier leads to bad 
 | Smart cut                                  |  –   |  ✓  |
 | Track handling (choose audio/subtitles)    |  –   |  ✓  |
 | Save each kept part as its own video       |  –   |  ✓  |
+| Remove the location                        |  ✓   |  ✓  |
+| Turn the video, change its date            |  –   |  ✓  |
 | Future: batch processing, presets          |  –   |  ✓  |
 
 Open question: alternatively allow multi-segment / concatenation in free with a small
@@ -87,9 +90,10 @@ Public page (linked from Play): https://steppicrew.github.io/kerf/
 - Every sentence is a claim about the shipped build – **change the text in the same commit as
   the behaviour.** It currently promises: no `INTERNET` permission (Media3 adds only
   `ACCESS_NETWORK_STATE`), no analytics/crash reporting/ads, no media permission (videos only
-  via picker/share/open-with), only the 20 recent projects persisted (link, name, length, cuts;
+  via picker/share/open-with), only the 20 recent projects persisted (link, name, length, cuts, metadata changes;
   picker URIs keep their read permission while listed), `allowBackup="false"`, exports go to
-  Movies/Kerf (or a folder the user picks) with the original's metadata (incl. location) and never change the original.
+  Movies/Kerf (or a folder the user picks) with the original's metadata (incl. location, unless
+  changed in the metadata panel) and never change the original.
 - Play Billing pulls in Google's datatransport (diagnostics upload, adds `INTERNET`): the app manifest
   removes the permission and the CCT backend. Check the release APK's permissions after dependency
   updates (`aapt2 dump xmltree ... AndroidManifest.xml`). The policy has a Kerf Pro section.
@@ -209,6 +213,19 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   across a join stays one); `Exporter` writes them one after another as "name (Kerf 1).mp4", … and
   removes those already written if a later one fails or is cancelled.
 - Debug: `--ez kerf.debug.separate true` with `kerf.debug.keep`.
+
+### Metadata (the location is free, the rest Pro)
+- `MetadataChanges` (core:mp4) goes from `EditorState.Ready.changes` (saved with the project, not an undo step)
+  through `ExportOptions` into both remuxers; `Entitlement.allowed` drops what needs Pro. The panel is
+  `MetadataSheet`/`MetadataPanel`, the preview and the timeline's pictures turn in Compose.
+- One walker (`MetadataEdit`) both finds and removes or changes values, so what the panel shows is what goes.
+  Known places: `©xyz`, `loci`, `keys`/`ilst` items, XMP, makers' boxes giving a position as text; GPS tracks
+  (GoPro, DJI, Sony, Google, Apple); drones' captions. Removing the location drops every timed metadata
+  track not known to be harmless. Add a new place there, with a test in `MetadataTest`.
+- MP4 turns by composing the `tkhd` matrix. **Matroska is not turned**: FFmpeg reads ProjectionPoseRoll
+  counterclockwise (as the spec), Media3 clockwise, so a quarter turn is upside down in one of them.
+- Debug: `--ei kerf.debug.turn 1`, `--es kerf.debug.date …`, `--ez kerf.debug.nolocation true`, `--ez kerf.debug.metadata true`
+  (opens the panel). Check exports with `exiftool -G1 -a -s`.
 
 ### Result preview
 - ExoPlayer playlist of `MediaItem`s with `ClippingConfiguration`, one per segment;

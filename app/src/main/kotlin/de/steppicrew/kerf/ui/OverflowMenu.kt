@@ -26,13 +26,14 @@ import de.steppicrew.kerf.billing.RestoreResult
 import de.steppicrew.kerf.entitlement
 import kotlinx.coroutines.launch
 
-/** Everything beyond the main actions: closing the video, joining, smart cut, Kerf Pro, restoring it, and debug switches. */
+/** Everything beyond the main actions: closing the video, joining, metadata, smart cut, Kerf Pro, restoring it, and debug switches. */
 @Composable
 fun OverflowMenu(
     smartCut: Boolean,
     onShowPro: () -> Unit,
     onClose: () -> Unit,
     onAppend: () -> Unit,
+    onMetadata: () -> Unit,
     onSmartCut: (Boolean) -> Unit,
     onTour: () -> Unit,
 ) {
@@ -56,6 +57,7 @@ fun OverflowMenu(
                     if (pro.isPro) onAppend() else onShowPro()
                 },
             )
+            MenuAction(R.string.menu_metadata, close = { open = false }, action = onMetadata)
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.menu_smart_cut)) },
                 // Pro: without it, the paywall opens instead of switching it on.

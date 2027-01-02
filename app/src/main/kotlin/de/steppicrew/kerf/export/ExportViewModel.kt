@@ -8,6 +8,7 @@ import de.steppicrew.kerf.edit.Edit
 import de.steppicrew.kerf.entitlement
 import de.steppicrew.kerf.exports
 import de.steppicrew.kerf.mkv.MkvFormatException
+import de.steppicrew.kerf.mp4.MetadataChanges
 import de.steppicrew.kerf.mp4.Mp4FormatException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,12 +20,14 @@ import java.io.IOException
 class ChoosingLayout(
     val edit: Edit,
     val pieces: List<Edit>,
+    val changes: MetadataChanges,
 )
 
 /** Saving [pieces] waits for the user to choose which of [choice]'s tracks to keep. */
 class ChoosingTracks(
     val pieces: List<Edit>,
     val choice: TrackChoice,
+    val changes: MetadataChanges,
 )
 
 /** The screen's view of the process-wide [Exports]: an export keeps running when the screen goes. */
@@ -46,22 +49,24 @@ class ExportViewModel(
     val choosing: StateFlow<ChoosingTracks?> = _choosing.asStateFlow()
 
     /**
-     * Saves [edit]. With several [pieces] (its kept parts), it first asks whether they become one
+     * Saves [edit] with [changes] to its metadata. With several [pieces] (its kept parts), it first asks whether they become one
      * video or one each ([layout]); with more than one audio track or any subtitles, which tracks to
      * keep ([choosing]); a plain video saves at once.
      */
     fun save(
         edit: Edit,
-        pieces: List<Edit> = listOf(edit),
+        pieces: List<Edit>,
+        changes: MetadataChanges,
     ) {
-        if (pieces.size > 1) _layout.value = ChoosingLayout(edit, pieces) else askTracks(edit, listOf(edit))
+        if (pieces.size > 1) _layout.value = ChoosingLayout(edit, pieces, changes) else askTracks(edit, listOf(edit), changes)
     }
 
     /** Saves the edit being chosen for as one video, or with [separate] each part as its own (Pro). */
     fun chooseLayout(separate: Boolean) {
         val choosing = _layout.value ?: return
         _layout.value = null
-        askTracks(choosing.edit, if (separate && entitlement.allowsSeparateFiles) choosing.pieces else listOf(choosing.edit))
+        val pieces = if (separate && entitlement.allowsSeparateFiles) choosing.pieces else listOf(choosing.edit)
+        askTracks(choosing.edit, pieces, choosing.changes)
     }
 
     fun dismissLayout() {
@@ -71,6 +76,7 @@ class ExportViewModel(
     private fun askTracks(
         edit: Edit,
         pieces: List<Edit>,
+        changes: MetadataChanges,
     ) {
         viewModelScope.launch {
             val choice =
@@ -85,7 +91,11 @@ class ExportViewModel(
                 } catch (e: MkvFormatException) {
                     unlisted(e)
                 }
-            if (choice?.worthAsking == true) _choosing.value = ChoosingTracks(pieces, choice) else export(pieces)
+            if (choice?.worthAsking == true) {
+                _choosing.value = ChoosingTracks(pieces, choice, changes)
+            } else {
+                export(pieces, ExportOptions(changes = changes))
+            }
         }
     }
 
@@ -93,18 +103,21 @@ class ExportViewModel(
     fun choose(drop: Set<Int>) {
         val choosing = _choosing.value ?: return
         _choosing.value = null
-        export(choosing.pieces, drop)
+        export(choosing.pieces, ExportOptions(drop, choosing.changes))
     }
 
     fun dismissChoice() {
         _choosing.value = null
     }
 
-    /** Exports each of [pieces] without the first video's tracks in [drop]; without Pro, every track is kept. */
+    /** Exports each of [pieces] with what of [options] is allowed: without Pro, e.g. every track is kept. */
     fun export(
         pieces: List<Edit>,
-        drop: Set<Int> = emptySet(),
-    ) = exports.export(pieces, if (entitlement.allowsTrackSelection) drop else emptySet())
+        options: ExportOptions,
+    ) {
+        val drop = if (entitlement.allowsTrackSelection) options.drop else emptySet()
+        exports.export(pieces, ExportOptions(drop, entitlement.allowed(options.changes)))
+    }
 
     fun cancel() = exports.cancel()
 

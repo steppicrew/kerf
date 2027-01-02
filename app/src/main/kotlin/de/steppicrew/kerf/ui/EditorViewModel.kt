@@ -34,6 +34,7 @@ import de.steppicrew.kerf.media.Thumbnails
 import de.steppicrew.kerf.media.VideoIndexer
 import de.steppicrew.kerf.media.displayName
 import de.steppicrew.kerf.mkv.MkvFormatException
+import de.steppicrew.kerf.mp4.MetadataChanges
 import de.steppicrew.kerf.mp4.Mp4FormatException
 import de.steppicrew.kerf.player.PreviewPlayer
 import de.steppicrew.kerf.project.Project
@@ -79,6 +80,8 @@ sealed interface EditorState {
         val showPro: Boolean = false,
         /** Whether these videos can be smart cut here; null until checked (when smart cut is first wanted). */
         val smartCutSupport: SmartCutSupport? = null,
+        /** What the saved video's metadata will say differently; not an undo step, the panel can reset it. */
+        val changes: MetadataChanges = MetadataChanges.NONE,
         /** Feedback for the last action, e.g. why a cut was refused. */
         @param:StringRes val message: Int? = null,
     ) : EditorState {
@@ -251,7 +254,8 @@ private fun Sequence.restore(project: Project?): Pair<EditorState.Ready, Long> {
     if (project == null || edit == null) return EditorState.Ready(this, History(Snapshot(Edit.of(source)))) to 0L
 
     fun fitting(us: Long?) = us?.takeIf { it in 0..source.durationUs }
-    val ready = EditorState.Ready(this, History(Snapshot(edit, fitting(project.markInUs), fitting(project.markOutUs))))
+    val marked = Snapshot(edit, fitting(project.markInUs), fitting(project.markOutUs))
+    val ready = EditorState.Ready(this, History(marked), changes = project.changes)
     return ready to (fitting(project.positionUs) ?: 0L)
 }
 
@@ -299,6 +303,9 @@ class EditorViewModel(
     /** Frames of the open video for the timeline. */
     val thumbnails: StateFlow<Thumbnails?> = _thumbnails.asStateFlow()
 
+    /** The metadata panel: what the saved video will say about itself. */
+    val metadata = MetadataPanel(application, viewModelScope, _state)
+
     init {
         viewModelScope.launch {
             while (isActive) {
@@ -315,7 +322,8 @@ class EditorViewModel(
                     a.sequence === b.sequence &&
                         a.edit.segments == b.edit.segments &&
                         a.markInUs == b.markInUs &&
-                        a.markOutUs == b.markOutUs
+                        a.markOutUs == b.markOutUs &&
+                        a.changes == b.changes
                 }.collectLatest {
                     delay(SAVE_DELAY_MS)
                     save()
@@ -326,6 +334,7 @@ class EditorViewModel(
     /** Opens a video, continuing its saved project if there is one. */
     fun open(uri: Uri) {
         save()
+        metadata.close()
         openJob?.cancel()
         _state.value = EditorState.Loading
         val app = getApplication<Application>()
@@ -454,6 +463,7 @@ class EditorViewModel(
     fun close() {
         save()
         openJob?.cancel()
+        metadata.close()
         preview.pause()
         preview.clear()
         showThumbnails(null)
@@ -487,6 +497,7 @@ class EditorViewModel(
                     ready.sequence.parts.drop(1).mapIndexed { i, part ->
                         ProjectPart(part.uri, names.getOrElse(i + 1) { "" }, part.durationUs)
                     },
+                changes = ready.changes,
             ),
         )
     }

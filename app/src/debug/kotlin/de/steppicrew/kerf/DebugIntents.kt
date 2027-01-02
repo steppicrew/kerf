@@ -6,7 +6,10 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import de.steppicrew.kerf.edit.Edit
+import de.steppicrew.kerf.export.ExportOptions
 import de.steppicrew.kerf.export.ExportViewModel
+import de.steppicrew.kerf.mp4.MetadataChanges
+import de.steppicrew.kerf.mp4.parseDate
 import de.steppicrew.kerf.ui.EditorState
 import de.steppicrew.kerf.ui.EditorViewModel
 import de.steppicrew.kerf.ui.Mark
@@ -37,6 +40,8 @@ import kotlinx.coroutines.launch
  * - `kerf.debug.keep a:b,…`    keeps those ranges (starts snapped back to keyframes, or frames with smart cut) and exports
  * - `kerf.debug.drop i,…`      with `keep`: leaves out those tracks of the first video (indices in its track list)
  * - `--ez kerf.debug.separate true` with `keep`: saves each kept range as a video of its own
+ * - `--ei kerf.debug.turn n`, `kerf.debug.date 2026-05-04T12:34:56+0200`, `--ez kerf.debug.nolocation true` change the
+ *   metadata as the panel does (turning and the date need Pro); `--ez kerf.debug.metadata true` opens the panel
  * - `--ez kerf.debug.save true` taps Save: opens the track sheet if the video has tracks to choose
  */
 object DebugIntents {
@@ -67,6 +72,7 @@ object DebugIntents {
             }
             intent.getStringExtra("kerf.debug.append")?.split(',')?.forEach { editor.appendNow(Uri.parse(it.trim())) }
             stage(intent, editor)
+            changeMetadata(intent, editor)
             if (intent.getBooleanExtra("kerf.debug.smartcut", false)) {
                 // Staging (a tool switch) clears the "smart cut is on" message; switching again shows it.
                 editor.setSmartCut(true)
@@ -84,11 +90,27 @@ object DebugIntents {
             }
             if (intent.getBooleanExtra("kerf.debug.save", false)) {
                 (editor.state.value as EditorState.Ready).let {
-                    export.save(it.realEdit, it.sequence.pieces(it.edit))
+                    export.save(it.realEdit, it.sequence.pieces(it.edit), it.changes)
                 }
             }
             Log.i("Kerf", "debug scene ready") // scripts/store-screenshots.sh waits for this line
         }
+    }
+
+    private fun changeMetadata(
+        intent: Intent,
+        editor: EditorViewModel,
+    ) {
+        if (listOf("turn", "date", "nolocation").any { intent.hasExtra("kerf.debug.$it") }) {
+            editor.metadata.change(
+                MetadataChanges(
+                    quarterTurns = intent.getIntExtra("kerf.debug.turn", 0),
+                    recordedAt = intent.getStringExtra("kerf.debug.date")?.let(::parseDate),
+                    removeLocation = intent.getBooleanExtra("kerf.debug.nolocation", false),
+                ),
+            )
+        }
+        if (intent.getBooleanExtra("kerf.debug.metadata", false)) editor.metadata.open()
     }
 
     /** Cuts, marks, playhead, view and tool, in the order the extras' descriptions list them. */
@@ -135,7 +157,8 @@ object DebugIntents {
         drop: Set<Int>,
         separate: Boolean,
     ) {
-        val sequence = (editor.state.value as EditorState.Ready).sequence
+        val ready = editor.state.value as EditorState.Ready
+        val sequence = ready.sequence
         val source = sequence.source
         val ranges =
             ranges(keep).map { (from, to) ->
@@ -145,6 +168,6 @@ object DebugIntents {
         ranges.zipWithNext().forEach { (a, b) -> edit = edit.removeRange(source.uri, a.second, b.first) }
         val real = sequence.real(edit)
         Log.i("Kerf", "debug export of ${real.segments} without tracks $drop")
-        export.export(if (separate) sequence.pieces(edit) else listOf(real), drop)
+        export.export(if (separate) sequence.pieces(edit) else listOf(real), ExportOptions(drop, ready.changes))
     }
 }

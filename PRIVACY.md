@@ -2,7 +2,7 @@
 
 # Kerf · Privacy policy
 
-*Last updated: 2026-12-06*
+*Last updated: 2027-01-02*
 
 Kerf is a video cutter that works entirely on your device. Your videos are never uploaded, and Kerf collects no data about you.
 
@@ -16,11 +16,11 @@ Kerf asks for no permission to your photos or videos. It can read only a video t
 
 ## What stays on your device
 
-So that you can continue where you left off, Kerf remembers your 20 most recent videos: the link to each file, its name and length, and your cuts. For videos you joined, the same is kept for each of them. This stays in the app's private storage on your device, where no other app can read it. Removing a video from the list, or uninstalling Kerf, deletes what was stored about it and ends Kerf's permission to read it. Kerf also remembers whether you own Kerf Pro, so that Pro also works offline. Android backup to the cloud is turned off for the app, so nothing is copied to an online backup.
+So that you can continue where you left off, Kerf remembers your 20 most recent videos: the link to each file, its name and length, your cuts and your metadata changes. For videos you joined, the same is kept for each of them. This stays in the app's private storage on your device, where no other app can read it. Removing a video from the list, or uninstalling Kerf, deletes what was stored about it and ends Kerf's permission to read it. Kerf also remembers whether you own Kerf Pro, so that Pro also works offline. Android backup to the cloud is turned off for the app, so nothing is copied to an online backup.
 
 ## Saving your cut
 
-When you export, Kerf saves the cut video as a new file in the Movies/Kerf folder on your device, or in another folder you choose in the menu. It copies the original's metadata, such as the recording date and, if the original has one, the location, so the new file is described like the original. The original file is never changed.
+When you export, Kerf saves the cut video as a new file in the Movies/Kerf folder on your device, or in another folder you choose in the menu. It copies the original's metadata, such as the recording date and, if the original has one, the location, so the new file is described like the original. In the menu, you can remove the location from the new file and change its date and rotation. The original file is never changed.
 
 ## Buying Kerf Pro
 

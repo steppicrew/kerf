@@ -64,7 +64,7 @@
     <string name="restore_unavailable">Google Play can\'t be reached right now. Try again later.</string>
     <string name="pro_title" translatable="false">Kerf Pro</string>
     <string name="pro_badge" translatable="false">Pro</string>
-    <string name="pro_explain">Free: trim a video, cutting away its start and end. No length limit, and the export is lossless.\n\nKerf Pro: also cut out parts from the middle, as many as you like, save each part as a video of its own, join videos one after another, and choose which audio tracks and subtitles to keep.\n\nKerf Pro is a one-time purchase of %1$s. No subscription, no ads. Pro features added later are included.</string>
+    <string name="pro_explain">Free: trim a video, cutting away its start and end. No length limit, and the export is lossless.\n\nKerf Pro: also cut out parts from the middle, as many as you like, save each part as a video of its own, join videos one after another, and choose which audio tracks and subtitles to keep. You can also turn videos and change their date.\n\nKerf Pro is a one-time purchase of %1$s. No subscription, no ads. Pro features added later are included.</string>
     <string name="pro_price_unknown">a few euros (Google Play can\'t be reached right now)</string>
     <string name="pro_unlocked">Kerf Pro is unlocked. Thank you for supporting Kerf!</string>
     <string name="pro_pending">Your purchase is waiting for payment. Kerf Pro unlocks as soon as it is paid.</string>
@@ -75,6 +75,23 @@
     <string name="recent_forget">Remove from the list</string>
     <string name="menu_close">Close video</string>
     <string name="menu_append">Append video…</string>
+    <string name="menu_metadata">Metadata…</string>
+    <string name="metadata_title">Metadata</string>
+    <string name="metadata_hint">Kerf writes these into the saved video. The original stays unchanged.</string>
+    <string name="metadata_joined">Joined videos get the metadata of the first one.</string>
+    <string name="metadata_rotation">Rotation</string>
+    <string name="metadata_unchanged">As in the original</string>
+    <string name="metadata_turned">Turned clockwise by %1$d°</string>
+    <string name="metadata_turn_left">Turn left</string>
+    <string name="metadata_turn_right">Turn right</string>
+    <string name="metadata_turn_unsupported">Only MP4 and MOV videos can be turned: players understand the rotation in MKV and WebM differently.</string>
+    <string name="metadata_date">Date and time</string>
+    <string name="metadata_date_set">Set…</string>
+    <string name="metadata_reset">Reset</string>
+    <string name="metadata_location">Location</string>
+    <string name="metadata_location_none">None found</string>
+    <string name="metadata_location_included">Included</string>
+    <string name="metadata_location_remove">Remove the location when saving</string>
     <string name="tool_playhead">Playhead</string>
     <string name="tool_cut_points">Cut points</string>
     <string name="hint_playhead">Drag to move. Mark a part with Start and End, or hold, then drag.</string>

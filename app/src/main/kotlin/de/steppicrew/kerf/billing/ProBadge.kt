@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kerf.R
 import de.steppicrew.kerf.entitlement
+import de.steppicrew.kerf.mp4.MetadataChanges
 
 /** True while Kerf Pro is not owned: locked features then show [ProBadge]. */
 @Composable
@@ -20,6 +21,13 @@ fun proLocked(): Boolean {
     val pro by LocalContext.current.entitlement.state
         .collectAsStateWithLifecycle()
     return !pro.isPro
+}
+
+/** What of [changes] would be saved, updated when Pro is bought. */
+@Composable
+fun allowedChanges(changes: MetadataChanges): MetadataChanges {
+    proLocked() // read, so that this is asked again when it changes
+    return LocalContext.current.entitlement.allowed(changes)
 }
 
 /**

@@ -65,6 +65,7 @@ import androidx.media3.ui.compose.state.rememberPlayPauseButtonState
 import de.steppicrew.kerf.R
 import de.steppicrew.kerf.billing.ProBadge
 import de.steppicrew.kerf.billing.ProDialog
+import de.steppicrew.kerf.billing.allowedChanges
 import de.steppicrew.kerf.billing.proLocked
 import de.steppicrew.kerf.edit.Segment
 import de.steppicrew.kerf.edit.cutEdges
@@ -118,7 +119,7 @@ fun EditorScreen(
                 FailedMessage(s.reason, openVideo)
             }
             is EditorState.Ready ->
-                Editor(viewModel, s, openVideo) { exportViewModel.save(s.realEdit, s.sequence.pieces(s.edit)) }
+                Editor(viewModel, s, openVideo) { exportViewModel.save(s.realEdit, s.sequence.pieces(s.edit), s.changes) }
         }
     }
     ExportDialogs(exportViewModel)
@@ -200,6 +201,18 @@ private fun Editor(
             tour?.let { TourOverlay(tourTargets, it, onNext = viewModel.tour::next, onEnd = viewModel.tour::end) }
         }
     }
+    val metadata by viewModel.metadata.original.collectAsStateWithLifecycle()
+    metadata?.let { original ->
+        MetadataSheet(
+            original = original,
+            changes = allowedChanges(state.changes),
+            joined = state.sequence.parts.size > 1,
+            locked = proLocked(),
+            onShowPro = { viewModel.showPro(true) },
+            onChange = viewModel.metadata::change,
+            onDismiss = viewModel.metadata::close,
+        )
+    }
     if (state.showPro) ProDialog(onDismiss = { viewModel.showPro(false) })
 }
 
@@ -216,12 +229,13 @@ private fun EditorContent(
     onOpen: () -> Unit,
     onExport: () -> Unit,
 ) {
+    val turns = allowedChanges(state.changes).quarterTurns
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (isSideBySide(maxWidth, maxHeight)) {
             Row(Modifier.fillMaxSize()) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     TopBar(viewModel, state, onOpen, onExport)
-                    VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth())
+                    VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth(), turns)
                     PlayRow(viewModel, state, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                 }
                 // Scrolls only where it doesn't fit, e.g. with very large text.
@@ -237,7 +251,7 @@ private fun EditorContent(
         } else {
             Column(Modifier.fillMaxSize()) {
                 TopBar(viewModel, state, onOpen, onExport)
-                VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth())
+                VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth(), turns)
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     CutControls(viewModel, state, positionUs)
                     PlayRow(viewModel, state)
@@ -287,6 +301,7 @@ private fun TopBar(
                 onShowPro = { viewModel.showPro(true) },
                 onClose = viewModel::close,
                 onAppend = { appendPicker.launch(VIDEO_TYPES) },
+                onMetadata = viewModel.metadata::open,
                 onSmartCut = viewModel::setSmartCut,
                 onTour = viewModel.tour::start,
             )
@@ -325,7 +340,7 @@ private fun PlayRow(
  * switches elsewhere follow the language (Arabic right to left).
  */
 @Composable
-private fun Ltr(content: @Composable () -> Unit) =
+internal fun Ltr(content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
 
 @Composable
@@ -366,6 +381,7 @@ private fun EditorTimeline(
     val edit = state.edit
     val source = state.source
     val thumbnails by viewModel.thumbnails.collectAsStateWithLifecycle()
+    val turns = allowedChanges(state.changes).quarterTurns
     if (state.mode == ViewMode.EDIT) {
         Timeline(
             durationUs = source.durationUs,
@@ -384,6 +400,7 @@ private fun EditorTimeline(
             onBorderSelect = viewModel::selectBorder,
             onBorderDrag = viewModel::dragBorder,
             thumbnails = thumbnails,
+            quarterTurns = turns,
             onScrubEnd = viewModel::seekTo,
         )
     } else {
@@ -397,6 +414,7 @@ private fun EditorTimeline(
             onScrub = viewModel::scrubTo,
             onScrubEnd = viewModel::seekTo,
             thumbnails = thumbnails,
+            quarterTurns = turns,
             // The result's time runs through its segments; each slot shows its source frame.
             sourceUsOf = { edit.locate(it.coerceIn(0, edit.durationUs - 1)).sourceUs },
         )
