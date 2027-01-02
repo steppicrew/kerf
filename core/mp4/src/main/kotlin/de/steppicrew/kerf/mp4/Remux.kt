@@ -40,20 +40,26 @@ class RemuxPlan(
  * any other track is left out.
  */
 object Remuxer {
-    /** [drop]: indices in the first source's tracks to leave out (see [streams]); never its video. */
+    /**
+     * [drop]: indices in the first source's tracks to leave out (see [streams]); never its video.
+     * The output has the first source's metadata, with [changes].
+     */
     fun plan(
         movies: List<Mp4Movie>,
         sources: List<SeekableSource>,
         segments: List<RemuxSegment>,
         drop: Set<Int> = emptySet(),
+        changes: MetadataChanges = MetadataChanges.NONE,
     ): RemuxPlan {
         require(segments.isNotEmpty()) { "Nothing to export" }
         val first = movies[segments.first().sourceIndex]
+        val captionsWithLocation = if (changes.removeLocation) handlersTellingLocation(movies, sources) else emptySet()
         // Hint tracks point into other tracks' bytes, which a cut moves; they cannot be kept.
         val layout =
             first.tracks
                 .filterIndexed { i, track -> track.isVideo || i !in drop }
                 .filter { it.isVideo || it.isAudio || (it.samples.syncSamples == null && it.handler != "hint") }
+                .filterNot { changes.removeLocation && (it.mayRecordLocation() || it.handler in captionsWithLocation) }
         val video = layout.firstOrNull { it.isVideo } ?: throw Mp4FormatException("No video track")
         val timelines = TimelineCache(movies)
 
@@ -69,8 +75,18 @@ object Remuxer {
                     else -> planTimed(segments, t, layout, timelines, boundariesUs)
                 }
             }
-        return RemuxPlan(Mp4Writer(MovieTemplate(first), tracks, sources + extras), boundariesUs.last())
+        val changed = tracks.map { it.withBoxes(it.boxes.changed(changes, isVideo = it === pieces.track)) }
+        return RemuxPlan(Mp4Writer(first.template(changes), changed, sources + extras), boundariesUs.last())
     }
+
+    /** The handlers of caption tracks that give positions, in any of the joined videos. */
+    private fun handlersTellingLocation(
+        movies: List<Mp4Movie>,
+        sources: List<SeekableSource>,
+    ): Set<String> =
+        movies.zip(sources).flatMapTo(mutableSetOf()) { (movie, source) ->
+            movie.tracks.filter { it.captionsTellLocation(source) }.map { it.handler }
+        }
 
     private class VideoPlan(
         val track: OutputTrack,
@@ -520,16 +536,3 @@ private class TrackTimeline(
         return VideoPiece(first, end, showStart, showEnd)
     }
 }
-
-/** The `tkhd` transformation matrix (rotation and mirroring), 36 bytes after a 32- or 64-bit time block. */
-private fun TrackBoxes.matrix(): ByteArray {
-    val version = tkhd[TKHD_VERSION].toInt()
-    val start = if (version == 1) TKHD_MATRIX_V1 else TKHD_MATRIX_V0
-    return tkhd.copyOfRange(start, start + TKHD_MATRIX_SIZE)
-}
-
-// Offsets in the whole tkhd box: header 8, version/flags 4, times/id/duration 20 (v0) or 32 (v1), then 16.
-private const val TKHD_VERSION = 8
-private const val TKHD_MATRIX_V0 = 48
-private const val TKHD_MATRIX_V1 = 60
-private const val TKHD_MATRIX_SIZE = 36

@@ -75,7 +75,9 @@ class OutputTrack(
     val lastSampleDuration: Long,
     val editMediaTime: Long,
     val editDurationUs: Long,
-)
+) {
+    fun withBoxes(boxes: TrackBoxes) = OutputTrack(boxes, timescale, samples, lastSampleDuration, editMediaTime, editDurationUs)
+}
 
 /** What the output keeps from the source besides its tracks: header boxes and all metadata. */
 class MovieTemplate(

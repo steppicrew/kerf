@@ -29,6 +29,7 @@ internal object Id {
     const val INFO = 0x1549A966
     const val TIMESTAMP_SCALE = 0x2AD7B1
     const val DURATION = 0x4489
+    const val DATE_UTC = 0x4461
     const val SEGMENT_UID = 0x73A4
     const val PREV_UID = 0x3CB923
     const val NEXT_UID = 0x3EB923
@@ -69,6 +70,8 @@ internal object Id {
     const val TAG = 0x7373
     const val SIMPLE_TAG = 0x67C8
     const val TAG_NAME = 0x45A3
+    const val TAG_STRING = 0x4487
+    const val CRC_32 = 0xBF
     const val ATTACHMENTS = 0x1941A469
 
     /** Children of a Segment; one of them ends a Cluster of unknown size. */

@@ -3,6 +3,7 @@ package de.steppicrew.kerf.mkv
 import de.steppicrew.kerf.mp4.ByteArraySource
 import de.steppicrew.kerf.mp4.CodecConfig
 import de.steppicrew.kerf.mp4.IncompatibleSourcesException
+import de.steppicrew.kerf.mp4.MetadataChanges
 import de.steppicrew.kerf.mp4.ReencodedHead
 import de.steppicrew.kerf.mp4.RemuxSegment
 import de.steppicrew.kerf.mp4.SeekableSource
@@ -93,12 +94,16 @@ internal class OutTrack(
  * moved to where their content lands, and statistics tags, which would be stale, are dropped.
  */
 object MkvRemuxer {
-    /** [drop]: indices in the first source's tracks to leave out (see [streams]); never its video. */
+    /**
+     * [drop]: indices in the first source's tracks to leave out (see [streams]); never its video.
+     * The output has the first source's metadata, with [changes] (a turn aside, see [metadata]).
+     */
     fun plan(
         movies: List<MkvMovie>,
         sources: List<SeekableSource>,
         segments: List<RemuxSegment>,
         drop: Set<Int> = emptySet(),
+        changes: MetadataChanges = MetadataChanges.NONE,
     ): MkvPlan {
         require(segments.isNotEmpty()) { "Nothing to export" }
         val first = movies[segments.first().sourceIndex]
@@ -107,6 +112,8 @@ object MkvRemuxer {
             first.tracks
                 .filterIndexed { i, track -> track === video || i !in drop }
                 .filter { it === video || it.isAudio || it.type == TrackType.SUBTITLE || it.type == TrackType.METADATA }
+                .filterNot { changes.removeLocation && it.type == TrackType.METADATA }
+                .filterNot { changes.removeLocation && it.type == TrackType.SUBTITLE && subtitlesTellLocation(movies, sources) }
         val tracksOf = movies.map { movie -> matchTracks(first, movie, layout) }
 
         val extras = mutableListOf<SeekableSource>()
@@ -131,9 +138,22 @@ object MkvRemuxer {
                     pieces.ranges(segments, segments.first().sourceIndex),
                 )
             }
-        val header = MkvHeader(first, durationTicks, chapters, Tags.withoutStatistics(first.tags))
+        val header =
+            MkvHeader(
+                first,
+                durationTicks,
+                chapters,
+                changedTags(Tags.withoutStatistics(first.tags), changes),
+                first.infoChildren(changes),
+            )
         return MkvPlan(MkvWriter(header, tracks, sources + extras), first.ticksToUs(durationTicks))
     }
+
+    /** Whether subtitles in any of the joined videos give positions; then all go with the location. */
+    private fun subtitlesTellLocation(
+        movies: List<MkvMovie>,
+        sources: List<SeekableSource>,
+    ): Boolean = movies.zip(sources).any { (movie, source) -> movie.tracks.any { it.subtitlesTellLocation(source) } }
 
     /** [movie]'s tracks in [layout]'s order: the same type by ordinal, with the same codec. */
     private fun matchTracks(

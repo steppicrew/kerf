@@ -11,11 +11,11 @@ internal class MkvHeader(
     val durationTicks: Long,
     val chapters: ByteArray?,
     val tags: List<ByteArray>,
+    val infoChildren: List<ByteArray> = movie.infoChildren,
 ) {
     val docType = movie.docType
     val ebml = movie.ebmlHeader
     val scale = movie.timestampScale
-    val infoChildren = movie.infoChildren
     val attachments = movie.attachments
 }
 

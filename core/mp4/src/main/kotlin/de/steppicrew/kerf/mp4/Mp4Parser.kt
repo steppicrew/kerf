@@ -71,6 +71,7 @@ class Mp4Track(
 ) {
     val isVideo: Boolean get() = handler == "vide"
     val isAudio: Boolean get() = handler == "soun"
+    val isSubtitle: Boolean get() = handler in SUBTITLE_HANDLERS
     val sampleCount: Int get() = samples.sampleCount
 }
 

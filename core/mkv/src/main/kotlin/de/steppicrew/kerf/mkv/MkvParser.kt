@@ -132,7 +132,10 @@ object MkvParser {
          */
         VIDEO,
 
-        /** None: only the header elements, e.g. to list the tracks. Stops at the first Cluster. */
+        /**
+         * None: only the header elements, e.g. to list the tracks. Stops at the first Cluster; tags after
+         * the clusters are read if the SeekHead says where they are.
+         */
         NONE,
     }
 
@@ -168,6 +171,9 @@ object MkvParser {
         val tags = mutableListOf<ByteArray>()
         val attachments = mutableListOf<ByteArray>()
 
+        /** Where the SeekHead says Tags elements are, from the segment's start. */
+        val tagPositions = mutableListOf<Long>()
+
         fun read(
             start: Long,
             end: Long,
@@ -180,14 +186,33 @@ object MkvParser {
                 if (stop) break
                 position = if (element.id == Id.CLUSTER) cluster(element, end) else header(element)
             }
+            if (wanted == Frames.NONE) tagsAfter(position, start, end)
             mkvRequire(entries.isNotEmpty()) { "No tracks" }
             val tracks = entries.map { (number, entry) -> track(number, entry) }
             return MkvMovie(docType, ebmlHeader, info, scale, durationTicks, tracks, chapters, tags, attachments)
         }
 
+        /** Reads the Tags that the SeekHead lists at or after [position], where reading stopped. */
+        private fun tagsAfter(
+            position: Long,
+            segmentStart: Long,
+            segmentEnd: Long,
+        ) {
+            for (at in tagPositions.map { segmentStart + it }.filter { it in position until segmentEnd }) {
+                reader.headerOrNull(at)?.takeIf { it.id == Id.TAGS && it.size != UNKNOWN_SIZE && it.end <= segmentEnd }?.let(::header)
+            }
+        }
+
+        private fun seekHead(element: ElementHeader) {
+            for (seek in Element.parse(reader.raw(element), setOf(Id.SEEK_HEAD, Id.SEEK)).flatMap { it.children.orEmpty() }) {
+                if (seek.child(Id.SEEK_ID)?.uint == Id.TAGS.toLong()) seek.child(Id.SEEK_POSITION)?.let { tagPositions += it.uint }
+            }
+        }
+
         /** Reads a top-level element other than a Cluster; returns where the next one starts. */
         fun header(element: ElementHeader): Long {
             when (element.id) {
+                Id.SEEK_HEAD -> seekHead(element)
                 Id.INFO -> info(element)
                 Id.TRACKS -> tracks(element)
                 Id.CHAPTERS -> chapters = reader.raw(element)

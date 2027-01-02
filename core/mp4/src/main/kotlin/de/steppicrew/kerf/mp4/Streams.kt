@@ -20,7 +20,7 @@ class StreamInfo(
 )
 
 /** Handler types of MP4 subtitle and caption tracks. */
-private val SUBTITLE_HANDLERS = setOf("sbtl", "subt", "text", "clcp")
+internal val SUBTITLE_HANDLERS = setOf("sbtl", "subt", "text", "clcp")
 
 private val MP4_CODECS =
     mapOf(
@@ -83,7 +83,7 @@ private fun TrackBoxes.language(): String? {
 }
 
 /** The first sample entry's four-character format, e.g. `mp4a`. */
-private fun TrackBoxes.sampleFormat(): String =
+internal fun TrackBoxes.sampleFormat(): String =
     if (stsd.size < STSD_FORMAT + Int.SIZE_BYTES) "" else String(stsd, STSD_FORMAT, Int.SIZE_BYTES, Charsets.ISO_8859_1)
 
 /** An audio sample entry's channel count. */
