@@ -347,6 +347,8 @@ MP4 test fixtures live in `core/mp4/src/test/resources`, Matroska ones in `core/
   the Play service account path. Both files live in `~/.android-keys/`, never in the repo.
   Never print or commit their contents; pass passwords to tools via env vars
   (`keytool -storepass:env`), never argv.
+- A password in `.env` can be `gopass:<entry>`: then Gradle and the keystore scripts take it from the password
+  store, and only when a release is built. On the owner's computer it always is; never write it back in plain text.
 - `./scripts/check-keystore.sh` before a release: without a keystore the release build silently
   falls back to debug signing (so fresh clones build), which Play rejects.
 - `./gw bundleRelease` builds the signed AAB; `./gw publishReleaseBundle` uploads it with

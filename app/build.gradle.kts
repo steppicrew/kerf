@@ -33,6 +33,25 @@ fun env(key: String): String? =
             ?.removeSurrounding("'")
     )?.takeIf { it.isNotBlank() }
 
+val releaseRequested =
+    gradle.startParameter.taskNames.any {
+        it.matches(Regex("(?i).*(release|publish).*|(.*:)?(build|assemble|bundle)"))
+    }
+
+/**
+ * A password, which .env may replace by gopass:<entry>. The password store is asked only when a release is built, so
+ * other builds never wait for a passphrase.
+ */
+fun secret(key: String): String? {
+    val value = env(key) ?: return null
+    if (!value.startsWith("gopass:") || !releaseRequested) return value
+    return providers
+        .exec { commandLine("gopass", "show", "-o", value.removePrefix("gopass:")) }
+        .standardOutput.asText
+        .get()
+        .trim()
+}
+
 val releaseKeystore = env("KEYSTORE_PATH")?.let(::file)?.takeIf { it.isFile }
 
 play {
@@ -90,9 +109,9 @@ android {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = releaseKeystore
-                storePassword = env("KEYSTORE_PASSWORD")
+                storePassword = secret("KEYSTORE_PASSWORD")
                 keyAlias = env("KEY_ALIAS")
-                keyPassword = env("KEY_PASSWORD") ?: env("KEYSTORE_PASSWORD")
+                keyPassword = secret("KEY_PASSWORD") ?: secret("KEYSTORE_PASSWORD")
             }
         }
     }

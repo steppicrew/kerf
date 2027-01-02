@@ -15,6 +15,16 @@ ENV_FILE="$ROOT_DIR/.env"
 
 read_env() { grep -E "^$1=" "$ENV_FILE" 2>/dev/null | cut -d= -f2- | tr -d '"'\''' || true; }
 
+# A password in .env may be gopass:<entry> instead: then it is in the password store.
+read_secret() {
+    local value
+    value="$(read_env "$1")"
+    case "$value" in
+        gopass:*) gopass show -o "${value#gopass:}" ;;
+        *) printf '%s' "$value" ;;
+    esac
+}
+
 KEYSTORE_PATH="$(read_env KEYSTORE_PATH)"
 KEY_ALIAS="$(read_env KEY_ALIAS)"
 KEYSTORE_PATH="${KEYSTORE_PATH:-$HOME/.android-keys/kerf-upload.jks}"
@@ -35,7 +45,7 @@ echo "OK:   keystore file exists"
 if [ "${1:-}" = "--prompt" ]; then
     read -r -s -p "Store password to test: " STORE_PASSWORD; echo
 else
-    STORE_PASSWORD="$(read_env KEYSTORE_PASSWORD)"
+    STORE_PASSWORD="$(read_secret KEYSTORE_PASSWORD)"
     if [ -z "$STORE_PASSWORD" ]; then
         echo "FAIL: KEYSTORE_PASSWORD is not set in .env"
         exit 1
@@ -54,7 +64,7 @@ else
     exit 1
 fi
 
-KEY_PASSWORD="$(read_env KEY_PASSWORD)"
+KEY_PASSWORD="$(read_secret KEY_PASSWORD)"
 KEY_PASSWORD="${KEY_PASSWORD:-$STORE_PASSWORD}"
 
 # Exporting the key itself requires the key password, which may differ from the store one.

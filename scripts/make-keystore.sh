@@ -19,6 +19,14 @@ set +a
 
 : "${KEYSTORE_PATH:?KEYSTORE_PATH is not set in .env}"
 : "${KEY_ALIAS:?KEY_ALIAS is not set in .env}"
+for name in KEYSTORE_PASSWORD KEY_PASSWORD; do
+    case "${!name:-}" in
+        gopass:*)
+            value="$(gopass show -o "${!name#gopass:}")"
+            export "$name=$value"
+            ;;
+    esac
+done
 if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
     echo "KEYSTORE_PASSWORD is empty in .env." >&2
     exit 1
