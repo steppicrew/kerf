@@ -8,6 +8,7 @@ CE QUE VOUS POUVEZ FAIRE
 • Assemblez des vidéos à la suite et coupez-les comme une seule (Kerf Pro)
 • Choisissez les pistes audio et les sous-titres à conserver à l’enregistrement (Kerf Pro)
 • Coupe intelligente : commencez une coupe à n’importe quelle image – seules les quelques images jusqu’à la prochaine image clé sont réencodées (Kerf Pro)
+• Supprimez la position d’une vidéo (gratuit), tournez-la ou changez sa date (Kerf Pro)
 • Annuler et rétablir chaque étape
 • Prévisualiser le résultat exactement tel qu’il sera enregistré
 • Enregistrer la coupe comme nouvelle vidéo dans Movies/Kerf ou dans le dossier de votre choix – l’original reste intact

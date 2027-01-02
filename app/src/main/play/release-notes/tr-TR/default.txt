@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Düzeltildi: MP4 videolarını birleştirme (Kerf Pro), videolar uyumlu olsa bile sık sık reddediliyordu (ör. TikTok'tan kaydedilenler). Artık birleştirilebiliyor.
-İyileştirildi: Telefonunuz bir videonun biçimini oynatamıyorsa Kerf artık siyah bir önizleme göstermek yerine bunu belirtiyor. Videoyu yine de kesip kaydedebilirsiniz.
-İyileştirildi: Bulut ve mesajlaşma uygulamalarındaki MKV dosyaları daha güvenilir şekilde açılıyor.
+Kerf 1.2.0
+Yeni: Menüde “Meta veriler…”. Videodan konumu kaldırın (ücretsiz), videoyu döndürün veya tarihini değiştirin (Kerf Pro); hepsi yeniden kodlama olmadan. MKV ve WebM döndürülemez.
+İyileştirildi: Kesme düğmelerinde artık adları yazıyor ve ipuçları sırada ne olduğunu söylüyor.
+Düzeltildi: Telefon yatayken video ve düğmeler artık yan yana.

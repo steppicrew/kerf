@@ -8,6 +8,7 @@ CO MOŻESZ ZROBIĆ
 • Łącz filmy jeden po drugim i tnij je jak jeden (Kerf Pro)
 • Wybieraj przy zapisie, które ścieżki dźwiękowe i napisy zachować (Kerf Pro)
 • Inteligentne cięcie: zacznij cięcie od dowolnej klatki – ponownie kodowane jest tylko kilka klatek do następnej klatki kluczowej (Kerf Pro)
+• Usuń lokalizację z filmu (za darmo), obróć go lub zmień jego datę (Kerf Pro)
 • Cofać i ponawiać każdy krok
 • Obejrzeć wynik dokładnie tak, jak zostanie zapisany
 • Zapisz wynik jako nowy film w Movies/Kerf lub w wybranym folderze – oryginał pozostaje nietknięty

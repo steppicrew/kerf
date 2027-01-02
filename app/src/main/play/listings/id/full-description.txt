@@ -8,6 +8,7 @@ YANG DAPAT ANDA LAKUKAN
 • Gabungkan video secara berurutan dan potong seperti satu video (Kerf Pro)
 • Pilih trek audio dan subtitel yang disimpan saat menyimpan (Kerf Pro)
 • Potong pintar: mulai potongan di frame mana pun – hanya beberapa frame sampai keyframe berikutnya yang dienkode ulang (Kerf Pro)
+• Hapus lokasi dari video (gratis), putar video, atau ubah tanggalnya (Kerf Pro)
 • Urungkan dan ulangi setiap langkah
 • Lihat pratinjau hasil persis seperti yang akan disimpan
 • Simpan hasil potongan sebagai video baru di Movies/Kerf atau folder pilihan Anda – file asli tetap utuh

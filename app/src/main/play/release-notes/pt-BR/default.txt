@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Corrigido: a junção de vídeos MP4 (Kerf Pro) era recusada com frequência mesmo quando eram compatíveis, como os salvos do TikTok. Agora é possível juntá-los.
-Melhoria: se o seu celular não consegue reproduzir o formato de um vídeo, o Kerf agora avisa em vez de mostrar uma prévia preta. Mesmo assim, você pode cortar e salvar o vídeo.
-Melhoria: arquivos MKV de apps de nuvem e mensagens abrem com mais confiabilidade.
+Kerf 1.2.0
+Novo: “Metadados…” no menu. Remova a localização de um vídeo (grátis), gire-o ou mude a data dele (Kerf Pro), tudo sem recodificar. MKV e WebM não podem ser girados.
+Melhoria: os botões de corte agora têm nome, e as dicas dizem o que fazer em seguida.
+Corrigido: com o celular na horizontal, o vídeo e os controles agora ficam lado a lado.

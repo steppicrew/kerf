@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Diperbaiki: penggabungan video MP4 (Kerf Pro) sering ditolak meskipun videonya cocok, misalnya video yang disimpan dari TikTok. Kini video tersebut bisa digabungkan.
-Peningkatan: jika ponsel Anda tidak dapat memutar format suatu video, Kerf kini memberi tahu alih-alih menampilkan pratinjau hitam. Anda tetap bisa memotong dan menyimpan video tersebut.
-Peningkatan: file MKV dari aplikasi cloud dan perpesanan terbuka dengan lebih andal.
+Kerf 1.2.0
+Baru: “Metadata…” di menu. Hapus lokasi dari video (gratis), putar video, atau ubah tanggalnya (Kerf Pro), semuanya tanpa encode ulang. MKV dan WebM tidak dapat diputar.
+Peningkatan: tombol pemotongan kini memiliki nama, dan petunjuk memberi tahu langkah berikutnya.
+Diperbaiki: saat ponsel dimiringkan, video dan tombol kini berdampingan.

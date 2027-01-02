@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Behoben: Das Verbinden von MP4-Videos (Kerf Pro) wurde oft abgelehnt, obwohl sie zusammenpassen, z. B. bei gespeicherten TikTok-Videos. Jetzt klappt es.
-Verbessert: Kann dein Handy das Format eines Videos nicht abspielen, sagt Kerf das jetzt, statt eine schwarze Vorschau zu zeigen. Schneiden und speichern kannst du das Video trotzdem.
-Verbessert: MKV-Dateien aus Cloud- und Messenger-Apps lassen sich zuverlässiger öffnen.
+Kerf 1.2.0
+Neu: „Metadaten…“ im Menü. Aufnahmeort aus einem Video entfernen (kostenlos), es drehen oder sein Datum ändern (Kerf Pro), alles ohne Neukodierung. MKV und WebM lassen sich nicht drehen.
+Verbessert: Die Schnitt-Knöpfe sind jetzt beschriftet, und Hinweise sagen, was als Nächstes zu tun ist.
+Behoben: Im Querformat stehen Video und Bedienelemente auf dem Handy jetzt nebeneinander.

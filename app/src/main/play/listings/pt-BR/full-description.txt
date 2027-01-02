@@ -8,6 +8,7 @@ O QUE VOCÊ PODE FAZER
 • Junte vídeos um após o outro e corte-os como um só (Kerf Pro)
 • Escolha quais faixas de áudio e legendas manter ao salvar (Kerf Pro)
 • Corte inteligente: comece um corte em qualquer quadro – só os poucos quadros até o próximo quadro-chave são recodificados (Kerf Pro)
+• Remova a localização de um vídeo (grátis), gire-o ou mude a data dele (Kerf Pro)
 • Desfazer e refazer cada etapa
 • Visualizar o resultado exatamente como será salvo
 • Salve o corte como um novo vídeo em Movies/Kerf ou numa pasta que você escolher – o original fica intacto

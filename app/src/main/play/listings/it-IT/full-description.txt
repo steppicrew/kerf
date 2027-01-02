@@ -8,6 +8,7 @@ COSA PUOI FARE
 • Unisci più video uno dopo l’altro e tagliali come uno solo (Kerf Pro)
 • Scegli quali tracce audio e sottotitoli tenere quando salvi (Kerf Pro)
 • Taglio intelligente: inizia un taglio da qualsiasi fotogramma – solo i pochi fotogrammi fino al prossimo fotogramma chiave vengono ricodificati (Kerf Pro)
+• Rimuovi la posizione da un video (gratis), ruotalo o cambiane la data (Kerf Pro)
 • Annullare e ripetere ogni passaggio
 • Vedere l’anteprima del risultato esattamente come verrà salvato
 • Salva il taglio come nuovo video in Movies/Kerf o in una cartella a tua scelta – l’originale resta intatto

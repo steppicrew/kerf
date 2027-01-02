@@ -8,6 +8,7 @@ WAT JE KUNT DOEN
 • Voeg video’s achter elkaar samen en knip ze als één (Kerf Pro)
 • Kies bij het opslaan welke audiosporen en ondertitels blijven (Kerf Pro)
 • Slim knippen: begin een knip bij elk beeld – alleen de paar beelden tot het volgende keyframe worden opnieuw gecodeerd (Kerf Pro)
+• Verwijder de locatie uit een video (gratis), draai hem of wijzig de datum (Kerf Pro)
 • Elke stap ongedaan maken en opnieuw doen
 • Het resultaat bekijken precies zoals het wordt opgeslagen
 • De knip opslaan als nieuwe video in Movies/Kerf of een map naar keuze – het origineel blijft ongewijzigd

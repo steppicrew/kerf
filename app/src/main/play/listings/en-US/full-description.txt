@@ -8,6 +8,7 @@ WHAT YOU CAN DO
 • Join videos one after another and cut them as one (Kerf Pro)
 • Choose which audio tracks and subtitles to keep when saving (Kerf Pro)
 • Smart cut: start a cut at any frame – only the few frames up to the next keyframe are re-encoded (Kerf Pro)
+• Remove the location from a video (free), turn it or change its date (Kerf Pro)
 • Undo and redo every step
 • Preview the result exactly as it will be saved
 • Save the cut as a new video in Movies/Kerf or a folder you choose – the original stays untouched

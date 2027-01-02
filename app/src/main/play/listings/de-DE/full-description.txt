@@ -8,6 +8,7 @@ WAS DU TUN KANNST
 • Videos aneinanderhängen und wie eines schneiden (Kerf Pro)
 • Beim Speichern auswählen, welche Tonspuren und Untertitel bleiben (Kerf Pro)
 • Smart Cut: einen Schnitt an jedem Bild beginnen – nur die wenigen Bilder bis zum nächsten Keyframe werden neu kodiert (Kerf Pro)
+• Aufnahmeort aus einem Video entfernen (kostenlos), es drehen oder sein Datum ändern (Kerf Pro)
 • Jeden Schritt rückgängig machen und wiederholen
 • Das Ergebnis genau so ansehen, wie es gespeichert wird
 • Den Schnitt als neues Video in Movies/Kerf oder einem Ordner deiner Wahl speichern – das Original bleibt unverändert

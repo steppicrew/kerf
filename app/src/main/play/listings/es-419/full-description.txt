@@ -8,6 +8,7 @@ QUÉ PUEDES HACER
 • Une videos uno tras otro y córtalos como uno solo (Kerf Pro)
 • Elige qué pistas de audio y subtítulos conservar al guardar (Kerf Pro)
 • Corte inteligente: empieza un corte en cualquier fotograma; solo se recodifican los pocos fotogramas hasta el siguiente fotograma clave (Kerf Pro)
+• Quita la ubicación de un video (gratis), gíralo o cambia su fecha (Kerf Pro)
 • Deshacer y rehacer cada paso
 • Previsualizar el resultado tal y como se guardará
 • Guarda el corte como un video nuevo en Movies/Kerf o en la carpeta que elijas; el original no cambia

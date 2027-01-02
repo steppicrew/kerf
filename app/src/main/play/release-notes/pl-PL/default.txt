@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Naprawiono: łączenie filmów MP4 (Kerf Pro) było często odrzucane, mimo że do siebie pasowały, np. filmy zapisane z TikToka. Teraz można je łączyć.
-Ulepszenie: jeśli telefon nie może odtworzyć formatu filmu, Kerf teraz o tym informuje, zamiast pokazywać czarny podgląd. Nadal możesz przyciąć i zapisać film.
-Ulepszenie: pliki MKV z aplikacji chmurowych i komunikatorów otwierają się pewniej.
+Kerf 1.2.0
+Nowość: „Metadane…” w menu. Usuń lokalizację z filmu (za darmo), obróć go lub zmień jego datę (Kerf Pro), bez ponownego kodowania. Plików MKV i WebM nie można obracać.
+Ulepszenie: przyciski cięcia mają teraz nazwy, a wskazówki mówią, co zrobić dalej.
+Naprawiono: gdy telefon jest w poziomie, film i przyciski są teraz obok siebie.

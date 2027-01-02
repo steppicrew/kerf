@@ -8,6 +8,7 @@ NELER YAPABİLİRSİNİZ
 • Videoları art arda birleştirin ve tek video gibi kesin (Kerf Pro)
 • Kaydederken hangi ses parçalarının ve altyazıların kalacağını seçin (Kerf Pro)
 • Akıllı kesim: kesimi herhangi bir karede başlatın – yalnızca bir sonraki anahtar kareye kadar olan birkaç kare yeniden kodlanır (Kerf Pro)
+• Videodan konumu kaldırın (ücretsiz), videoyu döndürün veya tarihini değiştirin (Kerf Pro)
 • Her adımı geri alın ve yineleyin
 • Sonucu tam olarak kaydedileceği gibi önizleyin
 • Kesimi Movies/Kerf klasörüne veya seçtiğiniz bir klasöre yeni bir video olarak kaydedin – orijinal değişmez

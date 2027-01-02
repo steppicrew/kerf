@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Fixed: joining MP4 videos (Kerf Pro) was often refused although they match, e.g. videos saved from TikTok. They can now be joined.
-Improved: if your phone can't play a video's format, Kerf now says so instead of showing a black preview. You can still cut and save the video.
-Improved: MKV files from cloud and messenger apps open more reliably.
+Kerf 1.2.0
+New: “Metadata…” in the menu. Remove the location from a video (free), turn it or change its date (Kerf Pro), all without re-encoding. MKV and WebM can't be turned.
+Improved: Start, End, Keep and Remove now carry their names, and hints say what to do next.
+Fixed: with the phone held sideways, video and controls now sit side by side.

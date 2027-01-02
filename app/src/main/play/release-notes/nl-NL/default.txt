@@ -1,4 +1,4 @@
-Kerf 1.1.3
-Opgelost: het samenvoegen van MP4-video's (Kerf Pro) werd vaak geweigerd terwijl ze bij elkaar passen, bijv. opgeslagen TikTok-video's. Nu lukt het wel.
-Verbeterd: als je telefoon het formaat van een video niet kan afspelen, meldt Kerf dat nu in plaats van een zwart voorbeeld te tonen. Je kunt de video wel knippen en opslaan.
-Verbeterd: MKV-bestanden uit cloud- en berichtenapps openen betrouwbaarder.
+Kerf 1.2.0
+Nieuw: ‘Metadata…’ in het menu. Verwijder de locatie uit een video (gratis), draai hem of wijzig de datum (Kerf Pro), alles zonder hercodering. MKV en WebM kunnen niet worden gedraaid.
+Verbeterd: de knipknoppen hebben nu een naam en hints vertellen wat je daarna kunt doen.
+Opgelost: met de telefoon op zijn kant staan video en bediening nu naast elkaar.
