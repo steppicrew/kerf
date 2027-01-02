@@ -43,6 +43,8 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+                <!-- "Edit in" of galleries; Kerf still saves a new video, never over the original. -->
+                <action android:name="android.intent.action.EDIT" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="video/mp4" />
                 <data android:mimeType="video/quicktime" />

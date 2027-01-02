@@ -214,6 +214,8 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   ExoPlayer plays as sound alone without an error). Test with an MPEG-2 or ProRes MKV on the emulator.
 - The picker and "open with" also take the other names apps use for MKV (`video/matroska`, `video/mkv`, …);
   the picker alone takes `application/octet-stream`, or Kerf would be offered for every unknown file.
+- `ACTION_EDIT` opens a video like `ACTION_VIEW`, for apps that ask Android for a video editor. Google
+  Photos (8.4, signed out) does not: for videos it only offers its own editor, and other apps via Share.
 
 ### Export
 - `Remuxer.plan` picks samples, `Mp4Writer` writes ftyp + moov (faststart) + kept metadata + one
