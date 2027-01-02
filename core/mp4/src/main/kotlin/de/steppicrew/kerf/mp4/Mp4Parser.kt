@@ -55,7 +55,9 @@ class TrackBoxes(
     val stsd: ByteArray,
     /** Other `trak` children, e.g. `udta` and `meta`; not `edts` (rebuilt) or `tref` (may point at dropped tracks). */
     val extras: List<ByteArray>,
-)
+) {
+    fun withStsd(stsd: ByteArray) = TrackBoxes(tkhd, mdhd, hdlr, mediaHeader, dinf, stsd, extras)
+}
 
 class Mp4Track(
     val trackId: Int,

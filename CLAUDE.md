@@ -225,7 +225,9 @@ app/           Android app, package de.steppicrew.kerf (debug: de.steppicrew.ker
   frames later with them). A keyframe with a longer decode delay gets lowered ctts, never a gap.
 - Audio stays contiguous, cut at the frame nearest each boundary against the running total
   (drift < half an audio frame). Timed-metadata tracks are re-timed; hint tracks are dropped.
-- Concatenation needs identical `stsd` bytes and timescales (`IncompatibleSourcesException`).
+- Concatenation needs identical `stsd` bytes and timescales (`IncompatibleSourcesException`), bit rates
+  aside (`btrt`, and those in `esds`): they differ between any two videos, e.g. from TikTok, and are
+  left out of the joined file if they do (`BitrateInfo.kt`).
   Sources with multi-part edit lists are rejected for now.
 - Runs in `export/Exports` (process-wide, one at a time) while `ExportService`, a foreground service
   (type mediaProcessing on Android 15+, dataSync before; not via `ServiceCompat`, which drops types

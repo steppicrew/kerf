@@ -150,7 +150,7 @@ object Remuxer {
         }
         val template = layout[t]
         return VideoPlan(
-            OutputTrack(template.boxes, timescale, samples, lastDuration, editMediaTime, ticksToUs(nextShowAt, timescale)),
+            OutputTrack(timelines.outputBoxes(template), timescale, samples, lastDuration, editMediaTime, ticksToUs(nextShowAt, timescale)),
             lengths,
             timescale,
         )
@@ -189,7 +189,7 @@ object Remuxer {
         }
         if (samples.size == 0) return null
         val durationUs = minOf(boundariesUs.last(), ticksToUs(cursor - editMediaTime, timescale))
-        return OutputTrack(layout[t].boxes, timescale, samples, lastDuration, editMediaTime, durationUs)
+        return OutputTrack(timelines.outputBoxes(layout[t]), timescale, samples, lastDuration, editMediaTime, durationUs)
     }
 
     /** Timed metadata: every sample overlapping a segment, moved to the segment's output time. */
@@ -222,7 +222,7 @@ object Remuxer {
             }
         }
         if (samples.size == 0) return null
-        return OutputTrack(layout[t].boxes, timescale, samples, lastDuration, 0, boundariesUs.last())
+        return OutputTrack(timelines.outputBoxes(layout[t]), timescale, samples, lastDuration, 0, boundariesUs.last())
     }
 }
 
@@ -264,6 +264,13 @@ private class TimelineCache(
 ) {
     private val cache = HashMap<Pair<Int, Int>, TrackTimeline>()
 
+    /** Templates joined with a track whose `stsd` states other bit rates. */
+    private val mixedBitrates = HashSet<Mp4Track>()
+
+    /** [template]'s boxes for the output, once all segments were read: bit rates are left out if they differ. */
+    fun outputBoxes(template: Mp4Track): TrackBoxes =
+        if (template in mixedBitrates) template.boxes.withStsd(template.stsdWithoutBitrates()) else template.boxes
+
     fun get(
         sourceIndex: Int,
         t: Int,
@@ -283,7 +290,10 @@ private class TimelineCache(
             if (track !== template) {
                 if (track.timescale != template.timescale) throw IncompatibleSourcesException("Timescales differ")
                 if (!track.boxes.stsd.contentEquals(template.boxes.stsd)) {
-                    throw IncompatibleSourcesException("Codec configurations differ")
+                    if (!track.stsdWithoutBitrates().contentEquals(template.stsdWithoutBitrates())) {
+                        throw IncompatibleSourcesException("Codec configurations differ")
+                    }
+                    mixedBitrates += template
                 }
                 // One track has one matrix: a portrait video joined to a landscape one would turn too.
                 if (!track.boxes.matrix().contentEquals(template.boxes.matrix())) {
