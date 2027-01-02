@@ -1,3 +1,4 @@
-Kerf 1.1.2
+Kerf 1.1.3
+Corrigé : l’assemblage de vidéos MP4 (Kerf Pro) était souvent refusé alors qu’elles sont compatibles, par exemple celles enregistrées depuis TikTok. C’est désormais possible.
 Amélioré : si votre téléphone ne peut pas lire le format d’une vidéo, Kerf l’indique désormais au lieu d’afficher un aperçu noir. Vous pouvez quand même couper et enregistrer la vidéo.
 Amélioré : les fichiers MKV provenant d’applis de cloud et de messagerie s’ouvrent de façon plus fiable.

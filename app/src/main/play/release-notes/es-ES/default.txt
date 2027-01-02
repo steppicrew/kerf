@@ -1,3 +1,4 @@
-Kerf 1.1.2
+Kerf 1.1.3
+Corregido: a menudo se rechazaba unir vídeos MP4 (Kerf Pro) aunque fueran compatibles, p. ej., los guardados de TikTok. Ahora se pueden unir.
 Mejora: si tu teléfono no puede reproducir el formato de un vídeo, Kerf ahora te lo dice en lugar de mostrar una vista previa en negro. Aun así, puedes cortar y guardar el vídeo.
 Mejora: los archivos MKV de apps de nube y mensajería se abren con más fiabilidad.
