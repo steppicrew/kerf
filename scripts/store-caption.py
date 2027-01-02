@@ -8,13 +8,14 @@ here, per scene and listing.
     ./scripts/store-caption.py <locale> <scene> file.png
 """
 
+import os
 import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 # Centre of the caption: the upper part of the demo film (1080x2034), above sheets and dialogs.
-CENTRE_Y = 390
+CENTRE_Y = int(os.environ.get("CAPTION_Y", "390"))
 MARGIN = 70
 PAD_X, PAD_Y = 36, 22
 RADIUS = 34
@@ -102,25 +103,25 @@ CAPTIONS: dict[str, dict[str, str]] = {
         "id": "Hapus bagian sebanyak yang Anda mau",
         "ar": "أزل أي عدد من الأجزاء",
     },
-    "result": {
-        "en-US": "Watch the result before saving",
-        "de-DE": "Das Ergebnis vor dem Speichern ansehen",
-        "es-ES": "Mira el resultado antes de guardar",
-        "es-419": "Mira el resultado antes de guardar",
-        "fr-FR": "Regardez le résultat avant d’enregistrer",
-        "it-IT": "Guarda il risultato prima di salvare",
-        "pt-BR": "Veja o resultado antes de salvar",
-        "nl-NL": "Bekijk het resultaat vóór het opslaan",
-        "pl-PL": "Obejrzyj wynik przed zapisaniem",
-        "tr-TR": "Kaydetmeden önce sonucu izleyin",
-        "ru-RU": "Посмотрите результат до сохранения",
-        "ja-JP": "保存前に結果を確認",
-        "ko-KR": "저장 전에 결과 확인",
-        "zh-CN": "保存前先预览结果",
-        "zh-TW": "儲存前先預覽結果",
-        "hi-IN": "सेव करने से पहले नतीजा देखें",
-        "id": "Lihat hasilnya sebelum menyimpan",
-        "ar": "شاهد النتيجة قبل الحفظ",
+    "metadata": {
+        "en-US": "Turn videos, change the date, remove the location",
+        "de-DE": "Videos drehen, Datum ändern, Aufnahmeort entfernen",
+        "es-ES": "Gira vídeos, cambia la fecha, quita la ubicación",
+        "es-419": "Gira videos, cambia la fecha, quita la ubicación",
+        "fr-FR": "Tournez, changez la date, supprimez la position",
+        "it-IT": "Ruota i video, cambia la data, rimuovi la posizione",
+        "pt-BR": "Gire vídeos, mude a data, remova a localização",
+        "nl-NL": "Video’s draaien, datum wijzigen, locatie verwijderen",
+        "pl-PL": "Obróć film, zmień datę, usuń lokalizację",
+        "tr-TR": "Videoyu döndürün, tarihi değiştirin, konumu kaldırın",
+        "ru-RU": "Поверните видео, смените дату, удалите геопозицию",
+        "ja-JP": "回転、日付の変更、位置情報の削除",
+        "ko-KR": "회전, 날짜 변경, 위치 삭제",
+        "zh-CN": "旋转视频、更改日期、移除位置信息",
+        "zh-TW": "旋轉影片、變更日期、移除位置資訊",
+        "hi-IN": "वीडियो घुमाएँ, तारीख़ बदलें, जगह हटाएँ",
+        "id": "Putar video, ubah tanggal, hapus lokasi",
+        "ar": "دوّر الفيديو وغيّر التاريخ وأزل الموقع",
     },
     "smartcut": {
         "en-US": "Smart cut: any frame – only the start is re-encoded",

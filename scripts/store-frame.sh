@@ -30,7 +30,7 @@ magick -size 620x84 xc:"$COLOR" \
 
 for file in "$@"; do
     height=$(magick identify -format %h "$file")
-    if [ "$height" -eq 2160 ]; then
+    if [ "$height" -eq "${RAW_HEIGHT:-2160}" ]; then
         magick "$file" -gravity north -chop 0x"$TOP" -gravity south -chop 0x"$BOTTOM" +repage "$file"
     fi
     # The ribbon's centre sits on the corner's diagonal, about 120 px in from each edge.
