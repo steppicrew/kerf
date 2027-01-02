@@ -14,9 +14,13 @@
     <string name="mark_out">Definir fim da seleção</string>
     <string name="keep">Manter a seleção</string>
     <string name="remove">Remover a seleção</string>
+    <string name="label_mark_in">Início</string>
+    <string name="label_mark_out">Fim</string>
+    <string name="label_keep">Manter</string>
+    <string name="label_remove">Remover</string>
     <string name="undo">Desfazer</string>
     <string name="redo">Refazer</string>
-    <string name="select_range_first">Primeiro defina um início ou fim de seleção no cursor de reprodução.</string>
+    <string name="select_range_first">Primeiro defina um início ou fim de seleção no cursor.</string>
     <string name="cut_unchanged">Essa parte já foi removida: nada mudou.</string>
     <string name="cut_no_keyframe">A seleção não contém nenhum quadro-chave onde o vídeo possa continuar. Aumente a seleção.</string>
     <string name="cut_nothing_left">Não sobraria nada do vídeo.</string>
@@ -65,9 +69,11 @@
     <string name="recent_forget">Remover da lista</string>
     <string name="menu_close">Fechar vídeo</string>
     <string name="menu_append">Adicionar vídeo ao final…</string>
-    <string name="tool_playhead">Reprodução</string>
+    <string name="tool_playhead">Cursor</string>
     <string name="tool_cut_points">Pontos de corte</string>
-    <string name="hint_playhead">Arraste para mover o cursor. Toque e segure, depois arraste, para selecionar uma parte.</string>
+    <string name="hint_playhead">Arraste para mover o cursor. Marque uma parte com Início e Fim, ou segure e arraste.</string>
+    <string name="hint_keep_first">Manter: só a parte marcada fica. Remover: a parte marcada é cortada.</string>
+    <string name="hint_keep_more">Manter: a parte marcada é adicionada. Remover: a parte marcada é cortada.</string>
     <string name="hint_cut_points">Toque para escolher um ponto de corte. Arraste ou use os botões de passo para movê-lo, ✕ para excluí-lo.</string>
     <string name="hint_no_cut_points">Ainda não há pontos de corte. Primeiro defina um início ou fim de seleção.</string>
     <string name="error_no_access">O Kerf não pode mais ler este vídeo: ele foi compartilhado ou aberto por outro app, e essa permissão termina quando o Kerf fecha. Escolha o vídeo com “Abrir vídeo” e seus cortes voltam.</string>
@@ -95,7 +101,7 @@
     <string name="export_folder_default">Usar %1$s</string>
     <string name="export_error_folder">A pasta de exportação não pode mais ser usada. Escolha outra no menu, em Pasta de exportação.</string>
     <string name="tour_welcome">Boas-vindas ao Kerf! Este tour rápido mostra um corte simples. O Kerf copia o vídeo em vez de recodificá-lo, então nada perde qualidade.</string>
-    <string name="tour_timeline">A linha do tempo: arraste para mover o cursor de reprodução. Faça pinça com dois dedos para ampliar. Aí a barra de baixo rola a visão, e um toque perto da linha dela traz o cursor de volta.</string>
+    <string name="tour_timeline">A linha do tempo: arraste para mover o cursor. Faça pinça com dois dedos para ampliar. Aí a barra de baixo rola a visão, e um toque perto da linha dela traz o cursor de volta.</string>
     <string name="tour_marks">Marque uma parte no cursor com Início e Fim. Tocar de novo num botão onde está a marca dele remove a marca.</string>
     <string name="tour_cut">Remover corta a parte marcada. Manter mantém só essa parte; depois disso, cada Manter adiciona outra parte. Desfazer volta qualquer passo.</string>
     <string name="tour_jump">Este botão pula de marca em marca e de corte em corte. No modo Pontos de corte, você move o selecionado arrastando ou com os botões de passo.</string>

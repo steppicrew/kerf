@@ -50,6 +50,29 @@ class TranslationsTest {
     }
 
     @Test
+    fun `the tour and the hints call the buttons by their names`() {
+        val marks = listOf("label_mark_in", "label_mark_out")
+        val cuts = listOf("label_keep", "label_remove")
+        val named =
+            mapOf(
+                "tour_marks" to marks,
+                "hint_playhead" to marks,
+                "tour_cut" to cuts,
+                "hint_keep_first" to cuts,
+                "hint_keep_more" to cuts,
+                "tour_jump" to listOf("tool_cut_points"),
+            )
+        for (folder in languageFolders() + File(res, "values")) {
+            val texts = strings(File(folder, "strings.xml"))
+            for ((key, labels) in named) {
+                for (label in labels.map(texts::getValue)) {
+                    assertTrue("${folder.name}: $key does not say \"$label\"", label in texts.getValue(key))
+                }
+            }
+        }
+    }
+
+    @Test
     fun `the language lists agree with the translations`() {
         val folders = languageFolders().map { it.name.removePrefix("values-") }.toSet()
         val config =

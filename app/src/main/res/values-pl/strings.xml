@@ -14,6 +14,10 @@
     <string name="mark_out">Ustaw koniec zaznaczenia</string>
     <string name="keep">Zachowaj zaznaczenie</string>
     <string name="remove">Usuń zaznaczenie</string>
+    <string name="label_mark_in">Początek</string>
+    <string name="label_mark_out">Koniec</string>
+    <string name="label_keep">Zachowaj</string>
+    <string name="label_remove">Usuń</string>
     <string name="undo">Cofnij</string>
     <string name="redo">Ponów</string>
     <string name="select_range_first">Najpierw ustaw początek lub koniec zaznaczenia w miejscu głowicy odtwarzania.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Dołącz film na końcu…</string>
     <string name="tool_playhead">Głowica</string>
     <string name="tool_cut_points">Punkty cięcia</string>
-    <string name="hint_playhead">Przeciągnij, aby przesunąć głowicę. Przytrzymaj i przeciągnij, aby zaznaczyć fragment.</string>
+    <string name="hint_playhead">Przeciągnij, aby przesunąć. Zaznacz fragment: Początek i Koniec, albo przytrzymaj i przeciągnij.</string>
+    <string name="hint_keep_first">Zachowaj: zostaje tylko zaznaczony fragment. Usuń: fragment zostaje wycięty.</string>
+    <string name="hint_keep_more">Zachowaj: zaznaczony fragment zostaje dodany. Usuń: fragment zostaje wycięty.</string>
     <string name="hint_cut_points">Dotknij, aby wybrać punkt cięcia. Przeciągnij go lub użyj przycisków kroku, aby go przesunąć, ✕, aby go usunąć.</string>
     <string name="hint_no_cut_points">Brak punktów cięcia. Najpierw ustaw początek lub koniec zaznaczenia.</string>
     <string name="error_no_access">Kerf nie może już odczytać tego filmu: został udostępniony lub otwarty z innej aplikacji, a to uprawnienie wygasa po zamknięciu Kerf. Wybierz go za pomocą „Otwórz film”, a Twoje cięcia wrócą.</string>
@@ -95,8 +101,8 @@
     <string name="export_folder_default">Użyj %1$s</string>
     <string name="export_error_folder">Folderu eksportu nie można już używać. Wybierz inny w menu, w pozycji Folder eksportu.</string>
     <string name="tour_welcome">Witaj w Kerf! Ta krótka prezentacja pokazuje proste cięcie. Kerf kopiuje film zamiast go ponownie kodować, więc nic nie traci na jakości.</string>
-    <string name="tour_timeline">Oś czasu: przeciągnij, aby przesunąć znacznik odtwarzania. Zsuń lub rozsuń dwa palce, aby powiększyć. Wtedy pasek poniżej przewija widok, a dotknięcie przy jego kresce przywraca znacznik.</string>
-    <string name="tour_marks">Zaznacz fragment przy znaczniku przyciskami Początek i Koniec. Ponowne dotknięcie przycisku w miejscu jego znacznika usuwa znacznik.</string>
+    <string name="tour_timeline">Oś czasu: przeciągnij, aby przesunąć głowicę. Zsuń lub rozsuń dwa palce, aby powiększyć. Wtedy pasek poniżej przewija widok, a dotknięcie przy jego kresce przywraca głowicę.</string>
+    <string name="tour_marks">Zaznacz fragment przy głowicy przyciskami Początek i Koniec. Ponowne dotknięcie przycisku w miejscu jego znacznika usuwa znacznik.</string>
     <string name="tour_cut">Usuń wycina zaznaczony fragment. Zachowaj zostawia tylko ten fragment; potem każde Zachowaj dodaje kolejny fragment. Cofnij cofa każdy krok.</string>
     <string name="tour_jump">Ten przycisk przeskakuje od znacznika do znacznika i od cięcia do cięcia. W trybie Punkty cięcia przesuwasz zaznaczony punkt przeciąganiem lub przyciskami kroku.</string>
     <string name="tour_steps">Zewnętrzne przyciski przeskakują między klatkami kluczowymi, wewnętrzne klatka po klatce. Przytrzymaj przycisk, aby iść dalej.</string>

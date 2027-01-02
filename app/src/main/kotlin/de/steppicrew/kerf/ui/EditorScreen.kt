@@ -10,6 +10,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
@@ -43,10 +46,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -352,7 +357,7 @@ private fun ModeSwitch(
 }
 
 /**
- * Feedback for the last action, else what the timeline does with the current tool. Always two
+ * Feedback for the last action, else what to do next with the current tool. Always two
  * lines high, so switching tools never moves the timeline under the finger.
  */
 @Composable
@@ -361,7 +366,9 @@ private fun Hint(state: EditorState.Ready) {
     val hint =
         when {
             state.mode != ViewMode.EDIT -> null
-            state.tool == Tool.PLAYHEAD -> R.string.hint_playhead
+            state.tool == Tool.PLAYHEAD && state.selection == null -> R.string.hint_playhead
+            state.tool == Tool.PLAYHEAD ->
+                if (state.edit.isWhole(state.source.uri)) R.string.hint_keep_first else R.string.hint_keep_more
             state.borders().isEmpty() -> R.string.hint_no_cut_points
             else -> R.string.hint_cut_points
         }
@@ -392,7 +399,7 @@ private fun ToolSwitch(
     }
 }
 
-/** In/Out, selecting or deleting a mark, and Keep/Remove. Disabled in the result view: edits apply to the source. */
+/** Start/End marks, selecting or deleting one, and Keep/Remove. Disabled in the result view: edits apply to the source. */
 @Composable
 private fun EditActions(
     viewModel: EditorViewModel,
@@ -400,22 +407,18 @@ private fun EditActions(
 ) {
     val editing = state.mode == ViewMode.EDIT
     val canCut = editing && state.selection != null
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        MarkButton(
-            isSet = state.markInUs != null,
-            enabled = editing,
-            onClick = { viewModel.mark(Mark.IN) },
-            modifier = Modifier.tourTarget(TourTarget.MARK_IN),
-        ) {
-            Icon(painterResource(R.drawable.ic_mark_in), stringResource(R.string.mark_in))
+    val markIn = { viewModel.mark(Mark.IN) }
+    val markOut = { viewModel.mark(Mark.OUT) }
+    Row(Modifier.fillMaxWidth()) {
+        Labelled(R.string.label_mark_in, editing, markIn, Modifier.weight(1f).tourTarget(TourTarget.MARK_IN)) {
+            MarkButton(isSet = state.markInUs != null, enabled = editing, onClick = markIn) {
+                Icon(painterResource(R.drawable.ic_mark_in), stringResource(R.string.mark_in))
+            }
         }
-        MarkButton(
-            isSet = state.markOutUs != null,
-            enabled = editing,
-            onClick = { viewModel.mark(Mark.OUT) },
-            modifier = Modifier.tourTarget(TourTarget.MARK_OUT),
-        ) {
-            Icon(painterResource(R.drawable.ic_mark_out), stringResource(R.string.mark_out))
+        Labelled(R.string.label_mark_out, editing, markOut, Modifier.weight(1f).tourTarget(TourTarget.MARK_OUT)) {
+            MarkButton(isSet = state.markOutUs != null, enabled = editing, onClick = markOut) {
+                Icon(painterResource(R.drawable.ic_mark_out), stringResource(R.string.mark_out))
+            }
         }
         val hasMarks = editing && (state.markInUs != null || state.markOutUs != null)
         IconButton(
@@ -428,17 +431,50 @@ private fun EditActions(
         IconButton(onClick = viewModel::deleteBorder, enabled = hasMarks || (editing && state.selected != null)) {
             Icon(painterResource(R.drawable.ic_delete_mark), stringResource(R.string.delete_mark))
         }
-        FilledTonalIconButton(onClick = viewModel::keep, enabled = canCut, modifier = Modifier.tourTarget(TourTarget.KEEP)) {
-            Icon(painterResource(R.drawable.ic_keep), stringResource(R.string.keep))
+        Labelled(R.string.label_keep, canCut, viewModel::keep, Modifier.weight(1f).tourTarget(TourTarget.KEEP)) {
+            FilledTonalIconButton(onClick = viewModel::keep, enabled = canCut) {
+                Icon(painterResource(R.drawable.ic_keep), stringResource(R.string.keep))
+            }
         }
-        // Removing at the start or end is free; a part from the middle needs Pro.
-        ProBadge {
-            FilledTonalIconButton(onClick = viewModel::remove, enabled = canCut, modifier = Modifier.tourTarget(TourTarget.REMOVE)) {
-                Icon(painterResource(R.drawable.ic_remove), stringResource(R.string.remove))
+        Labelled(R.string.label_remove, canCut, viewModel::remove, Modifier.weight(1f).tourTarget(TourTarget.REMOVE)) {
+            // Removing at the start or end is free; a part from the middle needs Pro.
+            ProBadge {
+                FilledTonalIconButton(onClick = viewModel::remove, enabled = canCut) {
+                    Icon(painterResource(R.drawable.ic_remove), stringResource(R.string.remove))
+                }
             }
         }
     }
 }
+
+/**
+ * An icon button with its name below, the word the tour and the hints use. A long name shrinks to fit.
+ * The name takes taps too; screen readers skip it, as the icon already says what the button does.
+ */
+@Composable
+private fun Labelled(
+    @StringRes label: Int,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    button: @Composable () -> Unit,
+) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        button()
+        Text(
+            stringResource(label),
+            Modifier.padding(horizontal = 2.dp).clearAndSetSemantics {}.clickable(enabled = enabled, onClick = onClick),
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
+            letterSpacing = 0.sp,
+            style = MaterialTheme.typography.labelMedium,
+            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+            maxLines = 1,
+        )
+    }
+}
+
+/** Material's opacity of disabled content. */
+private const val DISABLED_ALPHA = 0.38f
 
 @Composable
 private fun Transport(

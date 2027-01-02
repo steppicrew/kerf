@@ -14,6 +14,10 @@
     <string name="mark_out">Задать конец выделения</string>
     <string name="keep">Оставить выделенное</string>
     <string name="remove">Удалить выделенное</string>
+    <string name="label_mark_in">Начало</string>
+    <string name="label_mark_out">Конец</string>
+    <string name="label_keep">Оставить</string>
+    <string name="label_remove">Удалить</string>
     <string name="undo">Отменить</string>
     <string name="redo">Повторить</string>
     <string name="select_range_first">Сначала задайте начало или конец выделения в позиции воспроизведения.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Добавить видео в конец…</string>
     <string name="tool_playhead">Позиция</string>
     <string name="tool_cut_points">Точки разреза</string>
-    <string name="hint_playhead">Перетаскивайте, чтобы сдвинуть позицию воспроизведения. Удерживайте и перетаскивайте, чтобы выделить фрагмент.</string>
+    <string name="hint_playhead">Тяните для перемотки. Отметьте фрагмент: «Начало» и «Конец», или удерживайте и тяните.</string>
+    <string name="hint_keep_first">«Оставить»: останется только отмеченный фрагмент. «Удалить»: он будет вырезан.</string>
+    <string name="hint_keep_more">«Оставить»: отмеченный фрагмент добавится. «Удалить»: он будет вырезан.</string>
     <string name="hint_cut_points">Нажмите, чтобы выбрать точку разреза. Перетаскивайте её или двигайте кнопками шага, ✕ — удалить.</string>
     <string name="hint_no_cut_points">Точек разреза пока нет. Сначала задайте начало или конец выделения.</string>
     <string name="error_no_access">Kerf больше не может прочитать это видео: им поделились или его открыли из другого приложения, а такое разрешение действует только до закрытия Kerf. Выберите его через «Открыть видео» — и ваши разрезы вернутся.</string>

@@ -14,6 +14,10 @@
     <string name="mark_out">Tetapkan akhir pilihan</string>
     <string name="keep">Pertahankan pilihan</string>
     <string name="remove">Hapus pilihan</string>
+    <string name="label_mark_in">Awal</string>
+    <string name="label_mark_out">Akhir</string>
+    <string name="label_keep">Pertahankan</string>
+    <string name="label_remove">Hapus</string>
     <string name="undo">Urungkan</string>
     <string name="redo">Ulangi</string>
     <string name="select_range_first">Tetapkan dulu awal atau akhir pilihan di posisi putar.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Tambahkan video di akhir…</string>
     <string name="tool_playhead">Posisi putar</string>
     <string name="tool_cut_points">Titik potong</string>
-    <string name="hint_playhead">Seret untuk memindahkan posisi putar. Tahan, lalu seret, untuk memilih bagian.</string>
+    <string name="hint_playhead">Seret untuk memindahkan. Tandai bagian dengan Awal dan Akhir, atau tahan lalu seret.</string>
+    <string name="hint_keep_first">Pertahankan: hanya bagian yang ditandai tersisa. Hapus: bagian itu dipotong.</string>
+    <string name="hint_keep_more">Pertahankan: bagian yang ditandai ditambahkan. Hapus: bagian itu dipotong.</string>
     <string name="hint_cut_points">Ketuk untuk memilih titik potong. Seret atau gunakan tombol langkah untuk memindahkannya, ✕ untuk menghapusnya.</string>
     <string name="hint_no_cut_points">Belum ada titik potong. Tetapkan dulu awal atau akhir pilihan.</string>
     <string name="error_no_access">Kerf tidak dapat lagi membaca video ini: video dibagikan atau dibuka dari aplikasi lain, dan izin itu berakhir saat Kerf ditutup. Pilih video dengan “Buka video”, dan potongan Anda akan kembali.</string>
@@ -96,9 +102,9 @@
     <string name="export_error_folder">Folder ekspor tidak dapat digunakan lagi. Pilih folder lain di menu Folder ekspor.</string>
     <string name="tour_welcome">Selamat datang di Kerf! Tur singkat ini menunjukkan potongan sederhana. Kerf menyalin video alih-alih mengenkodenya ulang, sehingga kualitasnya tidak berkurang.</string>
     <string name="tour_timeline">Linimasa: seret untuk memindahkan posisi putar. Cubit dengan dua jari untuk memperbesar. Lalu bilah di bawahnya menggulir tampilan, dan ketukan di dekat garisnya membawa posisi putar kembali.</string>
-    <string name="tour_marks">Tandai bagian di posisi putar dengan Awal dan Akhir. Mengetuk tombol lagi di tempat tandanya berada akan menghapus tanda itu.</string>
-    <string name="tour_cut">Hapus memotong bagian yang ditandai. Simpan hanya menyimpan bagian itu; setelah itu, setiap Simpan menambahkan bagian lain. Urungkan membatalkan langkah apa pun.</string>
-    <string name="tour_jump">Tombol ini melompat dari tanda ke tanda dan dari potongan ke potongan. Dalam mode Titik potong, Anda memindahkan titik yang dipilih dengan menyeret atau dengan tombol langkah.</string>
+    <string name="tour_marks">Tandai bagian di posisi putar dengan Awal dan Akhir. Mengetuk tombol lagi di tempat penandanya berada akan menghapus penanda itu.</string>
+    <string name="tour_cut">Hapus memotong bagian yang ditandai. Pertahankan hanya menyisakan bagian itu; setelah itu, setiap Pertahankan menambahkan bagian lain. Urungkan membatalkan langkah apa pun.</string>
+    <string name="tour_jump">Tombol ini melompat dari penanda ke penanda dan dari potongan ke potongan. Dalam mode Titik potong, Anda memindahkan titik yang dipilih dengan menyeret atau dengan tombol langkah.</string>
     <string name="tour_steps">Tombol luar melompat dari keyframe ke keyframe, tombol dalam per frame. Tahan tombol untuk terus bergerak.</string>
     <string name="tour_save">Hasil memutar video yang sudah diedit. Simpan menuliskannya sebagai file baru; file asli tetap utuh.</string>
     <string name="tour_pro">Kerf Pro adalah pembelian sekali bayar di menu. Fitur ini menambahkan penghapusan bagian di tengah, penggabungan video, potong pintar (potongan di frame mana pun), dan pemilihan trek audio serta subtitel.</string>

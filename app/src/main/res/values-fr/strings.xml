@@ -14,6 +14,10 @@
     <string name="mark_out">Définir la fin de la sélection</string>
     <string name="keep">Garder la sélection</string>
     <string name="remove">Supprimer la sélection</string>
+    <string name="label_mark_in">Début</string>
+    <string name="label_mark_out">Fin</string>
+    <string name="label_keep">Garder</string>
+    <string name="label_remove">Supprimer</string>
     <string name="undo">Annuler</string>
     <string name="redo">Rétablir</string>
     <string name="select_range_first">Définissez d’abord un début ou une fin de sélection à la tête de lecture.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Ajouter une vidéo à la suite…</string>
     <string name="tool_playhead">Tête de lecture</string>
     <string name="tool_cut_points">Points de coupe</string>
-    <string name="hint_playhead">Faites glisser pour déplacer la tête de lecture. Maintenez, puis faites glisser pour sélectionner un passage.</string>
+    <string name="hint_playhead">Faites glisser pour avancer. Marquez une partie avec Début et Fin, ou maintenez et faites glisser.</string>
+    <string name="hint_keep_first">Garder : seule la partie marquée reste. Supprimer : elle est coupée.</string>
+    <string name="hint_keep_more">Garder : la partie marquée est ajoutée. Supprimer : elle est coupée.</string>
     <string name="hint_cut_points">Touchez pour choisir un point de coupe. Faites-le glisser ou utilisez les boutons pas à pas, ✕ pour le supprimer.</string>
     <string name="hint_no_cut_points">Aucun point de coupe pour l’instant. Définissez d’abord un début ou une fin de sélection.</string>
     <string name="error_no_access">Kerf ne peut plus lire cette vidéo : elle a été partagée ou ouverte depuis une autre appli, et cette autorisation prend fin à la fermeture de Kerf. Choisissez-la plutôt avec « Ouvrir une vidéo », et vos coupes seront de retour.</string>
@@ -98,7 +104,7 @@
     <string name="tour_timeline">La timeline : faites glisser pour déplacer la tête de lecture. Pincez avec deux doigts pour zoomer. La barre en dessous fait alors défiler la vue, et un appui près de son trait ramène la tête de lecture.</string>
     <string name="tour_marks">Marquez une partie à la tête de lecture avec Début et Fin. Un nouvel appui sur un bouton à l’endroit de sa marque la supprime.</string>
     <string name="tour_cut">Supprimer coupe la partie marquée. Garder ne conserve que cette partie ; ensuite, chaque Garder ajoute une autre partie. Annuler revient sur chaque étape.</string>
-    <string name="tour_jump">Ce bouton passe d’une marque à l’autre et d’une coupe à l’autre. En mode Points de coupe, vous déplacez le point sélectionné en le faisant glisser ou avec les boutons de pas.</string>
+    <string name="tour_jump">Ce bouton passe d’une marque à l’autre et d’une coupe à l’autre. En mode Points de coupe, vous déplacez le point sélectionné en le faisant glisser ou avec les boutons pas à pas.</string>
     <string name="tour_steps">Les boutons extérieurs avancent d’image clé en image clé, ceux de l’intérieur image par image. Maintenez un bouton pour continuer.</string>
     <string name="tour_save">Résultat lit la vidéo montée. Enregistrer l’écrit dans un nouveau fichier ; l’original reste intact.</string>
     <string name="tour_pro">Kerf Pro est un achat unique, dans le menu. Il permet de supprimer des parties au milieu, d’assembler des vidéos, la coupe intelligente (coupes à n’importe quelle image) et le choix des pistes audio et de sous-titres.</string>

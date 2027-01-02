@@ -143,13 +143,7 @@ fun TourOverlay(
     var origin by remember { mutableStateOf(Offset.Zero) }
     val lights = step.targets.mapNotNull { targets.bounds[it]?.translate(-origin) }
     // The card goes next to all of them.
-    val light =
-        lights.reduceOrNull {
-            a,
-            b,
-            ->
-            Rect(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom))
-        }
+    val light = lights.reduceOrNull(::union)
     val scrim = MaterialTheme.colorScheme.scrim.copy(alpha = SCRIM_ALPHA)
     val outline = MaterialTheme.colorScheme.primary
     Box(
@@ -162,7 +156,7 @@ fun TourOverlay(
         Canvas(Modifier.fillMaxSize().graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)) {
             drawRect(scrim)
             val corner = CornerRadius(CORNER.dp.toPx())
-            for (hole in lights.map { it.inflate(HALO.dp.toPx()) }) {
+            for (hole in joinNeighbours(lights.map { it.inflate(HALO.dp.toPx()) })) {
                 drawRoundRect(Color.Transparent, hole.topLeft, hole.size, corner, blendMode = BlendMode.Clear)
                 drawRoundRect(outline, hole.topLeft, hole.size, corner, style = Stroke(2.dp.toPx()))
             }
@@ -170,6 +164,18 @@ fun TourOverlay(
         TourCard(light, index, onNext, onEnd)
     }
 }
+
+private fun union(
+    a: Rect,
+    b: Rect,
+) = Rect(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom))
+
+/** Buttons side by side whose frames would cut into each other get one frame around both. */
+private fun joinNeighbours(frames: List<Rect>): List<Rect> =
+    frames.fold(emptyList()) { joined, frame ->
+        val last = joined.lastOrNull()
+        if (last != null && last.top == frame.top && last.overlaps(frame)) joined.dropLast(1) + union(last, frame) else joined + frame
+    }
 
 /** The card: above the lit part if that is in the lower half, else below it; centred without one. */
 @Composable

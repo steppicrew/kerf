@@ -14,6 +14,10 @@
     <string name="mark_out">Imposta fine selezione</string>
     <string name="keep">Mantieni la selezione</string>
     <string name="remove">Rimuovi la selezione</string>
+    <string name="label_mark_in">Inizio</string>
+    <string name="label_mark_out">Fine</string>
+    <string name="label_keep">Mantieni</string>
+    <string name="label_remove">Rimuovi</string>
     <string name="undo">Annulla</string>
     <string name="redo">Ripeti</string>
     <string name="select_range_first">Prima imposta un inizio o una fine della selezione sulla testina di riproduzione.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Accoda un video…</string>
     <string name="tool_playhead">Testina</string>
     <string name="tool_cut_points">Punti di taglio</string>
-    <string name="hint_playhead">Trascina per spostare la testina. Tieni premuto, poi trascina, per selezionare una parte.</string>
+    <string name="hint_playhead">Trascina per spostarti. Segna una parte con Inizio e Fine, o tieni premuto e trascina.</string>
+    <string name="hint_keep_first">Mantieni: resta solo la parte segnata. Rimuovi: la parte segnata viene tagliata.</string>
+    <string name="hint_keep_more">Mantieni: la parte segnata si aggiunge. Rimuovi: la parte segnata viene tagliata.</string>
     <string name="hint_cut_points">Tocca per scegliere un punto di taglio. Trascinalo o usa i pulsanti di avanzamento per spostarlo, ✕ per eliminarlo.</string>
     <string name="hint_no_cut_points">Ancora nessun punto di taglio. Imposta prima un inizio o una fine della selezione.</string>
     <string name="error_no_access">Kerf non può più leggere questo video: è stato condiviso o aperto da un’altra app, e quell’autorizzazione termina quando Kerf si chiude. Sceglilo invece con «Apri video» e i tuoi tagli torneranno.</string>
@@ -98,7 +104,7 @@
     <string name="tour_timeline">La timeline: trascina per spostare la testina. Pizzica con due dita per ingrandire. Poi la barra sotto scorre la vista, e un tocco vicino alla sua linea riporta la testina.</string>
     <string name="tour_marks">Segna una parte alla testina con Inizio e Fine. Toccando di nuovo un pulsante dove si trova il suo segno, il segno viene rimosso.</string>
     <string name="tour_cut">Rimuovi taglia via la parte segnata. Mantieni tiene solo quella parte; dopo, ogni Mantieni aggiunge un\'altra parte. Annulla annulla qualsiasi passo.</string>
-    <string name="tour_jump">Questo pulsante salta da segno a segno e da taglio a taglio. Nella modalità Punti di taglio sposti quello selezionato trascinando o con i pulsanti di passo.</string>
+    <string name="tour_jump">Questo pulsante salta da segno a segno e da taglio a taglio. Nella modalità Punti di taglio sposti quello selezionato trascinando o con i pulsanti di avanzamento.</string>
     <string name="tour_steps">I pulsanti esterni vanno da fotogramma chiave a fotogramma chiave, quelli interni fotogramma per fotogramma. Tieni premuto un pulsante per continuare.</string>
     <string name="tour_save">Risultato riproduce il video modificato. Salva lo scrive come nuovo file; l’originale resta intatto.</string>
     <string name="tour_pro">Kerf Pro è un acquisto una tantum nel menu. Aggiunge la rimozione di parti dal mezzo, l’unione di video, il taglio intelligente (tagli a qualsiasi fotogramma) e la scelta delle tracce audio e dei sottotitoli.</string>

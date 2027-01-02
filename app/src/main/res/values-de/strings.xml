@@ -14,6 +14,10 @@
     <string name="mark_out">Auswahl-Ende setzen</string>
     <string name="keep">Auswahl behalten</string>
     <string name="remove">Auswahl entfernen</string>
+    <string name="label_mark_in">Anfang</string>
+    <string name="label_mark_out">Ende</string>
+    <string name="label_keep">Behalten</string>
+    <string name="label_remove">Entfernen</string>
     <string name="undo">Rückgängig</string>
     <string name="redo">Wiederholen</string>
     <string name="select_range_first">Setze zuerst einen Anfang oder ein Ende der Auswahl an der Abspielposition.</string>
@@ -46,7 +50,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="ok">OK</string>
     <string name="next_mark">Nächsten Schnittpunkt wählen</string>
-    <string name="delete_mark">Gewählten Schnittpunkt löschen (bei einem Schnitt kommt der entfernte Teil zurück); ohne Auswahl beide Marken</string>
+    <string name="delete_mark">Gewählten Schnittpunkt löschen (bei einem Schnitt kommt der entfernte Teil zurück); ohne Auswahl beide Markierungen</string>
     <string name="more">Weitere Optionen</string>
     <string name="menu_pro">Kerf Pro …</string>
     <string name="menu_pro_unlocked">Kerf Pro (freigeschaltet)</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">Video anhängen…</string>
     <string name="tool_playhead">Abspielposition</string>
     <string name="tool_cut_points">Schnittpunkte</string>
-    <string name="hint_playhead">Ziehen verschiebt die Abspielposition. Halten, dann ziehen, wählt einen Teil aus.</string>
+    <string name="hint_playhead">Ziehen verschiebt. Markiere einen Teil mit Anfang und Ende, oder halte und ziehe.</string>
+    <string name="hint_keep_first">Behalten: Nur der markierte Teil bleibt. Entfernen: Er wird herausgeschnitten.</string>
+    <string name="hint_keep_more">Behalten: Der markierte Teil kommt dazu. Entfernen: Er wird herausgeschnitten.</string>
     <string name="hint_cut_points">Tippen wählt einen Schnittpunkt. Ziehen oder Schrittknöpfe verschieben ihn, ✕ löscht ihn.</string>
     <string name="hint_no_cut_points">Noch keine Schnittpunkte. Setze zuerst einen Auswahlanfang oder ein Auswahlende.</string>
     <string name="error_no_access">Kerf darf dieses Video nicht mehr lesen: Es wurde geteilt oder aus einer anderen App geöffnet, und diese Erlaubnis endet, wenn Kerf geschlossen wird. Wähle es stattdessen mit „Video öffnen“ aus, dann sind deine Schnitte wieder da.</string>

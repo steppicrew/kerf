@@ -14,6 +14,10 @@
     <string name="mark_out">選択範囲の終了を設定</string>
     <string name="keep">選択範囲を残す</string>
     <string name="remove">選択範囲を削除</string>
+    <string name="label_mark_in">開始</string>
+    <string name="label_mark_out">終了</string>
+    <string name="label_keep">残す</string>
+    <string name="label_remove">削除</string>
     <string name="undo">元に戻す</string>
     <string name="redo">やり直す</string>
     <string name="select_range_first">まず再生位置で選択範囲の開始または終了を設定してください。</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">動画を後ろに追加…</string>
     <string name="tool_playhead">再生位置</string>
     <string name="tool_cut_points">カットポイント</string>
-    <string name="hint_playhead">ドラッグで再生位置を移動します。長押ししてからドラッグすると範囲を選択できます。</string>
+    <string name="hint_playhead">ドラッグで移動します。「開始」と「終了」で範囲を指定するか、長押ししてドラッグします。</string>
+    <string name="hint_keep_first">「残す」：指定した範囲だけが残ります。「削除」：指定した範囲を切り取ります。</string>
+    <string name="hint_keep_more">「残す」：指定した範囲が追加されます。「削除」：指定した範囲を切り取ります。</string>
     <string name="hint_cut_points">タップでカットポイントを選択。ドラッグかステップボタンで移動、✕ で削除します。</string>
     <string name="hint_no_cut_points">カットポイントはまだありません。まず選択範囲の開始または終了を設定してください。</string>
     <string name="error_no_access">Kerf はこの動画を読み込めなくなりました。他のアプリから共有または開かれた動画で、その許可は Kerf を閉じると終了します。代わりに「動画を開く」から選ぶと、カットが元に戻ります。</string>

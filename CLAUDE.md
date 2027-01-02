@@ -102,8 +102,10 @@ Public page (linked from Play): https://steppicrew.github.io/kerf/
   one relatively, the step buttons move it). Never guess from where a finger lands what it meant.
 - A tour (`ui/Tour.kt`) starts on the first video opened and from the menu: coach marks that light up
   editor parts (`Modifier.tourTarget`) with a short text each. Texts name visible labels exactly
-  (e.g. the Cut points switch); a new editor part worth explaining gets a step. Debug intents hide it
+  (e.g. the Cut points switch; `TranslationsTest` checks the cutting buttons); a new editor part worth explaining gets a step. Debug intents hide it
   (`--ez kerf.debug.tour true` shows it).
+- Start, End, Keep and Remove carry their names (`Labelled`, shrinks to fit 360 dp), and the hint below says
+  what to do next: a 2★ review found icons alone impossible to understand. Hints fit two lines at 360 dp.
 - The screen stays on while playing and exporting (`KeepScreenOn`)
 - What the user sees is what gets cut: the UI shows only cut points the export can produce
 - Never block the UI thread; export runs in the background with progress and cancel

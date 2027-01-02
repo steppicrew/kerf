@@ -14,6 +14,10 @@
     <string name="mark_out">선택 끝 설정</string>
     <string name="keep">선택 부분 남기기</string>
     <string name="remove">선택 부분 삭제</string>
+    <string name="label_mark_in">시작</string>
+    <string name="label_mark_out">끝</string>
+    <string name="label_keep">남기기</string>
+    <string name="label_remove">삭제</string>
     <string name="undo">실행취소</string>
     <string name="redo">다시 실행</string>
     <string name="select_range_first">먼저 재생 위치에서 선택 시작 또는 끝을 설정하세요.</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">동영상 이어 붙이기…</string>
     <string name="tool_playhead">재생 위치</string>
     <string name="tool_cut_points">컷 지점</string>
-    <string name="hint_playhead">드래그하면 재생 위치가 이동합니다. 길게 누른 후 드래그하면 구간을 선택합니다.</string>
+    <string name="hint_playhead">드래그하면 이동합니다. 시작과 끝으로 구간을 표시하거나, 길게 누른 후 드래그하세요.</string>
+    <string name="hint_keep_first">남기기: 표시한 구간만 남습니다. 삭제: 표시한 구간을 잘라냅니다.</string>
+    <string name="hint_keep_more">남기기: 표시한 구간이 추가됩니다. 삭제: 표시한 구간을 잘라냅니다.</string>
     <string name="hint_cut_points">탭하여 컷 지점을 선택하세요. 드래그하거나 단계 버튼으로 이동하고, ✕로 삭제합니다.</string>
     <string name="hint_no_cut_points">아직 컷 지점이 없습니다. 먼저 선택 시작 또는 끝을 설정하세요.</string>
     <string name="error_no_access">Kerf가 더 이상 이 동영상을 읽을 수 없습니다. 다른 앱에서 공유하거나 연 동영상이며, 그 권한은 Kerf가 닫히면 끝납니다. 대신 \'동영상 열기\'로 선택하면 컷이 다시 돌아옵니다.</string>
@@ -97,7 +103,7 @@
     <string name="tour_welcome">Kerf에 오신 것을 환영합니다! 이 짧은 둘러보기에서 간단한 자르기를 보여 드립니다. Kerf는 동영상을 다시 인코딩하지 않고 복사하므로 화질이 떨어지지 않습니다.</string>
     <string name="tour_timeline">타임라인: 드래그하면 재생 위치가 움직입니다. 두 손가락으로 오므리거나 벌려 확대합니다. 그러면 아래 막대로 화면을 옮길 수 있고, 그 선 근처를 탭하면 재생 위치로 돌아옵니다.</string>
     <string name="tour_marks">재생 위치에서 시작과 끝으로 구간을 표시합니다. 표시가 있는 위치에서 버튼을 다시 탭하면 표시가 사라집니다.</string>
-    <string name="tour_cut">삭제는 표시한 구간을 잘라냅니다. 유지는 그 구간만 남기고, 그다음부터는 유지할 때마다 구간이 추가됩니다. 실행 취소로 어떤 단계든 되돌릴 수 있습니다.</string>
+    <string name="tour_cut">삭제는 표시한 구간을 잘라냅니다. 남기기는 그 구간만 남기고, 그다음부터는 남기기를 누를 때마다 구간이 추가됩니다. 실행취소로 어떤 단계든 되돌릴 수 있습니다.</string>
     <string name="tour_jump">이 버튼은 표시에서 표시로, 자른 곳에서 자른 곳으로 이동합니다. 컷 지점 모드에서는 선택한 지점을 드래그하거나 단계 버튼으로 옮길 수 있습니다.</string>
     <string name="tour_steps">바깥쪽 버튼은 키프레임 단위로, 안쪽 버튼은 한 프레임씩 이동합니다. 버튼을 길게 누르면 계속 이동합니다.</string>
     <string name="tour_save">결과는 편집한 동영상을 재생합니다. 저장하면 새 파일로 기록되며 원본은 그대로입니다.</string>

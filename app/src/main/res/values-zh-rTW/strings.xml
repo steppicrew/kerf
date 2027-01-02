@@ -14,6 +14,10 @@
     <string name="mark_out">設定選取範圍終點</string>
     <string name="keep">保留選取範圍</string>
     <string name="remove">移除選取範圍</string>
+    <string name="label_mark_in">起點</string>
+    <string name="label_mark_out">終點</string>
+    <string name="label_keep">保留</string>
+    <string name="label_remove">移除</string>
     <string name="undo">復原</string>
     <string name="redo">重做</string>
     <string name="select_range_first">請先在播放位置設定選取範圍的起點或終點。</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">在結尾加入影片…</string>
     <string name="tool_playhead">播放位置</string>
     <string name="tool_cut_points">剪接點</string>
-    <string name="hint_playhead">拖曳可移動播放位置。按住後拖曳可選取片段。</string>
+    <string name="hint_playhead">拖曳可移動播放位置。用「起點」和「終點」標記一段，或按住後拖曳。</string>
+    <string name="hint_keep_first">「保留」：只留下標記的部分。「移除」：剪掉標記的部分。</string>
+    <string name="hint_keep_more">「保留」：加入標記的部分。「移除」：剪掉標記的部分。</string>
     <string name="hint_cut_points">輕觸即可選取剪接點。拖曳或使用逐步按鈕移動，按 ✕ 刪除。</string>
     <string name="hint_no_cut_points">還沒有剪接點。請先設定選取範圍的起點或終點。</string>
     <string name="error_no_access">Kerf 已無法讀取這部影片：它是從其他應用程式分享或開啟的，而該權限會在 Kerf 關閉時失效。請改用「開啟影片」選取，你的剪接就會回來。</string>
@@ -96,7 +102,7 @@
     <string name="export_error_folder">匯出資料夾已無法使用。請在選單的「匯出資料夾」中選擇其他資料夾。</string>
     <string name="tour_welcome">歡迎使用 Kerf！這個簡短的導覽會示範一次簡單的剪輯。Kerf 直接複製影片而不重新編碼，因此畫質不會損失。</string>
     <string name="tour_timeline">時間軸：拖曳可移動播放位置。雙指捏合可放大。放大後，下方的捲軸可以移動畫面，輕觸其線條附近可回到播放位置。</string>
-    <string name="tour_marks">在播放位置用「開始」和「結束」標記一段。在標記所在處再次輕觸該按鈕，即可移除標記。</string>
+    <string name="tour_marks">在播放位置用「起點」和「終點」標記一段。在標記所在處再次輕觸該按鈕，即可移除標記。</string>
     <string name="tour_cut">「移除」會剪掉標記的部分。「保留」只保留這一部分；之後每次「保留」都會再加入一部分。「復原」可以撤回任何一步。</string>
     <string name="tour_jump">這個按鈕可以在標記之間、剪接點之間跳轉。在「剪接點」模式下，可以拖曳或用步進按鈕移動選取的點。</string>
     <string name="tour_steps">外側按鈕按關鍵影格跳轉，內側按鈕逐格移動。長按按鈕可連續移動。</string>

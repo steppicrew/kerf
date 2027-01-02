@@ -14,6 +14,10 @@
     <string name="mark_out">设置选区终点</string>
     <string name="keep">保留选区</string>
     <string name="remove">删除选区</string>
+    <string name="label_mark_in">起点</string>
+    <string name="label_mark_out">终点</string>
+    <string name="label_keep">保留</string>
+    <string name="label_remove">删除</string>
     <string name="undo">撤消</string>
     <string name="redo">重做</string>
     <string name="select_range_first">请先在播放位置设置选区起点或终点。</string>
@@ -67,7 +71,9 @@
     <string name="menu_append">在末尾添加视频…</string>
     <string name="tool_playhead">播放位置</string>
     <string name="tool_cut_points">剪切点</string>
-    <string name="hint_playhead">拖动可移动播放位置。长按后拖动可选择一段。</string>
+    <string name="hint_playhead">拖动可移动播放位置。用“起点”和“终点”标记一段，或长按后拖动。</string>
+    <string name="hint_keep_first">“保留”：只留下标记的部分。“删除”：剪掉标记的部分。</string>
+    <string name="hint_keep_more">“保留”：添加标记的部分。“删除”：剪掉标记的部分。</string>
     <string name="hint_cut_points">点按可选择剪切点。拖动或使用步进按钮移动它，点 ✕ 删除。</string>
     <string name="hint_no_cut_points">还没有剪切点。请先设置选区起点或终点。</string>
     <string name="error_no_access">Kerf 已无法读取此视频：它是从其他应用分享或打开的，该权限在 Kerf 关闭后即失效。请改用“打开视频”选择它，您的剪切就会恢复。</string>
@@ -96,8 +102,8 @@
     <string name="export_error_folder">导出文件夹已无法使用。请在菜单的“导出文件夹”中选择其他文件夹。</string>
     <string name="tour_welcome">欢迎使用 Kerf！这个简短的导览会演示一次简单的剪切。Kerf 直接复制视频而不重新编码，因此画质不会损失。</string>
     <string name="tour_timeline">时间轴：拖动可移动播放位置。双指捏合可放大。放大后，下方的滚动条可以移动视图，点按其线条附近可回到播放位置。</string>
-    <string name="tour_marks">在播放位置用“开始”和“结束”标记一段。在标记所在处再次点按该按钮，即可移除标记。</string>
-    <string name="tour_cut">“删除”会剪掉标记的部分。“保留”只保留这一部分；之后每次“保留”都会再添加一部分。“撤销”可以撤回任何一步。</string>
+    <string name="tour_marks">在播放位置用“起点”和“终点”标记一段。在标记所在处再次点按该按钮，即可移除标记。</string>
+    <string name="tour_cut">“删除”会剪掉标记的部分。“保留”只保留这一部分；之后每次“保留”都会再添加一部分。“撤消”可以撤回任何一步。</string>
     <string name="tour_jump">这个按钮可以在标记之间、剪切点之间跳转。在“剪切点”模式下，可以拖动或用步进按钮移动选中的点。</string>
     <string name="tour_steps">外侧按钮按关键帧跳转，内侧按钮逐帧移动。长按按钮可连续移动。</string>
     <string name="tour_save">“结果”会播放编辑后的视频。“保存”会将其写入新文件，原文件保持不变。</string>
