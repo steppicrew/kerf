@@ -106,6 +106,10 @@ Public page (linked from Play): https://steppicrew.github.io/kerf/
   (`--ez kerf.debug.tour true` shows it).
 - Start, End, Keep and Remove carry their names (`Labelled`, shrinks to fit 360 dp), and the hint below says
   what to do next: a 2★ review found icons alone impossible to understand. Hints fit two lines at 360 dp.
+- Landscape phones (`isSideBySide`, windows under 660 dp high): top bar, video and play row on the left,
+  timeline and cutting buttons on the right, the tour's card in the half it doesn't explain. Tablets have the
+  height to stack, which gives the timeline the full width; small ones (600 dp high) get the halves too.
+  Check phone and tablet in both orientations after a layout change.
 - The screen stays on while playing and exporting (`KeepScreenOn`)
 - What the user sees is what gets cut: the UI shows only cut points the export can produce
 - Never block the UI thread; export runs in the background with progress and cancel

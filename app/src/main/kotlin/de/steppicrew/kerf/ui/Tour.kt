@@ -177,7 +177,10 @@ private fun joinNeighbours(frames: List<Rect>): List<Rect> =
         if (last != null && last.top == frame.top && last.overlaps(frame)) joined.dropLast(1) + union(last, frame) else joined + frame
     }
 
-/** The card: above the lit part if that is in the lower half, else below it; centred without one. */
+/**
+ * The card: above the lit part if that is in the lower half, else below it; centred without one. Where the
+ * editor shows two halves, in the half without the lit part.
+ */
 @Composable
 private fun TourCard(
     light: Rect?,
@@ -206,17 +209,24 @@ private fun TourCard(
         modifier = Modifier.fillMaxSize(),
     ) { measurables, constraints ->
         val margin = MARGIN.dp.roundToPx()
-        val width = constraints.maxWidth - 2 * margin
+        val halves = isSideBySide(constraints.maxWidth.toDp(), constraints.maxHeight.toDp())
+        val width = (if (halves) constraints.maxWidth / 2 else constraints.maxWidth) - 2 * margin
         val card = measurables.single().measure(Constraints(minWidth = width, maxWidth = width))
         val gap = (HALO + MARGIN).dp.roundToPx()
-        val maxY = constraints.maxHeight - card.height - margin
+        val maxY = (constraints.maxHeight - card.height - margin).coerceAtLeast(margin)
+        val x =
+            when {
+                light == null -> (constraints.maxWidth - width) / 2
+                halves && light.center.x < constraints.maxWidth / 2 -> constraints.maxWidth / 2 + margin
+                else -> margin
+            }
         val y =
             when {
-                light == null -> (constraints.maxHeight - card.height) / 2
+                light == null || halves -> (constraints.maxHeight - card.height) / 2
                 light.center.y > constraints.maxHeight / 2 -> (light.top.toInt() - gap - card.height).coerceIn(margin, maxY)
                 else -> (light.bottom.toInt() + gap).coerceIn(margin, maxY)
             }
-        layout(constraints.maxWidth, constraints.maxHeight) { card.place(margin, y) }
+        layout(constraints.maxWidth, constraints.maxHeight) { card.place(x, y) }
     }
 }
 

@@ -14,14 +14,18 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
@@ -49,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -198,6 +203,11 @@ private fun Editor(
     if (state.showPro) ProDialog(onDismiss = { viewModel.showPro(false) })
 }
 
+/**
+ * Everything below each other, which gives the timeline the full width; or, in a wide window too low for
+ * that, such as a phone in landscape, in two halves:
+ * the video between the top bar and the play buttons, and beside it the timeline and the cutting buttons.
+ */
 @Composable
 private fun EditorContent(
     viewModel: EditorViewModel,
@@ -206,51 +216,108 @@ private fun EditorContent(
     onOpen: () -> Unit,
     onExport: () -> Unit,
 ) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (isSideBySide(maxWidth, maxHeight)) {
+            Row(Modifier.fillMaxSize()) {
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    TopBar(viewModel, state, onOpen, onExport)
+                    VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth())
+                    PlayRow(viewModel, state, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                }
+                // Scrolls only where it doesn't fit, e.g. with very large text.
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) { CutControls(viewModel, state, positionUs) }
+            }
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                TopBar(viewModel, state, onOpen, onExport)
+                VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth())
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CutControls(viewModel, state, positionUs)
+                    PlayRow(viewModel, state)
+                }
+            }
+        }
+    }
+}
+
+/** Whether a window of this size shows the editor (and the tour) in two halves. */
+internal fun isSideBySide(
+    width: Dp,
+    height: Dp,
+): Boolean = width >= MIN_SIDE_BY_SIDE_WIDTH.dp && height < MIN_STACKED_HEIGHT.dp && width > height
+
+private const val MIN_SIDE_BY_SIDE_WIDTH = 560
+
+/** The bar and the controls take about 420 dp; below this, the video would get less than 240. */
+private const val MIN_STACKED_HEIGHT = 660
+
+/** Edit or Result, opening and saving, and the menu. */
+@Composable
+private fun TopBar(
+    viewModel: EditorViewModel,
+    state: EditorState.Ready,
+    onOpen: () -> Unit,
+    onExport: () -> Unit,
+) {
     val appendPicker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             uri?.let(viewModel::append)
         }
-    val appendVideo = { appendPicker.launch(VIDEO_TYPES) }
-    val editing = state.mode == ViewMode.EDIT
-    val edit = state.edit
-    val source = state.source
-    val keyframeTicks = remember(source) { source.keyframes.toLongArray() }
-    Column(Modifier.fillMaxSize()) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ModeSwitch(state.mode, viewModel::setMode, Modifier.weight(1f).tourTarget(TourTarget.MODE))
-            IconButton(onClick = onOpen) {
-                Icon(painterResource(R.drawable.ic_open), stringResource(R.string.open_other_video))
-            }
-            FilledTonalIconButton(onClick = onExport, modifier = Modifier.tourTarget(TourTarget.SAVE)) {
-                Icon(painterResource(R.drawable.ic_export), stringResource(R.string.export))
-            }
-            Box(Modifier.tourTarget(TourTarget.MENU)) {
-                OverflowMenu(
-                    smartCut = state.sequence.smartCut,
-                    onShowPro = { viewModel.showPro(true) },
-                    onClose = viewModel::close,
-                    onAppend = appendVideo,
-                    onSmartCut = viewModel::setSmartCut,
-                    onTour = viewModel.tour::start,
-                )
-            }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ModeSwitch(state.mode, viewModel::setMode, Modifier.weight(1f).tourTarget(TourTarget.MODE))
+        IconButton(onClick = onOpen) {
+            Icon(painterResource(R.drawable.ic_open), stringResource(R.string.open_other_video))
         }
-        VideoView(viewModel.preview.player, Modifier.weight(1f).fillMaxWidth())
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.tourTarget(TourTarget.TIMELINE)) { Ltr { EditorTimeline(viewModel, state, positionUs, keyframeTicks) } }
-            Ltr {
-                TimeRow(positionUs, if (editing) source.durationUs else edit.durationUs, edit.durationUs.takeIf { editing })
-            }
-            if (editing) Box(Modifier.tourTarget(TourTarget.TOOL)) { ToolSwitch(state.tool, viewModel::setTool) }
-            Ltr { EditActions(viewModel, state) }
-            Hint(state)
-            Box(Modifier.tourTarget(TourTarget.STEPS)) { Ltr { Transport(viewModel, state) } }
+        FilledTonalIconButton(onClick = onExport, modifier = Modifier.tourTarget(TourTarget.SAVE)) {
+            Icon(painterResource(R.drawable.ic_export), stringResource(R.string.export))
+        }
+        Box(Modifier.tourTarget(TourTarget.MENU)) {
+            OverflowMenu(
+                smartCut = state.sequence.smartCut,
+                onShowPro = { viewModel.showPro(true) },
+                onClose = viewModel::close,
+                onAppend = { appendPicker.launch(VIDEO_TYPES) },
+                onSmartCut = viewModel::setSmartCut,
+                onTour = viewModel.tour::start,
+            )
         }
     }
 }
+
+/** The timeline and what cuts on it, one below the other. */
+@Composable
+private fun CutControls(
+    viewModel: EditorViewModel,
+    state: EditorState.Ready,
+    positionUs: Long,
+) {
+    val editing = state.mode == ViewMode.EDIT
+    val source = state.source
+    val resultUs = state.edit.durationUs
+    val keyframeTicks = remember(source) { source.keyframes.toLongArray() }
+    Box(Modifier.tourTarget(TourTarget.TIMELINE)) { Ltr { EditorTimeline(viewModel, state, positionUs, keyframeTicks) } }
+    Ltr { TimeRow(positionUs, if (editing) source.durationUs else resultUs, resultUs.takeIf { editing }) }
+    if (editing) Box(Modifier.tourTarget(TourTarget.TOOL)) { ToolSwitch(state.tool, viewModel::setTool) }
+    Ltr { EditActions(viewModel, state) }
+    Hint(state)
+}
+
+@Composable
+private fun PlayRow(
+    viewModel: EditorViewModel,
+    state: EditorState.Ready,
+    modifier: Modifier = Modifier,
+) = Box(modifier.tourTarget(TourTarget.STEPS)) { Ltr { Transport(viewModel, state) } }
 
 /**
  * Time runs left to right on the timeline in every language, so what belongs to it does too: the
@@ -351,7 +418,7 @@ private fun ModeSwitch(
                 shape = SegmentedButtonDefaults.itemShape(index, ViewMode.entries.size),
                 // No checkmark: the fill shows the choice, and long labels ("Bearbeiten") need the room.
                 icon = {},
-            ) { Text(stringResource(labels.getValue(entry)), maxLines = 1) }
+            ) { SwitchLabel(labels.getValue(entry)) }
         }
     }
 }
@@ -380,6 +447,16 @@ private fun Hint(state: EditorState.Ready) {
     )
 }
 
+/** A switch's label: shrinks rather than losing its last letters in a narrow window. */
+@Composable
+private fun SwitchLabel(
+    @StringRes label: Int,
+) = Text(
+    stringResource(label),
+    autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize),
+    maxLines = 1,
+)
+
 /** What a drag on the timeline and the step buttons move: the playhead, or the selected cut point. */
 @Composable
 private fun ToolSwitch(
@@ -394,7 +471,7 @@ private fun ToolSwitch(
                 onClick = { onSelect(entry) },
                 shape = SegmentedButtonDefaults.itemShape(index, Tool.entries.size),
                 icon = {},
-            ) { Text(stringResource(labels.getValue(entry)), maxLines = 1) }
+            ) { SwitchLabel(labels.getValue(entry)) }
         }
     }
 }

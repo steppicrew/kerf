@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -45,7 +46,7 @@ fun VideoView(
     val presentation = rememberPresentationState(player)
     if (rememberIsPlaying(player)) KeepScreenOn()
     val size = presentation.videoSizeDp
-    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
+    Box(modifier.clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
         // The surface must exist before the size is known: the player only reports a size once it
         // has rendered a frame, which needs the surface. Until then it simply fills the box.
         val surfaceModifier =
